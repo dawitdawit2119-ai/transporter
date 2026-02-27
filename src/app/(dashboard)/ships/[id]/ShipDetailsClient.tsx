@@ -574,7 +574,7 @@ function ShipDetailsContent() {
                       {/* Action Buttons */}
                       <div className="flex items-center gap-2 shrink-0">
                         {/* Invoice Button - Show if priced or later, independent of payments data */}
-                        {!isShipLoading && ship && ["priced", "accepted_by_shipper", "allocated", "ready_for_pickup", "in_transit", "delivered", "completed"].includes(ship.status.toLowerCase()) && (
+                        {!isShipLoading && ship && hasUnpaidPayment && ["priced", "accepted_by_shipper", "allocated", "ready_for_pickup", "in_transit", "delivered", "completed"].includes(ship.status.toLowerCase()) && (
                           <Button
                             variant="outline"
                             size="sm"
