@@ -34,7 +34,9 @@ export const captchaService = {
 
       const response = await fetch(captchaUrl, {
         method: "GET",
-        credentials: "include",
+        // Public pre-login endpoint: do not send cookies. Some APIs apply auth
+        // middleware to all credentialed requests and return 401 for captcha.
+        credentials: "omit",
         headers: {
           "Accept-Language": i18n.language || "en",
         },
@@ -126,11 +128,11 @@ export const captchaService = {
       const verifyUrl = `${API_URL}/auth/verify-captcha`;
       const response = await fetch(verifyUrl, {
         method: "POST",
+        credentials: "omit",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
           "Accept-Language": i18n.language || "en",
         },
-        credentials: "include",
         body: formData,
       });
 

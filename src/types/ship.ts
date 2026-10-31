@@ -46,6 +46,7 @@ export enum ShipItemDocumentTypeEnum {
   PROOF_OF_DELIVERY = "proof_of_delivery",
   CONTAINER_INTERCHANGE_DOCUMENT = "container_interchange_document",
   PROOF_OF_DELIVERY_OF_DOCUMENT = "proof_of_delivery_of_document",
+  PROOF_OF_PAYMENT = "proof_of_payment",
 }
 
 export interface ShipItemDocument {
@@ -60,12 +61,15 @@ export interface ShipItemDocument {
   created_at: string;
   updated_at: string;
   file_name?: string; // Optional helper
+  status?: DocumentStatusEnum; // Document status for PoP workflow
+  uploader?: string; // Who uploaded the document
+  deleted?: boolean; // Soft delete flag
 }
 
 export enum DocumentStatusEnum {
-  PENDING = "Pending",
-  APPROVED = "Approved",
-  REJECTED = "Rejected",
+  PENDING = "PENDING",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
 }
 
 export interface Container {

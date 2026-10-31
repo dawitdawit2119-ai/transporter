@@ -7,6 +7,7 @@
     "gps": "GPS Devices",
     "quotes": "Price Quotes",
     "pod": "POD Documents",
+    "pop": "PoP Documents",
     "org_docs": "Organization Documents",
     "profile": "Profile",
     "settings": "Settings",
@@ -42,7 +43,11 @@
     "view": "View",
     "actions": "Actions",
     "save_changes": "Save Changes",
-    "upload_doc": "Upload Document"
+    "upload_doc": "Upload Document",
+    "search": "Search",
+    "approve": "Approve",
+    "reject": "Reject",
+    "download": "Download"
   },
   "messages": {
     "saving": "Saving..."

@@ -21,6 +21,7 @@ import {
   Lock,
   Anchor,
   ShieldCheck,
+  DollarSign,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/AuthProvider";
@@ -54,6 +55,7 @@ const navigation = [
   { name: "navigation.gps", href: "/gps-devices", icon: Satellite },
   { name: "navigation.quotes", href: "/price-quotes", icon: Tag },
   { name: "navigation.pod", href: "/transporter/pod-documents", icon: FileText },
+  { name: "navigation.pop", href: "/dashboard/pop-documents", icon: DollarSign },
   {
     name: "navigation.org_docs",
     href: "/organization/documents",

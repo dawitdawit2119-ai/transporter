@@ -7,6 +7,7 @@
     "gps": "የጂፒኤስ መሣሪያዎች",
     "quotes": "የዋጋ ግምቶች",
     "pod": "የPOD ሰነዶች",
+    "pop": "የክፍያ ማረጋገጫዎች",
     "org_docs": "የድርጅት ሰነዶች",
     "profile": "መገለጫ",
     "settings": "ቅንብሮች",
@@ -31,18 +32,22 @@
     "add": "ጨምር",
     "next": "ቀጣይ",
     "cancel": "ሰርዝ",
-    "done": "ተጠናቅቋል",
+    "done": "ተጠናቋል",
     "creating": "በመፍጠር ላይ...",
     "uploading": "በመጫን ላይ...",
     "clear_filters": "ማጣሪያዎችን አጽዳ",
     "clear": "አጽዳ",
-    "view_details": "ዝርዝር ይመልከቱ",
+    "view_details": "ዝርዝሮችን ይመልከቱ",
     "edit": "አሻሽል",
     "delete": "ሰርዝ",
     "view": "ተመልከት",
     "actions": "ተግባራት",
     "save_changes": "ለውጦችን አስቀምጥ",
-    "upload_doc": "ሰነድ ይጫኑ"
+    "upload_doc": "ሰነድ ይጫኑ",
+    "search": "ፈል",
+    "approve": "ፍቀድ",
+    "reject": "ክለፍ",
+    "download": "አውርድ"
   },
   "messages": {
     "saving": "በመቀመጥ ላይ..."
