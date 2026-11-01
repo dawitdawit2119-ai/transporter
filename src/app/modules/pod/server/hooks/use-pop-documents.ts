@@ -1,6 +1,15 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { shipApi } from "@/lib/api/ships";
+import { apiFetchJson } from "@/lib/api-client";
 import { ShipItemDocument, ShipItemDocumentTypeEnum, DocumentStatusEnum } from "@/types/ship";
+
+// The backend returns lowercase statuses ("pending"); the UI compares against
+// DocumentStatusEnum ("PENDING"), so normalize once here.
+function normalizeDocument<T extends { status?: unknown }>(doc: T): T {
+  return typeof doc.status === "string"
+    ? { ...doc, status: doc.status.toUpperCase() as DocumentStatusEnum }
+    : doc;
+}
 
 export interface PopDocumentsParams {
   shipItemId?: number | string;
@@ -37,26 +46,12 @@ export function usePopDocuments(params: PopDocumentsParams) {
     queryFn: async () => {
       if (!params.shipItemId) return [];
       
-      const queryParams = new URLSearchParams();
-      
-      // Add filters
-      if (params.status) queryParams.append('status', params.status);
-      if (params.document_type) queryParams.append('document_type', params.document_type);
-      if (params.container_id) queryParams.append('container_id', params.container_id.toString());
-      
-      const queryString = queryParams.toString();
-      const endpoint = queryString
-        ? `/ship-item/${params.shipItemId}/documents/?${queryString}`
-        : `/ship-item/${params.shipItemId}/documents/`;
-
       const response = await shipApi.getShipItemDocuments(params.shipItemId, {
         container_id: params.container_id,
       });
-      
-      // Get the actual data from the API response
-      const documents = response.data || [];
-      
-      // Filter client-side for status since the API might not support it yet
+
+      const documents = (response.data || []).map(normalizeDocument);
+
       let filteredDocuments = documents;
       if (params.status) {
         filteredDocuments = filteredDocuments.filter((doc: ShipItemDocument) => doc.status === params.status);
@@ -76,23 +71,16 @@ export function usePopDocumentsBatch(params: PopDocumentsBatchParams) {
   return useQuery({
     queryKey: ["pop-documents-batch", params],
     queryFn: async () => {
-      // This would be a new endpoint: /ship-item/documents/batch
-      // For now, we'll simulate with existing endpoints
       const queryParams = new URLSearchParams();
-      
-      if (params.status) queryParams.append('status', params.status);
-      if (params.document_type) queryParams.append('document_type', params.document_type);
-      if (params.limit) queryParams.append('limit', params.limit.toString());
-      if (params.offset) queryParams.append('offset', params.offset.toString());
-      
-      // TODO: Replace with actual batch endpoint when available
-      // For now, return empty response
-      return {
-        documents: [],
-        total: 0,
-        limit: params.limit || 50,
-        offset: params.offset || 0,
-      } as PopDocumentsBatchResponse;
+      if (params.status) queryParams.append("status", params.status.toLowerCase());
+      queryParams.append("document_type", params.document_type ?? ShipItemDocumentTypeEnum.PROOF_OF_PAYMENT);
+      if (params.limit) queryParams.append("limit", params.limit.toString());
+      if (params.offset) queryParams.append("offset", params.offset.toString());
+
+      const data = await apiFetchJson<PopDocumentsBatchResponse>(
+        `/ship-item/documents/batch?${queryParams.toString()}`,
+      );
+      return { ...data, documents: data.documents.map(normalizeDocument) };
     },
   });
 }
@@ -111,15 +99,13 @@ export function useUpdateDocumentStatus() {
       documentId: number | string; 
       status: UpdateDocumentStatusParams;
     }) => {
-      // This would be a new endpoint: /ship-item/{shipItemId}/documents/{documentId}/status
-      const endpoint = `/ship-item/${shipItemId}/documents/${documentId}/status`;
-      
-      // TODO: Implement actual API call when endpoint is available
-      console.log('Updating document status:', { shipItemId, documentId, status });
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      await apiFetchJson(`/ship-item/${shipItemId}/documents/${documentId}/status`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          status: status.status.toLowerCase(),
+          rejection_reason: status.rejection_reason,
+        }),
+      });
       return { success: true };
     },
     onSuccess: (_, { shipItemId }) => {
@@ -166,14 +152,9 @@ export function useBulkUpdateDocumentStatus() {
 export function usePopDocumentStats() {
   return useQuery({
     queryKey: ["pop-document-stats"],
-    queryFn: async () => {
-      // This would be a new endpoint for statistics
-      // TODO: Implement actual API call
-      return {
-        pending: 0,
-        approved: 0,
-        rejected: 0,
-      };
-    },
+    queryFn: async () =>
+      apiFetchJson<{ pending: number; approved: number; rejected: number; total?: number }>(
+        `/ship-item/documents/stats?document_type=${ShipItemDocumentTypeEnum.PROOF_OF_PAYMENT}`,
+      ),
   });
 }
