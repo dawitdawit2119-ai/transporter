@@ -1,5 +1,10 @@
 import { authFetch, request, tokenStorage } from "../api-client";
 import i18n from "@/i18n";
+import { appendDeclaredFields } from "@/components/verification/api";
+import type { VerificationSummary } from "@/components/verification/types";
+
+/** Contract §2 declared fields for a libre: plate_number, vin, owner_name. */
+export type TruckDeclaredFields = Record<string, unknown>;
 
 /**
  * Get authorization headers with Bearer token
@@ -36,6 +41,10 @@ export interface TruckDocument {
   file_url?: string;
   presigned_url?: string;
   created_at?: string;
+  status?: string | null;
+  rejection_reason?: string | null;
+  /** Verification summary (contract §5); missing on old uploads. */
+  verification?: VerificationSummary | null;
 }
 
 export interface CreateTruckRequest {
@@ -143,10 +152,16 @@ export const truckApi = {
   /**
    * Upload a document for a truck
    */
-  uploadDocument: async (id: string, file: File, documentType: string) => {
+  uploadDocument: async (
+    id: string,
+    file: File,
+    documentType: string,
+    declaredFields?: TruckDeclaredFields,
+  ) => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("document_type", documentType);
+    appendDeclaredFields(formData, declaredFields);
 
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -233,7 +248,11 @@ export const truckApi = {
   updateDocument: async (
     id: string,
     documentId: string,
-    updateData: { document_type?: string; file?: File },
+    updateData: {
+      document_type?: string;
+      file?: File;
+      declared_fields?: TruckDeclaredFields;
+    },
   ) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -244,6 +263,7 @@ export const truckApi = {
     if (updateData.file) {
       formData.append("file", updateData.file);
     }
+    appendDeclaredFields(formData, updateData.declared_fields);
 
     const response = await authFetch(
       `${API_URL}/truck/${id}/documents/${documentId}`,

@@ -55,5 +55,35 @@
     "upload_error": "ሰነዱን መጫን አልተቻለም",
     "truck_updated": "ተሽከርካሪው በተሳካ ሁኔታ ተሻሽሏል",
     "truck_deleted": "ተሽከርካሪው በተሳካ ሁኔታ ተሰርዟል"
+  },
+  "documents": {
+    "upload_title": "ሰነድ ይጫኑ",
+    "upload_desc": "የሰነድ ዓይነት ይምረጡ፣ ዝርዝሮቹን ይሙሉ እና ፋይሉን ይምረጡ።",
+    "update_title": "ሰነድ ያሻሽሉ",
+    "update_desc": "የሰነዱን ዝርዝሮች ያስተካክሉ ወይም አዲስ ፋይል ይጫኑ።",
+    "required_hint": "* ምልክት ያላቸው መስኮች ግዴታ ናቸው።",
+    "select_type": "የሰነድ ዓይነት ይምረጡ",
+    "file": "ፋይል",
+    "file_optional": "ፋይል (አማራጭ)",
+    "select_file": "ፋይል ይምረጡ",
+    "selected": "የተመረጠ፡ {{name}} ({{size}} KB)",
+    "selected_name": "የተመረጠ፡ {{name}}",
+    "keep_file": "አዲስ ፋይል ካልመረጡ አሁን ያለው ፋይል ይቆያል",
+    "upload": "ይጫኑ",
+    "uploading": "በመጫን ላይ...",
+    "update": "ሰነዱን ያሻሽሉ",
+    "update_success": "ሰነዱ በተሳካ ሁኔታ ተሻሽሏል",
+    "update_error": "ሰነዱን ማሻሻል አልተቻለም",
+    "uploaded_date": "የተጫነበት ቀን",
+    "actions": "ተግባራት",
+    "document": "ሰነድ",
+    "types": {
+      "libre": "ሊብሬ",
+      "other": "ሌላ"
+    },
+    "errors": {
+      "select_file": "እባክዎ ፋይል ይምረጡ",
+      "select_type": "እባክዎ የሰነድ ዓይነት ይምረጡ"
+    }
   }
 }

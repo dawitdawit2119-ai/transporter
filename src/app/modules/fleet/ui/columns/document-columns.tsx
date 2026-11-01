@@ -5,10 +5,12 @@ import { ArrowUpDown, Eye, Trash2, File, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import type { TruckDocument } from "@/lib/api/trucks";
+import { VerificationStatusBadge } from "@/components/verification/verification-status-badge";
 
 export type DocumentTableRow = TruckDocument;
 
 export const documentColumns = (
+  t: (key: string, options?: Record<string, unknown>) => string,
   onView: (url: string) => void,
   onUpdate: (id: number) => void,
   onDelete: (id: number) => void,
@@ -24,7 +26,7 @@ export const documentColumns = (
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             className="text-xs sm:text-sm flex items-center cursor-pointer px-1"
           >
-            Document Type
+            {t("fleet:fields.document_type")}
             <ArrowUpDown className="ml-1 sm:ml-2 h-3 w-3 sm:h-4 sm:w-4" />
           </span>
         );
@@ -36,8 +38,10 @@ export const documentColumns = (
             <File className="h-4 w-4 text-muted-foreground shrink-0" />
             <span className="font-medium text-xs sm:text-sm capitalize">
               {doc.document_type
-                ? doc.document_type.replace(/_/g, " ")
-                : "Document"}
+                ? t(`fleet:documents.types.${doc.document_type}`, {
+                    defaultValue: doc.document_type.replace(/_/g, " "),
+                  })
+                : t("fleet:documents.document")}
             </span>
           </div>
         );
@@ -45,6 +49,22 @@ export const documentColumns = (
       meta: {
         sticky: true,
       },
+    },
+    {
+      accessorKey: "status",
+      id: "status",
+      header: () => (
+        <span className="text-xs sm:text-sm px-1">{t("fleet:fields.status")}</span>
+      ),
+      cell: ({ row }) => (
+        <div className="min-w-[110px]">
+          <VerificationStatusBadge
+            documentStatus={row.original.status}
+            verification={row.original.verification}
+            rejectionReason={row.original.rejection_reason}
+          />
+        </div>
+      ),
     },
     {
       accessorKey: "created_at",
@@ -55,7 +75,7 @@ export const documentColumns = (
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             className="text-xs sm:text-sm flex items-center cursor-pointer px-1"
           >
-            Uploaded Date
+            {t("fleet:documents.uploaded_date")}
             <ArrowUpDown className="ml-1 sm:ml-2 h-3 w-3 sm:h-4 sm:w-4" />
           </span>
         );
@@ -79,7 +99,7 @@ export const documentColumns = (
     {
       id: "actions",
       enableHiding: false,
-      header: () => <div className="text-left">Actions</div>,
+      header: () => <div className="text-left">{t("fleet:documents.actions")}</div>,
       cell: ({ row }) => {
         const doc = row.original;
 

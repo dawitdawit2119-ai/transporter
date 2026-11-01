@@ -24,7 +24,11 @@ import {
   OrganizationDocumentMobileCard,
 } from "../components";
 import { toast } from "sonner";
-import { organizationApi } from "@/lib/api/organization";
+import {
+  organizationApi,
+  type DeclaredFieldsPayload,
+  type OrganizationDocument,
+} from "@/lib/api/organization";
 import { openInApp } from "@/lib/utils/open-in-app";
 import { useTranslation } from "react-i18next";
 
@@ -48,7 +52,11 @@ export function OrganizationDocumentsView() {
   // Filter state
   const [filters, setFilters] = useState<{
     status?: "pending" | "approved" | "rejected" | null;
-    document_type?: "trade_licence" | "id" | "other" | null;
+    document_type?:
+      | "trade_licence"
+      | "authorised_contact_person_company_id"
+      | "other"
+      | null;
     entity_type?: "truck" | "driver" | null;
   }>({});
 
@@ -63,53 +71,42 @@ export function OrganizationDocumentsView() {
     selectedDocumentId || "",
   );
 
-  const handleUploadDocument = async (file: File, documentType: string) => {
-    // Close modal optimistically
-    setIsUploadModalOpen(false);
+  // The upload modal stays open to show the verification result, so these
+  // handlers return the saved document and let errors reach the modal.
+  const handleUploadDocument = async (
+    file: File,
+    documentType: string,
+    declaredFields?: DeclaredFieldsPayload,
+  ): Promise<OrganizationDocument | undefined> => {
+    const doc = await uploadDocumentMutation.mutateAsync({
+      file,
+      documentType,
+      declaredFields,
+    });
+    toast.success(t("organization:messages.upload_success"));
+    return doc;
+  };
 
-    uploadDocumentMutation.mutate(
-      {
-        file,
-        documentType,
-      },
-      {
-        onSuccess: () => {
-          toast.success(t("organization:messages.upload_success"));
-        },
-        onError: (error) => {
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("organization:messages.upload_error"),
-          );
-        },
-      },
-    );
+  const handleReuploadDocument = async (
+    id: number,
+    data: { file: File; declared_fields?: DeclaredFieldsPayload },
+  ): Promise<OrganizationDocument | undefined> => {
+    const doc = await updateDocumentMutation.mutateAsync({ id, data });
+    toast.success(t("organization:messages.update_success"));
+    return doc;
   };
 
   const handleUpdateDocument = async (
     id: string | number,
-    data: { document_type?: string; file?: File },
-  ) => {
-    // Close modal optimistically
-    setIsEditModalOpen(false);
-    setSelectedDocumentId(null);
-
-    updateDocumentMutation.mutate(
-      { id, data },
-      {
-        onSuccess: () => {
-          toast.success(t("organization:messages.update_success"));
-        },
-        onError: (error) => {
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("organization:messages.update_error"),
-          );
-        },
-      },
-    );
+    data: {
+      document_type?: string;
+      file?: File;
+      declared_fields?: DeclaredFieldsPayload;
+    },
+  ): Promise<OrganizationDocument | undefined> => {
+    const doc = await updateDocumentMutation.mutateAsync({ id, data });
+    toast.success(t("organization:messages.update_success"));
+    return doc;
   };
 
   const handleDeleteDocument = (documentId: number) => {
@@ -323,6 +320,7 @@ export function OrganizationDocumentsView() {
         isOpen={isUploadModalOpen}
         onOpenChange={setIsUploadModalOpen}
         onUpload={handleUploadDocument}
+        onReupload={handleReuploadDocument}
         isUploading={uploadDocumentMutation.isPending}
       />
 

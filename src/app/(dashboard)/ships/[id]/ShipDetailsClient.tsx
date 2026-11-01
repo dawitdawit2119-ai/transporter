@@ -1094,6 +1094,7 @@ function ShipDetailsContent() {
           onOpenChange={setManualConfirmModalOpen}
           paymentId={unpaidPayment.id}
           shipId={Number(id)}
+          amountDue={unpaidPayment.total_str ?? unpaidPayment.total}
         />
       )}
 

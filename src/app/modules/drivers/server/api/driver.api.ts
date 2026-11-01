@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/api";
+import { appendDeclaredFields } from "@/components/verification/api";
 import type {
   DriversResponse,
   Driver,
@@ -58,11 +59,17 @@ export const driverApi = {
   //upload
   uploadDriverDocument: (
     driverId: number,
-    payload: { document_type: string; file: File },
+    payload: {
+      document_type: string;
+      file: File;
+      /** Contract §2 declared fields (sent as one JSON multipart field). */
+      declared_fields?: Record<string, unknown>;
+    },
   ) => {
     const formData = new FormData();
     formData.append("document_type", payload.document_type);
     formData.append("file", payload.file);
+    appendDeclaredFields(formData, payload.declared_fields);
 
     return apiRequest<ApiResult<DriverDocument>>(
       `/driver/${driverId}/documents`,

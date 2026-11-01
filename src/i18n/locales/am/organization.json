@@ -25,7 +25,11 @@
   "types": {
     "trade_licence": "የንግድ ፈቃድ",
     "id": "መታወቂያ",
-    "other": "ሌላ ሰነድ"
+    "other": "ሌላ ሰነድ",
+    "authorised_contact_person_company_id": "የተወካይ መታወቂያ",
+    "libre": "ሊብሬ",
+    "driver_id": "የአሽከርካሪ መታወቂያ",
+    "driver_license": "የመንጃ ፈቃድ"
   },
   "entities": {
     "truck": "ተሽከርካሪ",
@@ -42,11 +46,159 @@
     "url_error": "የሰነዱ ሊንክ አልተገኘም",
     "search_placeholder": "ሰነዶችን በአይነት ይፈልጉ...",
     "confirm_delete_title": "ሰነድ ሰርዝ",
-    "confirm_delete_desc": "ይህንን ሰነድ ለመሰረዝ እርግጠኛ ነዎት? ይህ ተግባር ሊመለስ አይችልም።"
+    "confirm_delete_desc": "ይህንን ሰነድ ለመሰረዝ እርግጠኛ ነዎት? ይህ ተግባር ሊመለስ አይችልም።",
+    "keep_current_file": "አሁን ያለው ፋይል ይቆያል"
   },
   "buttons": {
     "upload_doc": "ሰነድ ይጫኑ",
     "edit_doc": "ሰነድ ያስተካክሉ",
     "delete_doc": "ሰነድ ሰርዝ"
+  },
+  "declared": {
+    "title": "የሰነዱ ዝርዝሮች",
+    "hint": "ዝርዝሮቹን በሰነዱ ላይ በታተሙበት መልኩ በትክክል ይጻፉ። በራስ-ሰር ስለምናረጋግጣቸው ትክክለኛ ዝርዝሮች በፍጥነት ሊጸድቁ ይችላሉ።",
+    "optional": "አማራጭ",
+    "prefilled": "ከመዝገብዎ በራስ-ሰር ተሞልቷል። ሰነዱ ላይ የተለየ ከሆነ ይቀይሩት።",
+    "fields": {
+      "trade_licence": {
+        "licence_number": "የንግድ ፈቃድ ቁጥር",
+        "tin": "የግብር ከፋይ መለያ ቁጥር (TIN፣ 10 አሃዝ)",
+        "registered_name": "የተመዘገበ የድርጅት ስም",
+        "expiry_date": "የሚያበቃበት ቀን"
+      },
+      "authorised_contact_person_company_id": {
+        "id_number": "የመታወቂያ ቁጥር",
+        "full_name": "ሙሉ ስም (በመታወቂያው ላይ እንዳለው)",
+        "expiry_date": "የሚያበቃበት ቀን"
+      },
+      "driver_id": {
+        "id_number": "የመታወቂያ ቁጥር",
+        "full_name": "ሙሉ ስም (በመታወቂያው ላይ እንዳለው)",
+        "expiry_date": "የሚያበቃበት ቀን"
+      },
+      "driver_license": {
+        "licence_number": "የመንጃ ፈቃድ ቁጥር",
+        "licence_class": "የፈቃድ ደረጃ",
+        "expiry_date": "የሚያበቃበት ቀን"
+      },
+      "libre": {
+        "plate_number": "የሰሌዳ ቁጥር",
+        "vin": "VIN / የሻሲ ቁጥር",
+        "owner_name": "የባለቤት ስም (በሊብሬው ላይ እንዳለው)"
+      }
+    },
+    "placeholders": {
+      "tin": "0012345678",
+      "vin": "17 ቁምፊዎች፣ ምሳሌ፡ 1HGCM82633A004352",
+      "licence_class": "ምሳሌ፡ ደረቅ ጭነት 1",
+      "plate_number": "ምሳሌ፡ 3-A12345",
+      "licence_number": "በሰነዱ ላይ እንደታተመው",
+      "id_number": "በመታወቂያው ላይ እንደታተመው"
+    },
+    "errors": {
+      "required": "ይህ መስክ ያስፈልጋል",
+      "tin_format": "TIN በትክክል 10 አሃዝ መሆን አለበት",
+      "date_format": "ትክክለኛ ቀን ያስገቡ"
+    },
+    "warnings": {
+      "vin_shape": "VIN አብዛኛውን ጊዜ 17 ቁምፊዎች ያሉት ሲሆን I፣ O ወይም Q ፊደላትን አይይዝም። እባክዎ ያረጋግጡ — አሁንም መጫን ይችላሉ።",
+      "expired": "ይህ ቀን አልፏል። ሰነዱ ጊዜው ያለፈበት ይመስላል፤ ውድቅ ሊደረግ ይችላል።",
+      "expiring_soon": "ይህ ሰነድ በ30 ቀናት ውስጥ ጊዜው ያበቃል።"
+    }
+  },
+  "verification": {
+    "title": "ማረጋገጫ",
+    "checking": "ራስ-ሰር ፍተሻዎች እየተካሄዱ ነው…",
+    "checking_timeout": "ፍተሻዎቹ አሁንም በሂደት ላይ ናቸው። ይህን መስኮት መዝጋት ይችላሉ — ውጤቱ በሰነዱ ላይ ይታያል።",
+    "no_data": "ተጭኗል። ቡድናችን ይህን ሰነድ ይገመግመዋል።",
+    "all_passed": "ሁሉም ራስ-ሰር ፍተሻዎች አልፈዋል።",
+    "issues_title": "እባክዎ የሚከተሉትን ያረጋግጡ፡",
+    "fix_and_reupload": "አስተካክለው በድጋሚ ይጫኑ",
+    "done": "ጨርሰዋል",
+    "review_due": "ግምገማው እስከ {{date}} ይጠበቃል።",
+    "issues_count_one": "{{count}} ችግር",
+    "issues_count_other": "{{count}} ችግሮች",
+    "rejection_reason": "ምክንያት፡ {{reason}}",
+    "check_generic": "ፍተሻ \"{{code}}\" ትኩረት ይፈልጋል።",
+    "status": {
+      "pending_review": "ግምገማ በመጠባበቅ ላይ",
+      "auto_approved": "በራስ-ሰር ጸድቋል",
+      "approved": "ጸድቋል",
+      "rejected": "ውድቅ ተደርጓል",
+      "superseded": "ተተክቷል"
+    },
+    "status_hint": {
+      "pending_review": "ቡድናችን በቅርቡ ይገመግመዋል።",
+      "auto_approved": "በራስ-ሰር ጸድቋል — ሌላ የሚጠበቅብዎ ነገር የለም።",
+      "approved": "ጸድቋል።",
+      "rejected": "ውድቅ ተደርጓል። እባክዎ ችግሩን አስተካክለው በድጋሚ ይጫኑ።"
+    },
+    "risk": {
+      "label": "ስጋት",
+      "low": "ዝቅተኛ",
+      "medium": "መካከለኛ",
+      "high": "ከፍተኛ"
+    },
+    "reasons": {
+      "unreadable": "ፋይሉ አይነበብም",
+      "wrong_document": "የተሳሳተ ሰነድ",
+      "expired": "የሰነዱ ጊዜ አልፏል",
+      "name_mismatch": "ስሙ አይዛመድም",
+      "number_mismatch": "ቁጥሩ አይዛመድም",
+      "containers_mismatch": "ኮንቴይነሮቹ አይዛመዱም",
+      "amount_mismatch": "የገንዘብ መጠኑ አይዛመድም",
+      "suspected_fraud": "የማጭበርበር ጥርጣሬ",
+      "duplicate": "የተደገመ ሰነድ",
+      "other": "ሌላ"
+    },
+    "checks": {
+      "required_fields": {
+        "fail": "አንዳንድ አስፈላጊ የሰነድ ዝርዝሮች አልተሞሉም።",
+        "skipped": "ምንም የሰነድ ዝርዝር ስላልገባ ሰነዱ በሰው ይገመገማል።"
+      },
+      "expiry_valid": {
+        "fail": "የሰነዱ ጊዜ አልፏል።",
+        "warn": "ሰነዱ በ30 ቀናት ውስጥ ጊዜው ያበቃል።"
+      },
+      "tin_format": {
+        "fail": "TIN በትክክል 10 አሃዝ መሆን አለበት።"
+      },
+      "tin_matches_org": {
+        "fail": "TIN ድርጅትዎ ሲመዘገብ ካስገባው TIN ጋር አይዛመድም።"
+      },
+      "name_matches_org": {
+        "fail": "ስሙ ከድርጅትዎ ስም ጋር አይዛመድም።",
+        "warn": "ስሙ ከድርጅትዎ ስም ጋር ይመሳሰላል፤ ግን አንድ አይደለም።"
+      },
+      "name_matches_person": {
+        "fail": "ስሙ በመዝገብ ላይ ካለው ሰው ስም ጋር አይዛመድም።",
+        "warn": "ስሙ በመዝገብ ላይ ካለው ሰው ስም ጋር ይመሳሰላል፤ ግን አንድ አይደለም።"
+      },
+      "licence_unique": {
+        "fail": "ይህ የፈቃድ ቁጥር በሌላ ድርጅት ወይም አሽከርካሪ ጥቅም ላይ ውሏል።"
+      },
+      "plate_vin_match_truck": {
+        "fail": "የሰሌዳ ቁጥሩ ወይም VIN ከዚህ ተሽከርካሪ መዝገብ ጋር አይዛመድም (VIN 17 ቁምፊዎች ያሉት ሲሆን I፣ O ወይም Q አይይዝም)።",
+        "warn": "እባክዎ የሰሌዳ ቁጥሩን እና VIN ከተሽከርካሪው መዝገብ ጋር ያረጋግጡ።"
+      },
+      "amount_matches_payment": {
+        "fail": "የገንዘብ መጠኑ መከፈል ካለበት ኮሚሽን ጋር አይዛመድም።"
+      },
+      "reference_unique": {
+        "fail": "ይህ የማጣቀሻ ቁጥር ለሌላ ክፍያ ጥቅም ላይ ውሏል።"
+      },
+      "payment_date_plausible": {
+        "fail": "የክፍያው ቀን ትክክል ሊሆን አይችልም (ወደፊት ያለ ወይም ደረሰኙ ከመዘጋጀቱ በፊት የሆነ)።",
+        "warn": "እባክዎ የክፍያውን ቀን ያረጋግጡ።"
+      },
+      "file_duplicate": {
+        "fail": "ይህ ፋይል ቀደም ሲል በሌላ ድርጅት ተጭኗል።",
+        "warn": "ይህን ተመሳሳይ ፋይል ቀደም ሲል ለሌላ መዝገብ ጭነውታል።"
+      },
+      "external_bank_lookup": {
+        "fail": "ባንኩ ይህን ግብይት ማረጋገጥ አልቻለም።",
+        "warn": "የባንክ ማረጋገጫው ሊጠናቀቅ አልቻለም። ቡድናችን በእጅ ያረጋግጠዋል።"
+      }
+    }
   }
 }

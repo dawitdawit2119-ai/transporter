@@ -1,7 +1,6 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -18,8 +17,9 @@ import {
   Trash2,
   ExternalLink,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { VerificationStatusBadge } from "@/components/verification/verification-status-badge";
+import type { VerificationSummary } from "@/components/verification/types";
 
 export type OrganizationDocumentTableRow = {
   id: number;
@@ -31,6 +31,9 @@ export type OrganizationDocumentTableRow = {
   entity_name?: string | null;
   presigned_url?: string | null;
   file_name?: string | null;
+  rejection_reason?: string | null;
+  /** Verification summary (absent on old uploads). */
+  verification?: VerificationSummary | null;
 };
 
 export const organizationDocumentColumns = (
@@ -89,33 +92,13 @@ export const organizationDocumentColumns = (
   {
     accessorKey: "status",
     header: t("organization:fields.status"),
-    cell: ({ row }) => {
-      const status = (row.getValue("status") as string).toLowerCase();
-      const statusValue = status.replace(/_/g, "");
-
-      const getStatusColor = (s: string) => {
-        switch (s) {
-          case "approved":
-            return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
-          case "pending":
-            return "bg-amber-500/10 text-amber-600 border-amber-500/20";
-          case "rejected":
-          case "inactive":
-            return "bg-rose-500/10 text-rose-600 border-rose-500/20";
-          default:
-            return "bg-slate-500/10 text-slate-600 border-slate-500/20";
-        }
-      };
-
-      return (
-        <Badge
-          variant="outline"
-          className={cn("capitalize px-2 py-0.5 text-[10px]", getStatusColor(statusValue))}
-        >
-          {t(`organization:tabs.${statusValue}`, { defaultValue: status })}
-        </Badge>
-      );
-    },
+    cell: ({ row }) => (
+      <VerificationStatusBadge
+        documentStatus={row.original.status}
+        verification={row.original.verification}
+        rejectionReason={row.original.rejection_reason}
+      />
+    ),
   },
   {
     accessorKey: "created_at",

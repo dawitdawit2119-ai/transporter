@@ -1,5 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { truckApi, type TruckDocument } from "@/lib/api/trucks";
+import {
+  truckApi,
+  type TruckDeclaredFields,
+  type TruckDocument,
+} from "@/lib/api/trucks";
 import { ApiError } from "./use-create-truck";
 
 export function useTruckDocuments(truckId: string) {
@@ -44,15 +48,18 @@ export function useUploadTruckDocument() {
       truckId,
       file,
       documentType,
+      declaredFields,
     }: {
       truckId: string;
       file: File;
       documentType: string;
-    }) => {
+      declaredFields?: TruckDeclaredFields;
+    }): Promise<TruckDocument> => {
       const response = await truckApi.uploadDocument(
         truckId,
         file,
         documentType,
+        declaredFields,
       );
       if (!response.data) {
         throw new ApiError(
@@ -101,8 +108,12 @@ export function useUpdateTruckDocument() {
     }: {
       truckId: string;
       documentId: string;
-      updateData: { document_type?: string; file?: File };
-    }) => {
+      updateData: {
+        document_type?: string;
+        file?: File;
+        declared_fields?: TruckDeclaredFields;
+      };
+    }): Promise<TruckDocument> => {
       const response = await truckApi.updateDocument(
         truckId,
         documentId,

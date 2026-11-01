@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -17,7 +16,7 @@ import {
   Clock,
   ExternalLink,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { VerificationStatusBadge } from "@/components/verification/verification-status-badge";
 import { format } from "date-fns";
 import type { OrganizationDocumentTableRow } from "../columns/document-columns";
 import { useTranslation } from "react-i18next";
@@ -38,22 +37,6 @@ export function OrganizationDocumentMobileCard({
   isDeleting,
 }: OrganizationDocumentMobileCardProps) {
   const { t } = useTranslation(["organization", "common"]);
-  const status = (document.status || "").toLowerCase().replace(/_/g, "");
-
-  const getStatusColor = (s: string) => {
-    switch (s) {
-      case "approved":
-        return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
-      case "pending":
-        return "bg-amber-500/10 text-amber-600 border-amber-500/20";
-      case "rejected":
-      case "inactive":
-        return "bg-rose-500/10 text-rose-600 border-rose-500/20";
-      default:
-        return "bg-slate-500/10 text-slate-600 border-slate-500/20";
-    }
-  };
-
   return (
     <div className="p-4 rounded-2xl bg-card border border-border/50 shadow-sm active:scale-[0.98] transition-all space-y-4">
       <div className="flex items-start justify-between">
@@ -126,12 +109,11 @@ export function OrganizationDocumentMobileCard({
           <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block">
             {t("organization:fields.status")}
           </span>
-          <Badge
-            variant="outline"
-            className={cn("px-2 py-0 text-[10px] h-5", getStatusColor(status))}
-          >
-            {t(`organization:tabs.${status}`, { defaultValue: document.status })}
-          </Badge>
+          <VerificationStatusBadge
+            documentStatus={document.status}
+            verification={document.verification}
+            rejectionReason={document.rejection_reason}
+          />
         </div>
       </div>
 

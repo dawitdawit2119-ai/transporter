@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { driverApi } from "@/app/modules/drivers/server/api/driver.api";
 import { driverKeys } from "@/app/modules/drivers/server/query-keys";
@@ -8,6 +8,13 @@ import { useDriverDocuments } from "@/app/modules/drivers/server/hooks/use-drive
 import { useUploadDriverDocument } from "@/app/modules/drivers/server/hooks/use-upload-driver-document";
 import { useUpdateDriverDocument } from "@/app/modules/drivers/server/hooks/use-update-driver-document";
 import { useDeleteDriverDocument } from "@/app/modules/drivers/server/hooks/use-delete-driver-document";
+import { useDriver } from "@/app/modules/drivers/server/hooks/use-driver";
+import type { DriverDocument } from "@/app/modules/drivers/server/types";
+import { DeclaredFieldsSection } from "@/components/verification/declared-fields-section";
+import { useDeclaredFields } from "@/components/verification/use-declared-fields";
+import { VerificationFeedback } from "@/components/verification/verification-feedback";
+import { VerificationStatusBadge } from "@/components/verification/verification-status-badge";
+import { extractVerification } from "@/components/verification/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -91,7 +98,14 @@ function DocumentCard({
   onEdit,
   onDelete,
 }: {
-  doc: { id: number; document_type: string; created_at: string };
+  doc: {
+    id: number;
+    document_type: string;
+    created_at: string;
+    status?: string | null;
+    rejection_reason?: string | null;
+    verification?: unknown;
+  };
   onView: () => void;
   onEdit: () => void;
   onDelete: () => void;
@@ -109,6 +123,14 @@ function DocumentCard({
             <Calendar className="h-3 w-3" />
             <span>{format(new Date(doc.created_at), "MMM dd, yyyy")}</span>
           </div>
+          {(doc.status || doc.verification != null) && (
+            <VerificationStatusBadge
+              className="mt-1"
+              documentStatus={doc.status}
+              verification={doc.verification}
+              rejectionReason={doc.rejection_reason}
+            />
+          )}
         </div>
       </div>
       <DropdownMenu>
@@ -151,7 +173,7 @@ function DocumentSkeleton() {
 }
 
 export function DriverDocuments({ driverId }: { driverId: number }) {
-  const { t } = useTranslation(["drivers", "common", "validation"]);
+  const { t } = useTranslation(["drivers", "common", "validation", "organization"]);
   const qc = useQueryClient();
 
   const { data: documents = [], isLoading } = useDriverDocuments(driverId);
@@ -165,6 +187,26 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
   const [editDocId, setEditDocId] = useState<number | null>(null);
   const [errors, setErrors] = useState<UploadErrors>({});
 
+  const [result, setResult] = useState<{ doc: DriverDocument; nonce: number } | null>(null);
+
+  // Pre-fill declared fields from the driver record.
+  const { data: driver } = useDriver(driverId);
+  const driverName = [driver?.first_name, driver?.last_name]
+    .filter((part) => typeof part === "string" && part.trim())
+    .join(" ")
+    .trim();
+  const driverLicenceNumber =
+    typeof driver?.driver_license_number === "string"
+      ? driver.driver_license_number
+      : "";
+  const declaredDefaults = useMemo((): Record<string, string> => {
+    if (documentType === "driver_id") return { full_name: driverName };
+    if (documentType === "driver_license")
+      return { licence_number: driverLicenceNumber };
+    return {};
+  }, [documentType, driverName, driverLicenceNumber]);
+  const declared = useDeclaredFields(documentType, declaredDefaults);
+
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [docToDelete, setDocToDelete] = useState<number | null>(null);
 
@@ -173,6 +215,18 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
     setDocumentType("");
     setEditDocId(null);
     setErrors({});
+    setResult(null);
+    declared.reset();
+  };
+
+  const showResult = (doc: DriverDocument | undefined) => {
+    if (doc && typeof doc.id === "number") {
+      setFile(null);
+      setResult({ doc, nonce: Date.now() });
+    } else {
+      resetForm();
+      setUploadOpen(false);
+    }
   };
 
   /* ---------------- Handlers ---------------- */
@@ -197,10 +251,12 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
       newErrors.file = t("validation:required", { field: t("drivers:fields.file") });
     }
 
+    const declaredFields = declared.validate();
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
+    if (declaredFields === null) return;
 
     if (editDocId && documentType) {
       // Update existing document
@@ -209,11 +265,11 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
           documentId: editDocId,
           document_type: documentType as DriverDocumentType,
           ...(file && { file }),
+          ...(declaredFields && { declared_fields: declaredFields }),
         },
         {
-          onSuccess: () => {
-            resetForm();
-            setUploadOpen(false);
+          onSuccess: (doc) => {
+            showResult(doc);
             toast.success(t("drivers:documents.update_success"));
           },
           onError: (error: unknown) => {
@@ -223,11 +279,15 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
       );
     } else {
       uploadMutation.mutate(
-        { driverId, document_type: documentType as DriverDocumentType, file: file! },
         {
-          onSuccess: () => {
-            resetForm();
-            setUploadOpen(false);
+          driverId,
+          document_type: documentType as DriverDocumentType,
+          file: file!,
+          ...(declaredFields && { declared_fields: declaredFields }),
+        },
+        {
+          onSuccess: (doc) => {
+            showResult(doc);
             toast.success(t("drivers:documents.upload_success"));
           },
           onError: (error: unknown) => {
@@ -239,17 +299,27 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
   };
 
   const openUpload = (docId?: number, docType?: DriverDocumentType) => {
+    resetForm();
     if (docId && docType) {
       setEditDocId(docId);
       setDocumentType(docType);
-    } else {
-      resetForm();
     }
     setUploadOpen(true);
   };
 
-  const backendError = uploadMutation.error
-    ? (uploadMutation.error as Error).message
+  /** From the verification result: back to the form to replace this document. */
+  const handleFixAndReupload = () => {
+    if (!result) return;
+    setEditDocId(result.doc.id);
+    setDocumentType(result.doc.document_type as DriverDocumentType);
+    setResult(null);
+  };
+
+  const mutationError = uploadMutation.error ?? updateMutation.error;
+  const backendError = mutationError
+    ? mutationError instanceof Error
+      ? mutationError.message
+      : t("drivers:documents.upload_error")
     : null;
 
   return (
@@ -300,6 +370,9 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
                 id: doc.id,
                 document_type: doc.document_type,
                 created_at: doc.created_at || new Date().toISOString(),
+                status: doc.status,
+                rejection_reason: doc.rejection_reason,
+                verification: doc.verification,
               }}
               onView={() => handleView(doc.id)}
               onEdit={() =>
@@ -359,8 +432,34 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
             </div>
           </div>
 
+          {result ? (
+            <>
+              <div className="p-4 overflow-y-auto max-h-[70vh]">
+                <VerificationFeedback
+                  subjectType="org_document"
+                  subjectId={result.doc.id}
+                  initial={extractVerification(result.doc)}
+                  nonce={result.nonce}
+                  onFixAndReupload={handleFixAndReupload}
+                  invalidateKeys={[driverKeys.documents(driverId)]}
+                />
+              </div>
+              <div className="shrink-0 bg-background border-t border-border/50 p-4">
+                <Button
+                  onClick={() => {
+                    resetForm();
+                    setUploadOpen(false);
+                  }}
+                  className="w-full h-11 rounded-xl"
+                >
+                  {t("organization:verification.done")}
+                </Button>
+              </div>
+            </>
+          ) : (
+          <>
           {/* Content */}
-          <div className="p-4 space-y-4">
+          <div className="p-4 space-y-4 overflow-y-auto max-h-[70vh]">
             {backendError && (
               <Alert variant="destructive" className="rounded-xl">
                 <AlertDescription>{backendError}</AlertDescription>
@@ -398,6 +497,13 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
                 <p className="text-xs text-red-500">{errors.documentType}</p>
               )}
             </div>
+
+            <DeclaredFieldsSection
+              docType={documentType}
+              state={declared}
+              disabled={uploadMutation.isPending || updateMutation.isPending}
+              idPrefix="driver-doc"
+            />
 
             <div className="space-y-2">
               <Label className="text-xs">
@@ -451,6 +557,8 @@ export function DriverDocuments({ driverId }: { driverId: number }) {
               )}
             </Button>
           </div>
+          </>
+          )}
         </DialogContent>
       </Dialog>
 

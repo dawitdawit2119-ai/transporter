@@ -1,5 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { organizationApi, type OrganizationDocument } from "@/lib/api/organization";
+import {
+  organizationApi,
+  type DeclaredFieldsPayload,
+  type OrganizationDocument,
+} from "@/lib/api/organization";
 
 export interface OrganizationDocumentWithUrl extends OrganizationDocument {
   presigned_url: string;
@@ -40,13 +44,16 @@ export function useUploadOrganizationDocument() {
     mutationFn: async ({
       file,
       documentType,
+      declaredFields,
     }: {
       file: File;
       documentType: string;
+      declaredFields?: DeclaredFieldsPayload;
     }) => {
       const response = await organizationApi.uploadDocument(
         file,
-        documentType
+        documentType,
+        declaredFields,
       );
       if (!response.data) {
         throw new Error(response.error || "Failed to upload document");
@@ -117,6 +124,7 @@ export function useUpdateOrganizationDocument() {
       data: {
         document_type?: string;
         file?: File;
+        declared_fields?: DeclaredFieldsPayload;
       };
     }) => {
       const response = await organizationApi.updateDocument(id, data);

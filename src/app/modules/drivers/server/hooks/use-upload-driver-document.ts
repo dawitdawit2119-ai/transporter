@@ -12,6 +12,7 @@ type UploadInput = {
   driverId: number;
   document_type: string;
   file: File;
+  declared_fields?: Record<string, unknown>;
   replace_document_id?: number;
 };
 
@@ -24,6 +25,7 @@ export function useUploadDriverDocument() {
       const response = await driverApi.uploadDriverDocument(payload.driverId, {
         document_type: payload.document_type,
         file: payload.file,
+        declared_fields: payload.declared_fields,
       });
 
       const resp = response as unknown as Record<string, unknown>;

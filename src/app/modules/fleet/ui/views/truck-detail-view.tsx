@@ -29,7 +29,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { DataTable } from "@/components/ui/data-table";
 import { documentColumns } from "../columns/document-columns";
 import type { DocumentTableRow } from "../columns/document-columns";
-import type { TruckDocument } from "@/lib/api/trucks";
+import type { TruckDeclaredFields, TruckDocument } from "@/lib/api/trucks";
+import { useTranslation } from "react-i18next";
 import { openInApp } from "@/lib/utils/open-in-app";
 import {
   ComplianceCheckBadge,
@@ -42,6 +43,7 @@ interface TruckDetailContentProps {
 
 function TruckDetailContent({ id }: TruckDetailContentProps) {
   const { data: truck } = useTruck(id);
+  const { t } = useTranslation(["fleet", "organization"]);
   const router = useRouter();
   const queryClient = useQueryClient();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -89,20 +91,35 @@ function TruckDetailContent({ id }: TruckDetailContentProps) {
     });
   };
 
-  const handleUploadDocument = async (file: File, documentType: string) => {
-    try {
-      await uploadDocumentMutation.mutateAsync({
-        truckId: id,
-        file,
-        documentType,
-      });
-      // Invalidate documents query to refresh the list
-      queryClient.invalidateQueries({ queryKey: ["truck-documents", id] });
-      toast.success("Document uploaded successfully");
-    } catch (error) {
-      const err = error as Error;
-      toast.error(err.message || "Failed to upload document");
-    }
+  // The modals stay open to show the verification result: return the saved
+  // document and let errors reach the modal (it shows them inline).
+  const handleUploadDocument = async (
+    file: File,
+    documentType: string,
+    declaredFields?: TruckDeclaredFields,
+  ): Promise<TruckDocument | undefined> => {
+    const doc = await uploadDocumentMutation.mutateAsync({
+      truckId: id,
+      file,
+      documentType,
+      declaredFields,
+    });
+    queryClient.invalidateQueries({ queryKey: ["truck-documents", id] });
+    toast.success(t("fleet:messages.upload_success"));
+    return doc;
+  };
+
+  const handleReuploadDocument = async (
+    documentId: number,
+    data: { file: File; declared_fields?: TruckDeclaredFields },
+  ): Promise<TruckDocument | undefined> => {
+    const doc = await updateDocumentMutation.mutateAsync({
+      truckId: id,
+      documentId: String(documentId),
+      updateData: data,
+    });
+    toast.success(t("fleet:documents.update_success"));
+    return doc;
   };
 
   const handleUpdateDocument = (documentId: number) => {
@@ -116,25 +133,20 @@ function TruckDetailContent({ id }: TruckDetailContentProps) {
   const handleUpdateDocumentSubmit = async (
     documentType: string,
     file?: File,
-  ) => {
-    if (!selectedDocument) return;
-    try {
-      await updateDocumentMutation.mutateAsync({
-        truckId: id,
-        documentId: String(selectedDocument.id),
-        updateData: {
-          document_type: documentType,
-          ...(file && { file }),
-        },
-      });
-      setIsUpdateDocumentModalOpen(false);
-      setSelectedDocument(null);
-      toast.success("Document updated successfully");
-    } catch (error) {
-      const err = error as Error;
-      console.error("Failed to update document:", err);
-      toast.error(err.message || "Failed to update document");
-    }
+    declaredFields?: TruckDeclaredFields,
+  ): Promise<TruckDocument | undefined> => {
+    if (!selectedDocument) return undefined;
+    const doc = await updateDocumentMutation.mutateAsync({
+      truckId: id,
+      documentId: String(selectedDocument.id),
+      updateData: {
+        document_type: documentType,
+        ...(file && { file }),
+        ...(declaredFields && { declared_fields: declaredFields }),
+      },
+    });
+    toast.success(t("fleet:documents.update_success"));
+    return doc;
   };
 
   const handleDeleteDocument = (documentId: number) => {
@@ -397,6 +409,8 @@ function TruckDetailContent({ id }: TruckDetailContentProps) {
           {/* Documents Table */}
           <DataTable
             columns={documentColumns(
+              (key: string, options?: Record<string, unknown>) =>
+                String(t(key, options ?? {})),
               handleViewDocument,
               handleUpdateDocument,
               handleDeleteDocument,
@@ -436,15 +450,21 @@ function TruckDetailContent({ id }: TruckDetailContentProps) {
       <UploadDocumentModal
         isOpen={isUploadModalOpen}
         onOpenChange={setIsUploadModalOpen}
+        truck={truck}
         onUpload={handleUploadDocument}
+        onReupload={handleReuploadDocument}
         isUploading={uploadDocumentMutation.isPending}
       />
 
       {/* Update Document Modal */}
       <UpdateDocumentModal
         document={selectedDocument}
+        truck={truck}
         isOpen={isUpdateDocumentModalOpen}
-        onOpenChange={setIsUpdateDocumentModalOpen}
+        onOpenChange={(open) => {
+          setIsUpdateDocumentModalOpen(open);
+          if (!open) setSelectedDocument(null);
+        }}
         onUpdate={handleUpdateDocumentSubmit}
         isUpdating={updateDocumentMutation.isPending}
       />

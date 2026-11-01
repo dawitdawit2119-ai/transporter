@@ -1,4 +1,9 @@
 import { request, type ApiResponse } from "@/lib/api-client";
+import { appendDeclaredFields } from "@/components/verification/api";
+import type { VerificationSummary } from "@/components/verification/types";
+
+/** Contract §2: typed from the document, sent as one JSON multipart field. */
+export type DeclaredFieldsPayload = Record<string, unknown>;
 
 export interface OrganizationDocument {
   id: number;
@@ -13,16 +18,21 @@ export interface OrganizationDocument {
   deleted?: boolean;
   created_at?: string;
   updated_at?: string;
+  rejection_reason?: string | null;
+  /** Verification summary (contract §5); missing on old uploads. */
+  verification?: VerificationSummary | null;
 }
 
 export interface CreateOrganizationDocumentRequest {
   file: File;
   document_type: string;
+  declared_fields?: DeclaredFieldsPayload;
 }
 
 export interface UpdateOrganizationDocumentRequest {
   document_type?: string;
   file?: File; // Optional file for overwrite
+  declared_fields?: DeclaredFieldsPayload;
 }
 
 export interface OrganizationDocumentListResponse {
@@ -35,10 +45,15 @@ export const organizationApi = {
    * Upload a document for the organization
    * POST /api/v1/organization/documents
    */
-  uploadDocument: async (file: File, documentType: string) => {
+  uploadDocument: async (
+    file: File,
+    documentType: string,
+    declaredFields?: DeclaredFieldsPayload,
+  ) => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("document_type", documentType);
+    appendDeclaredFields(formData, declaredFields);
 
     return request<OrganizationDocument>("/organization/documents", {
       method: "POST",
@@ -86,6 +101,7 @@ export const organizationApi = {
     if (data.file) {
       formData.append("file", data.file);
     }
+    appendDeclaredFields(formData, data.declared_fields);
 
     return request<OrganizationDocument>(
       `/organization/documents/${documentId}/update`,

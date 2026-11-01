@@ -290,6 +290,31 @@
     "remove": "Remove",
     "upload_text": "Click to upload or drag and drop",
     "upload_hint": "PDF, JPG, PNG (Max 10MB)",
-    "submit_button": "Submit"
+    "submit_button": "Submit",
+    "amount": "Amount paid (ETB)",
+    "amount_hint": "Pre-filled with the commission due. Enter exactly what you paid.",
+    "amount_differs": "This is different from the commission due ({{amount}} ETB). The payment may not be confirmed automatically.",
+    "bank": "Paid with",
+    "bank_placeholder": "Select bank or wallet",
+    "banks": {
+      "cbe": "Commercial Bank of Ethiopia (CBE)",
+      "telebirr": "Telebirr",
+      "cbe_birr": "CBE Birr",
+      "awash": "Awash Bank",
+      "dashen": "Dashen Bank",
+      "abyssinia": "Bank of Abyssinia",
+      "other": "Other"
+    },
+    "account_suffix": "Last 8 digits of the account you paid from",
+    "account_suffix_hint": "CBE receipts are looked up using the reference number together with the last 8 digits of the payer's account. Without it we can't confirm the payment automatically, so it goes to manual review.",
+    "submitted": "Your payment confirmation was submitted.",
+    "errors": {
+      "required": "This field is required",
+      "amount": "Enter a valid amount greater than 0",
+      "bank": "Select the bank or wallet you paid with",
+      "account_suffix": "Enter exactly 8 digits",
+      "future_date": "The payment date can't be in the future",
+      "file": "Upload the receipt"
+    }
   }
 }

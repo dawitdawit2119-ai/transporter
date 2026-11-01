@@ -1,6 +1,7 @@
 import { authFetch, request, tokenStorage } from "../api-client";
 import { apiRequest } from "../api";
 import i18n from "@/i18n";
+import { appendDeclaredFields } from "@/components/verification/api";
 import {
   Ship,
   ShipDocument,
@@ -112,7 +113,25 @@ export interface ManualConfirmationRequest {
   note?: string;
   reference_doc_file?: File;
   transaction_receipt?: File;
+  /** Commission receipt fields (document-verification contract §2), sent as plain form fields. */
+  amount?: number;
+  bank?: CommissionReceiptBank;
+  /** Last 8 digits of the payer account; CBE needs it for the lookup. */
+  account_suffix?: string;
+  /** Same values as the plain fields, as the contract's `declared_fields` JSON. */
+  declared_fields?: Record<string, unknown>;
 }
+
+export const COMMISSION_RECEIPT_BANKS = [
+  "cbe",
+  "telebirr",
+  "cbe_birr",
+  "awash",
+  "dashen",
+  "abyssinia",
+  "other",
+] as const;
+export type CommissionReceiptBank = (typeof COMMISSION_RECEIPT_BANKS)[number];
 
 export const shipApi = {
   /**
@@ -450,6 +469,12 @@ export const shipApi = {
       formData.append("reference_doc_file", data.reference_doc_file);
     if (data.transaction_receipt)
       formData.append("transaction_receipt", data.transaction_receipt);
+    if (data.amount !== undefined && Number.isFinite(data.amount))
+      formData.append("amount", String(data.amount));
+    if (data.bank) formData.append("bank", data.bank);
+    if (data.account_suffix)
+      formData.append("account_suffix", data.account_suffix);
+    appendDeclaredFields(formData, data.declared_fields);
 
     return apiRequest<Record<string, unknown>>(
       `/transporter/manual-confirmation-request`,

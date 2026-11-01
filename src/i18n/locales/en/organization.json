@@ -25,7 +25,11 @@
   "types": {
     "trade_licence": "Trade Licence",
     "id": "Personal ID",
-    "other": "Other Document"
+    "other": "Other Document",
+    "authorised_contact_person_company_id": "Contact Person ID",
+    "libre": "Libre",
+    "driver_id": "Driver ID",
+    "driver_license": "Driving Licence"
   },
   "entities": {
     "truck": "Truck",
@@ -42,11 +46,159 @@
     "url_error": "Document URL not available",
     "search_placeholder": "Search documents by type...",
     "confirm_delete_title": "Delete Document",
-    "confirm_delete_desc": "Are you sure you want to delete this document? This action cannot be undone."
+    "confirm_delete_desc": "Are you sure you want to delete this document? This action cannot be undone.",
+    "keep_current_file": "The current file will be kept"
   },
   "buttons": {
     "upload_doc": "Upload Document",
     "edit_doc": "Edit Document",
     "delete_doc": "Delete Document"
+  },
+  "declared": {
+    "title": "Document details",
+    "hint": "Type the details exactly as they are printed on the document. We check them automatically, so correct details can be approved faster.",
+    "optional": "optional",
+    "prefilled": "Pre-filled from your records. Change it if the document says otherwise.",
+    "fields": {
+      "trade_licence": {
+        "licence_number": "Trade licence number",
+        "tin": "TIN (10 digits)",
+        "registered_name": "Registered business name",
+        "expiry_date": "Expiry date"
+      },
+      "authorised_contact_person_company_id": {
+        "id_number": "ID number",
+        "full_name": "Full name (as on the ID)",
+        "expiry_date": "Expiry date"
+      },
+      "driver_id": {
+        "id_number": "ID number",
+        "full_name": "Full name (as on the ID)",
+        "expiry_date": "Expiry date"
+      },
+      "driver_license": {
+        "licence_number": "Driving licence number",
+        "licence_class": "Licence class",
+        "expiry_date": "Expiry date"
+      },
+      "libre": {
+        "plate_number": "Plate number",
+        "vin": "VIN / chassis number",
+        "owner_name": "Owner name (as on the libre)"
+      }
+    },
+    "placeholders": {
+      "tin": "0012345678",
+      "vin": "17 characters, e.g. 1HGCM82633A004352",
+      "licence_class": "e.g. Dry cargo 1",
+      "plate_number": "e.g. 3-A12345",
+      "licence_number": "As printed on the document",
+      "id_number": "As printed on the ID"
+    },
+    "errors": {
+      "required": "This field is required",
+      "tin_format": "The TIN must be exactly 10 digits",
+      "date_format": "Enter a valid date"
+    },
+    "warnings": {
+      "vin_shape": "A VIN is usually 17 characters and never contains the letters I, O or Q. Please check it — you can still upload.",
+      "expired": "This date is in the past. The document looks expired and will probably be rejected.",
+      "expiring_soon": "This document expires within 30 days."
+    }
+  },
+  "verification": {
+    "title": "Verification",
+    "checking": "Running automatic checks…",
+    "checking_timeout": "The checks are still running. You can close this window — the result will show on the document.",
+    "no_data": "Uploaded. Our team will review this document.",
+    "all_passed": "All automatic checks passed.",
+    "issues_title": "Please check the following:",
+    "fix_and_reupload": "Fix and re-upload",
+    "done": "Done",
+    "review_due": "Expected review by {{date}}.",
+    "issues_count_one": "{{count}} issue",
+    "issues_count_other": "{{count}} issues",
+    "rejection_reason": "Reason: {{reason}}",
+    "check_generic": "Check \"{{code}}\" needs attention.",
+    "status": {
+      "pending_review": "Pending review",
+      "auto_approved": "Auto-approved",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "superseded": "Replaced"
+    },
+    "status_hint": {
+      "pending_review": "Our team will review it shortly.",
+      "auto_approved": "Approved automatically — nothing else to do.",
+      "approved": "Approved.",
+      "rejected": "Rejected. Please fix the problem and upload again."
+    },
+    "risk": {
+      "label": "Risk",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "reasons": {
+      "unreadable": "The file is unreadable",
+      "wrong_document": "Wrong document",
+      "expired": "The document has expired",
+      "name_mismatch": "The name does not match",
+      "number_mismatch": "The number does not match",
+      "containers_mismatch": "The containers do not match",
+      "amount_mismatch": "The amount does not match",
+      "suspected_fraud": "Suspected fraud",
+      "duplicate": "Duplicate document",
+      "other": "Other"
+    },
+    "checks": {
+      "required_fields": {
+        "fail": "Some required document details are missing.",
+        "skipped": "No document details were entered, so this document goes to manual review."
+      },
+      "expiry_valid": {
+        "fail": "The document has expired.",
+        "warn": "The document expires within 30 days."
+      },
+      "tin_format": {
+        "fail": "The TIN must be exactly 10 digits."
+      },
+      "tin_matches_org": {
+        "fail": "The TIN does not match the TIN your organization registered with."
+      },
+      "name_matches_org": {
+        "fail": "The name does not match your organization's name.",
+        "warn": "The name is similar to, but not the same as, your organization's name."
+      },
+      "name_matches_person": {
+        "fail": "The name does not match the person on record.",
+        "warn": "The name is similar to, but not the same as, the person on record."
+      },
+      "licence_unique": {
+        "fail": "This licence number is already used by another organization or driver."
+      },
+      "plate_vin_match_truck": {
+        "fail": "The plate number or VIN does not match this truck's record (a VIN has 17 characters without I, O or Q).",
+        "warn": "Please check the plate number and VIN against the truck record."
+      },
+      "amount_matches_payment": {
+        "fail": "The amount does not match the commission due."
+      },
+      "reference_unique": {
+        "fail": "This reference number has already been used for another payment."
+      },
+      "payment_date_plausible": {
+        "fail": "The payment date is not possible (in the future or before the invoice was created).",
+        "warn": "Please check the payment date."
+      },
+      "file_duplicate": {
+        "fail": "This exact file was already uploaded by another organization.",
+        "warn": "You already uploaded this same file for another record."
+      },
+      "external_bank_lookup": {
+        "fail": "The bank could not confirm this transaction.",
+        "warn": "The bank lookup could not be completed. Our team will check it manually."
+      }
+    }
   }
 }

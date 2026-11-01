@@ -21,6 +21,12 @@ import { useUploadTruckDocument } from "../../server/hooks/use-truck-documents";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { humanizeError } from "@/lib/utils/error-humanizer";
+import type { TruckDocument } from "@/lib/api/trucks";
+import { DeclaredFieldsSection } from "@/components/verification/declared-fields-section";
+import { useDeclaredFields } from "@/components/verification/use-declared-fields";
+import { VerificationFeedback } from "@/components/verification/verification-feedback";
+import { extractVerification } from "@/components/verification/types";
+import { useLibreDefaults } from "./upload-document-modal";
 import {
   Dialog,
   DialogContent,
@@ -87,11 +93,26 @@ export function AddTruckModal({ onSuccess, variant = "default" }: AddTruckModalP
   const [documentType, setDocumentType] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  /** Last uploaded document (shows its verification result in step 2). */
+  const [uploadResult, setUploadResult] = useState<{
+    doc: TruckDocument;
+    nonce: number;
+  } | null>(null);
+  const [createdTruck, setCreatedTruck] = useState<{
+    plate_number: string;
+    vin: string;
+  } | null>(null);
 
   const createTruckMutation = useCreateTruck();
   const uploadDocumentMutation = useUploadTruckDocument();
 
   const { t } = useTranslation(["fleet", "common", "validation"]);
+  const libreDefaults = useLibreDefaults(createdTruck);
+  const declared = useDeclaredFields(
+    documentType,
+    documentType === "libre" ? libreDefaults : null,
+  );
+  const { reset: resetDeclared } = declared;
 
   const form = useForm<TruckFormValues>({
     resolver: zodResolver(truckFormSchema),
@@ -116,9 +137,12 @@ export function AddTruckModal({ onSuccess, variant = "default" }: AddTruckModalP
       setCreatedTruckId(null);
       setSelectedFile(null);
       setDocumentType("");
+      setUploadResult(null);
+      setCreatedTruck(null);
+      resetDeclared();
       form.reset();
     }
-  }, [isOpen, form]);
+  }, [isOpen, form, resetDeclared]);
 
   async function onSubmit(values: TruckFormValues) {
     try {
@@ -134,6 +158,8 @@ export function AddTruckModal({ onSuccess, variant = "default" }: AddTruckModalP
 
       if (newTruckId) {
         setCreatedTruckId(newTruckId);
+        setCreatedTruck({ plate_number: values.plate_number, vin: values.vin });
+        setDocumentType("libre");
         setStep(2);
         toast.success(t("fleet:messages.truck_created_upload"));
       } else {
@@ -506,11 +532,18 @@ export function AddTruckModal({ onSuccess, variant = "default" }: AddTruckModalP
                         <SelectValue placeholder={t("common:labels.select_document_type", { defaultValue: "Select document type" })} />
                       </SelectTrigger>
                       <SelectContent className="rounded-xl">
-                        <SelectItem value="libre">Libre</SelectItem>
+                        <SelectItem value="libre">{t("fleet:documents.types.libre")}</SelectItem>
                         <SelectItem value="other">{t("common:labels.other", { defaultValue: "Other" })}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
+
+                  <DeclaredFieldsSection
+                    docType={documentType}
+                    state={declared}
+                    disabled={uploadDocumentMutation.isPending}
+                    idPrefix="new-truck"
+                  />
 
                   <div className="space-y-2">
                     <Label htmlFor="file">{t("common:labels.file", { defaultValue: "File" })}</Label>
@@ -550,15 +583,20 @@ export function AddTruckModal({ onSuccess, variant = "default" }: AddTruckModalP
                     disabled={!selectedFile || !documentType || uploadDocumentMutation.isPending}
                     onClick={async () => {
                       if (selectedFile && documentType && createdTruckId) {
+                        const declaredFields = declared.validate();
+                        if (declaredFields === null) return;
                         try {
-                          await uploadDocumentMutation.mutateAsync({
+                          const doc = await uploadDocumentMutation.mutateAsync({
                             truckId: String(createdTruckId),
                             file: selectedFile,
                             documentType,
+                            declaredFields,
                           });
+                          if (doc && typeof doc.id === "number") {
+                            setUploadResult({ doc, nonce: Date.now() });
+                          }
                           toast.success(t("fleet:messages.upload_success"));
                           setSelectedFile(null);
-                          setDocumentType("");
                           if (fileInputRef.current) fileInputRef.current.value = "";
                         } catch {
                           toast.error(t("fleet:messages.upload_error"));
@@ -579,6 +617,22 @@ export function AddTruckModal({ onSuccess, variant = "default" }: AddTruckModalP
                     )}
                   </Button>
                 </div>
+
+                {uploadResult && (
+                  <div className="rounded-xl border border-border/60 p-4">
+                    <VerificationFeedback
+                      subjectType="org_document"
+                      subjectId={uploadResult.doc.id}
+                      initial={extractVerification(uploadResult.doc)}
+                      nonce={uploadResult.nonce}
+                      invalidateKeys={
+                        createdTruckId
+                          ? [["truck-documents", String(createdTruckId)]]
+                          : undefined
+                      }
+                    />
+                  </div>
+                )}
 
                 <div className="bg-amber-50 border border-amber-100 p-4 rounded-xl flex items-start gap-3">
                   <XCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />

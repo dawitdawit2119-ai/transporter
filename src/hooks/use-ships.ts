@@ -4,6 +4,7 @@ import {
   GetShipsParams,
   AssignTruckRequest,
   AssignDriverRequest,
+  type ManualConfirmationRequest,
 } from "@/lib/api/ships";
 import { CreateOrderRequest } from "@/types/ship";
 import { toast } from "sonner";
@@ -226,16 +227,7 @@ export function useManualPaymentConfirmation(shipId: string | number) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (data: {
-      payment_id: number;
-      ship_id: number;
-      reference_id?: string;
-      reference_url?: string;
-      date?: string;
-      note?: string;
-      reference_doc_file?: File;
-      transaction_receipt?: File;
-    }) => {
+    mutationFn: async (data: ManualConfirmationRequest) => {
       return shipApi.requestManualConfirmation(data);
     },
     onSuccess: () => {

@@ -55,5 +55,35 @@
     "upload_error": "Failed to upload document",
     "truck_updated": "Truck updated successfully",
     "truck_deleted": "Truck deleted successfully"
+  },
+  "documents": {
+    "upload_title": "Upload Document",
+    "upload_desc": "Select a document type, fill in the details and choose the file.",
+    "update_title": "Update Document",
+    "update_desc": "Correct the document details or upload a new file.",
+    "required_hint": "Fields marked with * are required.",
+    "select_type": "Select document type",
+    "file": "File",
+    "file_optional": "File (optional)",
+    "select_file": "Select File",
+    "selected": "Selected: {{name}} ({{size}} KB)",
+    "selected_name": "Selected: {{name}}",
+    "keep_file": "The current file will be kept if no new file is selected",
+    "upload": "Upload",
+    "uploading": "Uploading...",
+    "update": "Update Document",
+    "update_success": "Document updated successfully",
+    "update_error": "Failed to update document",
+    "uploaded_date": "Uploaded Date",
+    "actions": "Actions",
+    "document": "Document",
+    "types": {
+      "libre": "Libre",
+      "other": "Other"
+    },
+    "errors": {
+      "select_file": "Please select a file",
+      "select_type": "Please select a document type"
+    }
   }
 }
