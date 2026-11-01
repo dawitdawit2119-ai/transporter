@@ -16,6 +16,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { DocumentList } from "./DocumentList";
+import { ShipItemStatusBadge } from "@/app/modules/shipments/ui/components/ship-status-badge";
 import { PodUploadModal } from "./PodUploadModal";
 import { shipApi } from "@/lib/api/ships";
 import { truckApi } from "@/lib/api/trucks";
@@ -173,12 +174,7 @@ export function ShipItemPodCard({
         <div className="pb-1 pt-2 px-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <h2 className="text-base font-bold">Item #{shipItem.id}</h2>
-            <Badge
-              variant="outline"
-              className="capitalize bg-primary/10 text-primary border-primary/30 text-xs h-5"
-            >
-              {shipItem.status.replace(/_/g, " ")}
-            </Badge>
+            <ShipItemStatusBadge status={shipItem.status} size="sm" />
           </div>
         </div>
 
@@ -327,12 +323,7 @@ export function ShipItemPodCard({
         <div className="pb-1 pt-2 px-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <h2 className="text-base font-bold">Item #{shipItem.id}</h2>
-            <Badge
-              variant="outline"
-              className="capitalize bg-blue-500/10 text-blue-600 border-blue-200 text-xs h-5"
-            >
-              {shipItem.status.replace(/_/g, " ")}
-            </Badge>
+            <ShipItemStatusBadge status={shipItem.status} size="sm" />
           </div>
         </div>
 

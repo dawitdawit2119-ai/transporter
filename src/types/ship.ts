@@ -25,13 +25,19 @@ export enum ShipStatusEnum {
   COMPLETED = "completed",
 }
 
+/**
+ * Ship item (trip) status, as returned by the backend (lower case).
+ * accepted_by_shipper -> started (commission paid) -> picked_up -> delivered
+ * Rules live in src/app/modules/shipments/server/types/ship-status.ts.
+ */
 export enum ShipItemStatusEnum {
-  CREATED = "Created",
-  ASSIGNED = "Assigned",
-  LOADED = "Loaded",
-  IN_TRANSIT = "In Transit",
-  DELIVERED = "Delivered",
-  PENDING = "Pending",
+  CREATED = "created",
+  PRICED = "priced",
+  ACCEPTED_BY_SHIPPER = "accepted_by_shipper",
+  REJECTED_BY_SHIPPER = "rejected_by_shipper",
+  STARTED = "started",
+  PICKED_UP = "picked_up",
+  DELIVERED = "delivered",
 }
 
 export enum ShipDocumentTypeEnum {
@@ -61,7 +67,11 @@ export interface ShipItemDocument {
   created_at: string;
   updated_at: string;
   file_name?: string; // Optional helper
+  // NB: the backend sends lower case ("approved" | "pending" | "in_active")
   status?: DocumentStatusEnum; // Document status for PoP workflow
+  deleted_at?: string | null;
+  expired_at?: string | null;
+  rejection_reason?: string | null;
   uploader?: string; // Who uploaded the document
   deleted?: boolean; // Soft delete flag
 }

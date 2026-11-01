@@ -16,7 +16,7 @@ i18n
     resources,
     fallbackLng: FALLBACK_LANGUAGE,
     defaultNS: DEFAULT_NAMESPACES[0],
-    ns: ["common", "auth", "validation", "shipment", "container", "organization", "dashboard", "gps", "price_quotes", "pod"],
+    ns: ["common", "auth", "validation", "dashboard", "shipments", "fleet", "drivers", "organization", "profile", "gps", "price_quotes", "pod", "onboarding", "finance", "trips", "compliance", "claims", "settings"],
 
     interpolation: {
       escapeValue: false, // React already escapes

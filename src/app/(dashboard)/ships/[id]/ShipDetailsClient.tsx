@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, Suspense, useEffect, useMemo } from "react";
+import { useState, Suspense, useEffect, useMemo, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { FileOpener } from "@capacitor-community/file-opener";
@@ -31,13 +32,11 @@ import {
   useShip,
   useAssignTruck,
   useAssignDriver,
-  useMarkAsDelivered,
   useShipPayments,
   useCreatePaymentOrder,
   useShipDocuments,
 } from "@/hooks/use-ships";
 import { useReceiptGeneration } from "@/hooks/use-receipt-generation";
-import { useAuth } from "@/components/providers/AuthProvider";
 import { useTrucksQuery } from "@/hooks/use-trucks-query";
 import { useDrivers } from "@/hooks/use-drivers";
 import { ContainersModal } from "./containers-modal";
@@ -51,11 +50,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { DataTable } from "@/components/ui/data-table";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useShipItemsColumns } from "./ship-items-columns";
-import { AssignModal } from "./assign-modal";
+import { AssignModal, type AssignResult } from "./assign-modal";
 import { ShipTrackingView } from "./ship-tracking-view";
 import { toast } from "sonner";
 import { shipApi } from "@/lib/api/ships";
@@ -65,91 +62,16 @@ import { useShipperInfo } from "@/hooks/use-shipper-info";
 import { useTranslation } from "react-i18next";
 
 import { OrganizationDocument } from "@/lib/api/organization";
-
-// Status Badge Component
-function StatusBadge({ status }: { status: string }) {
-  const { t } = useTranslation("shipments");
-  const getConfig = (s: string) => {
-    const normalized = s?.toLowerCase();
-    switch (normalized) {
-      case "created":
-        return {
-          dot: "bg-slate-400",
-          text: "text-slate-700",
-          bg: "bg-slate-400/10",
-        };
-      case "price_requested":
-        return {
-          dot: "bg-orange-500",
-          text: "text-orange-700",
-          bg: "bg-orange-500/10",
-        };
-      case "priced":
-        return {
-          dot: "bg-purple-500",
-          text: "text-purple-700",
-          bg: "bg-purple-500/10",
-        };
-      case "accepted_by_shipper":
-        return {
-          dot: "bg-blue-500",
-          text: "text-blue-700",
-          bg: "bg-blue-500/10",
-        };
-      case "rejected_by_shipper":
-        return { dot: "bg-red-500", text: "text-red-700", bg: "bg-red-500/10" };
-      case "allocated":
-        return {
-          dot: "bg-indigo-500",
-          text: "text-indigo-700",
-          bg: "bg-indigo-500/10",
-        };
-      case "ready_for_pickup":
-        return {
-          dot: "bg-lime-500",
-          text: "text-lime-700",
-          bg: "bg-lime-500/10",
-        };
-      case "in_transit":
-        return {
-          dot: "bg-amber-500",
-          text: "text-amber-700",
-          bg: "bg-amber-500/10",
-        };
-      case "delivered":
-        return {
-          dot: "bg-cyan-500",
-          text: "text-cyan-700",
-          bg: "bg-cyan-500/10",
-        };
-      case "completed":
-        return {
-          dot: "bg-emerald-500",
-          text: "text-emerald-700",
-          bg: "bg-emerald-500/10",
-        };
-      default:
-        return {
-          dot: "bg-slate-400",
-          text: "text-slate-700",
-          bg: "bg-slate-400/10",
-        };
-    }
-  };
-  const config = getConfig(status);
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold",
-        config.bg,
-        config.text,
-      )}
-    >
-      <span className={cn("h-1.5 w-1.5 rounded-full", config.dot)} />
-      {status?.replace(/_/g, " ") || "Unknown"}
-    </span>
-  );
-}
+import { shipKeys } from "@/hooks/use-ships";
+import { ShipStatusBadge } from "@/app/modules/shipments/ui/components/ship-status-badge";
+import { ShipItemTripCard } from "@/app/modules/shipments/ui/components/ship-item-trip-card";
+import { ShipmentMilestonesCard } from "@/app/modules/shipments/ui/components/shipment-milestones-card";
+import { CustomsDeclarationsCard } from "@/app/modules/shipments/ui/components/customs-declarations-card";
+import { ShipDocumentsVaultCard } from "@/app/modules/shipments/ui/components/ship-documents-vault-card";
+import {
+  hasTrackingHistory,
+  isAwaitingCommission,
+} from "@/app/modules/shipments/server/types/ship-status";
 
 // Loading Skeleton
 function DetailSkeleton() {
@@ -175,8 +97,9 @@ function ShipDetailsContent() {
   const rawId = searchParams.get("id") || (params.id as string);
   const id = rawId && rawId !== "placeholder" ? rawId : "";
   const router = useRouter();
-  const { t } = useTranslation(["shipments", "common"]);
-  const shipItemColumns = useShipItemsColumns();
+  const { t } = useTranslation(["shipments", "common", "trips"]);
+  const queryClient = useQueryClient();
+  const paymentCardRef = useRef<HTMLDivElement>(null);
 
   // State
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
@@ -233,10 +156,8 @@ function ShipDetailsContent() {
   const createPaymentOrder = useCreatePaymentOrder(id || "0");
   const assignTruck = useAssignTruck(id || "0");
   const assignDriver = useAssignDriver(id || "0");
-  const markAsDelivered = useMarkAsDelivered(id || "0");
   const { generateReceipt, isGenerating: isGeneratingReceipt } =
     useReceiptGeneration();
-  const { user } = useAuth();
 
   const paymentsList = useMemo(() => {
     if (!payments) return [];
@@ -295,9 +216,13 @@ function ShipDetailsContent() {
         });
 
         // Listen for browser close event to refresh payment status
+        // (once the commission is paid the ship moves to "allocated")
         let listenerHandle: { remove: () => void } | null = null;
         void Browser.addListener("browserFinished", () => {
           listenerHandle?.remove();
+          queryClient.invalidateQueries({ queryKey: shipKeys.payments(id) });
+          queryClient.invalidateQueries({ queryKey: shipKeys.detail(id) });
+          queryClient.invalidateQueries({ queryKey: shipKeys.lists() });
         }).then((handle) => {
           listenerHandle = handle;
         });
@@ -306,7 +231,7 @@ function ShipDetailsContent() {
         window.location.href = paymentUrl;
       }
     }
-  }, [createPaymentOrder.data, createPaymentOrder.isSuccess, router]);
+  }, [createPaymentOrder.data, createPaymentOrder.isSuccess, router, queryClient, id]);
 
   if (!id) return <DetailSkeleton />;
 
@@ -416,16 +341,17 @@ function ShipDetailsContent() {
     setAssignModalOpen(true);
   };
 
-  const handleMarkAsDelivered = (shipItem: ShipItem) => {
-    markAsDelivered.mutate(shipItem.id);
+  const scrollToPayment = () => {
+    paymentCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const handleAssign = (
+  const handleAssign = async (
     shipItemId: number,
     truckId: number | null,
     driverId: number | null,
-  ) => {
-    if (!selectedShipItem) return;
+  ): Promise<AssignResult> => {
+    const result: AssignResult = {};
+    if (!selectedShipItem) return result;
 
     // Get current IDs for comparison
     const currentTruckId =
@@ -439,15 +365,25 @@ function ShipDetailsContent() {
       selectedShipItem.assigned_driver?.id ||
       selectedShipItem.driver?.id;
 
-    // Only trigger truck assignment if changed
+    // Only trigger truck assignment if changed. Errors (e.g. TRUCK_NOT_COMPLIANT) are
+    // returned to the modal, which lists the expired / missing compliance items.
     if (truckId && Number(truckId) !== Number(currentTruckId)) {
-      assignTruck.mutate({ shipItemId, data: { truck_id: truckId } });
+      try {
+        await assignTruck.mutateAsync({ shipItemId, data: { truck_id: truckId } });
+      } catch (err) {
+        result.truckError = err;
+      }
     }
 
     // Only trigger driver assignment if changed
     if (driverId && Number(driverId) !== Number(currentDriverId)) {
-      assignDriver.mutate({ shipItemId, data: { driver_id: driverId } });
+      try {
+        await assignDriver.mutateAsync({ shipItemId, data: { driver_id: driverId } });
+      } catch (err) {
+        result.driverError = err;
+      }
     }
+    return result;
   };
 
   if (error) {
@@ -517,7 +453,7 @@ function ShipDetailsContent() {
                     t("shipments:details.ship_id_label", { id: ship?.id })
                   )}
                 </h1>
-                {!isShipLoading && ship && <StatusBadge status={ship.status} />}
+                {!isShipLoading && ship && <ShipStatusBadge status={ship.status} />}
               </div>
             </div>
             {!isShipLoading && ship && !showTracking && (
@@ -546,7 +482,18 @@ function ShipDetailsContent() {
             <DetailSkeleton />
           ) : (
             <>
+              {/* Next step: pay the commission to allocate the shipment */}
+              {ship && isAwaitingCommission(ship.status) && hasUnpaidPayment && (
+                <Alert className="border-amber-500/30 bg-amber-500/5">
+                  <Wallet className="h-4 w-4 text-amber-600" />
+                  <AlertDescription className="text-xs">
+                    {t("shipments:details.next_step.pay_commission")}
+                  </AlertDescription>
+                </Alert>
+              )}
+
               {/* Payment Card */}
+              <div ref={paymentCardRef} className="scroll-mt-24">
               <Card className="border border-border bg-card">
                 <CardContent className="p-4">
                   <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
@@ -745,6 +692,7 @@ function ShipDetailsContent() {
                   </div>
                 </CardContent>
               </Card>
+              </div>
 
               {/* Route, Pickup & Delivery */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1068,7 +1016,7 @@ function ShipDetailsContent() {
                 </Card>
               )}
 
-              {/* Ship Items */}
+              {/* Trips (ship items): assign -> picked up -> documents -> delivered */}
               {shipItems.length > 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -1076,32 +1024,45 @@ function ShipDetailsContent() {
                       <div className="p-2 rounded-xl bg-purple-500/10 text-purple-500">
                         <Package className="h-4 w-4" />
                       </div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        {t("shipments:details.ship_items.title")}
-                      </span>
+                      <div>
+                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                          {t("trips:trip.section_title")}
+                        </span>
+                        <p className="text-[11px] text-muted-foreground">
+                          {t("trips:trip.section_subtitle")}
+                        </p>
+                      </div>
                     </div>
                     <span className="text-xs font-bold text-foreground bg-muted px-2 py-1 rounded-full">
                       {shipItems.length}
                     </span>
                   </div>
-                  <DataTable
-                    columns={shipItemColumns}
-                    data={shipItems}
-                    meta={{
-                      onViewContainers: handleViewShipItemContainers,
-                      onAssignClick: handleAssignClick,
-                      onMarkAsDelivered: handleMarkAsDelivered,
-                      trucks,
-                      drivers,
-                      ship,
-                      isAssigning:
-                        assignTruck.isPending || assignDriver.isPending,
-                      isMarkingDelivered: markAsDelivered.isPending,
-                      isTransporter: user?.role === "transporter",
-                    }}
-                    variant="clean"
-                    hideColumnVisibility
-                  />
+                  <div className="grid gap-3 lg:grid-cols-2">
+                    {shipItems.map((item) => (
+                      <ShipItemTripCard
+                        key={item.id}
+                        shipId={id}
+                        shipStatus={ship?.status}
+                        item={item}
+                        onAssignClick={handleAssignClick}
+                        onViewContainers={handleViewShipItemContainers}
+                        onPayCommission={hasUnpaidPayment ? scrollToPayment : undefined}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Milestones + ETA (after pickup / while active) */}
+              {ship && hasTrackingHistory(ship.status) && (
+                <ShipmentMilestonesCard shipId={id} shipStatus={ship.status} />
+              )}
+
+              {/* Read-only extras: customs status and my documents */}
+              {ship && (
+                <div className="grid gap-3 lg:grid-cols-2">
+                  <CustomsDeclarationsCard shipId={id} />
+                  <ShipDocumentsVaultCard shipId={id} />
                 </div>
               )}
             </>

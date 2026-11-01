@@ -18,7 +18,8 @@ import {
   CheckCircle,
   MoreVertical,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ShipItemStatusBadge } from "@/app/modules/shipments/ui/components/ship-status-badge";
+import { canMarkDelivered } from "@/app/modules/shipments/server/types/ship-status";
 
 export interface ShipItemsTableMeta {
   onViewContainers: (containers: Container[]) => void;
@@ -32,42 +33,9 @@ export interface ShipItemsTableMeta {
   isTransporter?: boolean;
 }
 
-// Status Badge Component
+// Status Badge Component (shared trip status badge)
 function StatusBadge({ status }: { status: string }) {
-  const config = {
-    DELIVERED: {
-      bg: "bg-emerald-500/10",
-      text: "text-emerald-600",
-      dot: "bg-emerald-500",
-    },
-    IN_TRANSIT: {
-      bg: "bg-amber-500/10",
-      text: "text-amber-600",
-      dot: "bg-amber-500",
-    },
-    PENDING: {
-      bg: "bg-blue-500/10",
-      text: "text-blue-600",
-      dot: "bg-blue-500",
-    },
-  }[status?.toUpperCase()] || {
-    bg: "bg-gray-100",
-    text: "text-gray-600",
-    dot: "bg-gray-400",
-  };
-
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold",
-        config.bg,
-        config.text,
-      )}
-    >
-      <span className={cn("h-1.5 w-1.5 rounded-full", config.dot)} />
-      {status || "PENDING"}
-    </span>
-  );
+  return <ShipItemStatusBadge status={status} size="sm" />;
 }
 
 // Assignment Status Badge
@@ -222,9 +190,9 @@ export function useShipItemsColumns() {
         const meta = table.options.meta as unknown as ShipItemsTableMeta;
         const containers =
           item.containers || (item.container ? [item.container] : []);
-        const isDelivered = (item.status?.toUpperCase() ?? "") === "DELIVERED";
+        // Only started / picked_up trips can be delivered (backend rule)
         const showMarkDelivered =
-          meta?.isTransporter && meta?.onMarkAsDelivered && !isDelivered;
+          meta?.isTransporter && meta?.onMarkAsDelivered && canMarkDelivered(item.status);
 
         return (
           <div

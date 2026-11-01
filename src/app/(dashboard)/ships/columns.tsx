@@ -5,8 +5,9 @@ import { Ship } from "@/types/ship";
 import { Button } from "@/components/ui/button";
 import { ArrowUpDown, Eye } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { cn } from "@/lib/utils";
+import { ShipStatusBadge } from "@/app/modules/shipments/ui/components/ship-status-badge";
 import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { formatDate } from "@/lib/format";
 
 function ActionCell({ ship }: { ship: Ship }) {
@@ -31,67 +32,14 @@ function ActionCell({ ship }: { ship: Ship }) {
 }
 
 function StatusBadge({ status }: { status: string }) {
-  const { t } = useTranslation("shipments");
-  const config: Record<string, { label: string; className: string }> = {
-    created: { label: t("status.pending"), className: "bg-muted text-muted-foreground" },
-    price_requested: {
-      label: t("status.pending"),
-      className: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-    },
-    priced: {
-      label: t("status.pending"),
-      className: "bg-violet-500/10 text-violet-700 dark:text-violet-400",
-    },
-    accepted_by_shipper: {
-      label: t("status.assigned"),
-      className: "bg-primary/10 text-primary",
-    },
-    rejected_by_shipper: {
-      label: t("status.cancelled"),
-      className: "bg-red-500/10 text-red-700 dark:text-red-400",
-    },
-    allocated: {
-      label: t("status.assigned"),
-      className: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400",
-    },
-    ready_for_pickup: {
-      label: t("status.assigned"),
-      className: "bg-lime-500/10 text-lime-700 dark:text-lime-400",
-    },
-    in_transit: {
-      label: t("status.in_transit"),
-      className: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-    },
-    delivered: {
-      label: t("status.delivered"),
-      className: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400",
-    },
-    completed: {
-      label: t("status.delivered"),
-      className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-    },
-  };
-  const c = config[status?.toLowerCase()] ?? {
-    label: status?.replace(/_/g, " ") || "—",
-    className: "bg-muted text-muted-foreground",
-  };
-  return (
-    <span
-      className={cn(
-        "inline-flex px-2 py-0.5 rounded-md text-xs font-medium",
-        c.className,
-      )}
-    >
-      {c.label}
-    </span>
-  );
+  return <ShipStatusBadge status={status} size="sm" />;
 }
 
 function formatLocation(s: string) {
   return (s || "-").replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
 }
 
-export const getColumns = (t: any): ColumnDef<Ship>[] => [
+export const getColumns = (t: TFunction): ColumnDef<Ship>[] => [
   {
     accessorKey: "id",
     id: "id",
@@ -138,7 +86,7 @@ export const getColumns = (t: any): ColumnDef<Ship>[] => [
   {
     accessorKey: "pickup_date",
     id: "pickup_date",
-    header: t("shipments:status.pending"), // Or "Pickup"
+    header: t("shipments:columns.pickup_date"),
     cell: ({ row }) => (
       <span className="text-sm text-muted-foreground">
         {row.original.pickup_date ? formatDate(row.original.pickup_date) : "—"}
@@ -148,7 +96,7 @@ export const getColumns = (t: any): ColumnDef<Ship>[] => [
   {
     accessorKey: "delivery_date",
     id: "delivery_date",
-    header: t("shipments:status.delivered"), // Or "Delivery"
+    header: t("shipments:columns.delivery_date"),
     cell: ({ row }) => (
       <span className="text-sm text-muted-foreground">
         {row.original.delivery_date ? formatDate(row.original.delivery_date) : "—"}

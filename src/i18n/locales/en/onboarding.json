@@ -1,0 +1,204 @@
+{
+  "pending_toast": {
+    "title": "Your company is not approved yet",
+    "description": "Finish onboarding to use this feature. We are taking you to your onboarding status."
+  },
+  "common": {
+    "go_to_sign_in": "Go to sign in",
+    "retry": "Try again",
+    "refresh": "Refresh"
+  },
+  "signup": {
+    "title": "Register your transport company",
+    "subtitle": "Create a transporter account. After you verify your email, upload your trade licence for review.",
+    "company_section": "Company",
+    "company_name": "Company name",
+    "company_name_placeholder": "e.g. Abebe Freight Transport PLC",
+    "company_email": "Company email",
+    "company_phone": "Company phone",
+    "phone_hint": "Ethiopian numbers: +2519…, 09… or 9…",
+    "tin": "TIN",
+    "tin_hint": "Taxpayer identification number, 10 digits",
+    "trade_licence": "Trade licence number",
+    "contact_section": "Account owner",
+    "contact_hint": "This person signs in with the email and password below and manages the company account.",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "contact_email": "Email (used to sign in)",
+    "contact_phone": "Mobile phone",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "submit": "Create account",
+    "submitting": "Creating account…",
+    "have_account": "Already registered?",
+    "success_title": "Check your email",
+    "success_message": "Thank you. If the details are valid, we have sent a verification link to {{email}}. Open it to activate your account, then sign in and upload your trade licence. Check your spam folder too.",
+    "resend_link": "Resend verification email",
+    "failed": "Registration failed. Please check your details and try again."
+  },
+  "resend": {
+    "title": "Resend verification email",
+    "subtitle": "Enter the email you registered with and we'll send a new verification link.",
+    "submit": "Send link",
+    "sending": "Sending…",
+    "success": "If an unverified registration exists for this email, a new verification link has been sent. Check your inbox and spam folder.",
+    "failed": "We couldn't send the link. Please try again."
+  },
+  "verify_email": {
+    "title": "Email verification",
+    "verifying": "Verifying your email address…",
+    "success": "Your email is verified. Sign in and upload your trade licence to continue.",
+    "invalid": "This verification link is invalid, has expired or was already used. Request a new link below.",
+    "failed": "We couldn't verify your email. Please try again.",
+    "missing_token": "The verification link is incomplete. Open the full link from the email, or request a new one."
+  },
+  "accept_invite": {
+    "title": "Join your team",
+    "subtitle": "Set up your account to accept the invitation.",
+    "unknown_company": "Your company",
+    "invited_as": "Invitation for {{email}}",
+    "expires": "Valid until {{date}}",
+    "phone_optional": "Mobile phone (optional)",
+    "submit": "Accept invitation",
+    "submitting": "Creating account…",
+    "success": "Your account has been created. You can now sign in with {{email}}.",
+    "invalid": "This invitation link is invalid, has expired or was already used. Ask your company owner for a new invitation.",
+    "failed": "We couldn't accept the invitation. Please try again."
+  },
+  "status": {
+    "email_unverified": {
+      "label": "Email not verified",
+      "title": "Verify your email",
+      "description": "Open the verification link we emailed you."
+    },
+    "documents_required": {
+      "label": "Documents required",
+      "title": "Upload your company documents",
+      "description": "Upload every required document below (your trade licence), then submit your application for review."
+    },
+    "submitted": {
+      "label": "Under review",
+      "title": "Your application is under review",
+      "description": "Our team is checking your documents. We will email you when your company is approved; this usually takes one to two working days."
+    },
+    "changes_requested": {
+      "label": "Changes requested",
+      "title": "Changes requested",
+      "description": "Our team needs some changes. Read the note below, update your documents and submit again."
+    },
+    "rejected": {
+      "label": "Rejected",
+      "title": "Application rejected",
+      "description": "Your application was not approved. Read the reason below, fix the issues and submit again."
+    },
+    "approved": {
+      "label": "Approved",
+      "title": "Your company is approved",
+      "description": "You have full access to WeTruck."
+    }
+  },
+  "banner": {
+    "email_unverified": "Verify your email address to continue.",
+    "documents_required": "Upload your trade licence and submit it for review to start receiving loads.",
+    "submitted": "We are reviewing your documents. Trucks, drivers, quotes and shipments unlock after approval.",
+    "changes_requested": "Our team asked for changes to your application.",
+    "rejected": "Your application was rejected. See the reason and submit again.",
+    "approved": "Your company is approved.",
+    "view_status": "View onboarding status"
+  },
+  "steps": {
+    "verify_email": "Verify email",
+    "upload_documents": "Upload documents",
+    "submit": "Submit for review",
+    "approval": "Approval"
+  },
+  "page": {
+    "title": "Company onboarding",
+    "subtitle": "Status of your company verification",
+    "load_failed": "Couldn't load your onboarding status",
+    "review_reason": "Note from our review team",
+    "submitted_at": "Submitted",
+    "approved_at": "Approved",
+    "go_to_dashboard": "Go to dashboard",
+    "upload_documents": "Upload documents"
+  },
+  "submit": {
+    "button": "Submit for review",
+    "resubmit": "Submit again",
+    "success": "Application submitted. We will email you when the review is done.",
+    "failed": "Submitting failed. Please try again.",
+    "disabled_hint": "Upload every required document (missing, rejected or expired ones) to enable submitting.",
+    "errors": {
+      "documents_missing": "Some required documents are missing. Upload them and try again.",
+      "already_submitted": "Your application is already under review.",
+      "already_approved": "Your company is already approved.",
+      "email_not_verified": "Please verify your email address first.",
+      "invalid_state": "Your application can't be submitted right now. Refresh the page and try again."
+    }
+  },
+  "documents": {
+    "title": "Required documents",
+    "subtitle": "Each document is checked by our team. Upload them on the organization documents page.",
+    "none": "No documents are required.",
+    "uploaded_at": "Uploaded {{date}}",
+    "expired_at": "Expired on {{date}}",
+    "rejection_reason": "Reason: {{reason}}",
+    "action_missing": "Not uploaded yet.",
+    "action_rejected": "Upload a corrected document.",
+    "action_expired": "Upload a valid, current document.",
+    "manage_link": "Manage documents"
+  },
+  "document_state": {
+    "missing": "Missing",
+    "pending": "Pending review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "expired": "Expired"
+  },
+  "document_types": {
+    "trade_licence": "Trade licence",
+    "authorised_contact_person_company_id": "Authorised contact person's ID",
+    "libre": "Vehicle libre",
+    "driver_id": "Driver ID",
+    "driver_license": "Driver's licence",
+    "other": "Other document"
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "Invite colleagues to use your company's WeTruck account.",
+    "invite_title": "Invite a teammate",
+    "invite_subtitle": "We email them a link to create their own sign-in.",
+    "first_name_optional": "First name (optional)",
+    "last_name_optional": "Last name (optional)",
+    "send_invite": "Send invitation",
+    "invite_sent": "If this email can be invited, an invitation has been sent.",
+    "invite_failed": "The invitation could not be sent. Please try again.",
+    "open_invitations": "Open invitations",
+    "open_invitations_hint": "Invitations that have not been accepted yet.",
+    "no_invitations": "No open invitations.",
+    "expires": "expires {{date}}",
+    "revoke": "Revoke",
+    "revoke_title": "Revoke invitation?",
+    "revoke_message": "The invitation link sent to {{email}} will stop working.",
+    "revoked": "Invitation revoked.",
+    "revoke_failed": "The invitation could not be revoked.",
+    "load_failed": "Couldn't load invitations.",
+    "owner_only_title": "Only the account owner can manage the team",
+    "owner_only": "Ask the person who registered your company to invite teammates.",
+    "not_approved_title": "Not available yet",
+    "errors": {
+      "too_many": "Too many invitations today. Please try again tomorrow.",
+      "limit": "Your team has reached the maximum number of members.",
+      "not_owner": "Only the organization owner can manage team invitations.",
+      "not_approved": "Your company must be approved before you can invite teammates.",
+      "not_found": "This invitation no longer exists."
+    }
+  },
+  "menu": {
+    "onboarding_status": "Onboarding status",
+    "team": "Team",
+    "sign_out_all": "Sign out of all devices",
+    "sign_out_all_title": "Sign out everywhere?",
+    "sign_out_all_message": "You will be signed out on this and every other device, including the mobile app."
+  }
+}

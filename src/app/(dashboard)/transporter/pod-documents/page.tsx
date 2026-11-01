@@ -9,6 +9,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { FileText, Package, Box, AlertCircle, MapPin } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
+import { TelegramUploadsReview } from "@/app/modules/pod/ui/components/telegram-uploads-review";
+import { isItemPaid } from "@/app/modules/shipments/server/types/ship-status";
 
 interface GroupedShip {
   id: number;
@@ -139,23 +141,9 @@ export default function PodDocumentsPage() {
                   } as ShipItem;
                 })
                 .filter((item: ShipItem) => {
-                  // Only show items with truck and driver assigned
-                  const hasTruck =
-                    !!item.assigned_truck ||
-                    !!item.truck_id ||
-                    !!item.assigned_truck_id;
-                  const hasDriver =
-                    !!item.assigned_driver ||
-                    !!item.driver_id ||
-                    !!item.assigned_driver_id;
-
-                  if (!hasTruck || !hasDriver) return false;
-
-                  // Filter out pending status
-                  const status = (item.status || "").toLowerCase();
-                  if (status === "pending") return false;
-
-                  return true;
+                  // Delivery documents belong to paid trips:
+                  // started (commission paid) -> picked_up -> delivered
+                  return isItemPaid(item.status);
                 });
 
               if (filteredItems.length > 0) {
@@ -258,6 +246,11 @@ export default function PodDocumentsPage() {
           </div>
         </div>
       )}
+
+      {/* POD photos drivers sent through the Telegram bot */}
+      <div className="shrink-0">
+        <TelegramUploadsReview />
+      </div>
 
       {error && (
         <Alert variant="destructive" className="shrink-0">

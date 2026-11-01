@@ -22,6 +22,7 @@ import { ShipItem, ShipItemDocumentTypeEnum } from "@/types/ship";
 import { Upload, File as FileIcon, Loader2 } from "lucide-react";
 import { shipApi } from "@/lib/api/ships";
 import { toast } from "sonner";
+import { canUploadDeliveryDocuments } from "@/app/modules/shipments/server/types/ship-status";
 
 interface PodUploadModalProps {
   open: boolean;
@@ -132,10 +133,9 @@ export function PodUploadModal({
   const showReturnReceiptOption = isBatch
     ? allSelectedAreReturning
     : returningContainers.length > 0;
-  // Document upload is allowed when ship item is STARTED (backend). Proof of Delivery of Document
-  // must be uploaded before marking as delivered, so enable it when uploads are allowed (STARTED).
-  const statusLower = shipItem.status?.toLowerCase() ?? "";
-  const canUploadDocuments = statusLower === "started";
+  // Document upload is allowed while the trip is started or picked_up (backend
+  // IN_PROGRESS_ITEM_STATUSES). Delivered trips are read only.
+  const canUploadDocuments = canUploadDeliveryDocuments(shipItem.status);
 
   // Filter available containers based on document type
   const availableContainers =
@@ -302,7 +302,7 @@ export function PodUploadModal({
           >
             {t("common:buttons.cancel")}
           </Button>
-          <Button onClick={handleUpload} disabled={!file || isUploading}>
+          <Button onClick={handleUpload} disabled={!file || isUploading || !canUploadDocuments}>
             {isUploading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {t("common:buttons.upload")} {isBatch ? `(${selectedContainerIds.length})` : ""}
           </Button>

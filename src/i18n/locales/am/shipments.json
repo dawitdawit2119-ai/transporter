@@ -15,7 +15,9 @@
     "quantity": "ብዛት",
     "status": "ሁኔታ",
     "date": "የተፈጠረበት ቀን",
-    "actions": "ድርጊቶች"
+    "actions": "ድርጊቶች",
+    "pickup_date": "መጫኛ",
+    "delivery_date": "ማድረሻ"
   },
   "status": {
     "created": "ተፈጠረ",
@@ -179,6 +181,115 @@
       "assigned": "ተመድቧል",
       "partial": "በከፊል",
       "unassigned": "ያልተመደበ"
+    },
+    "next_step": {
+      "pay_commission": "ይህን ጭነት ለማረጋገጥ ኮሚሽኑን ይክፈሉ። ከተከፈለ በኋላ 'ተመደበ' ይሆናል እና ጉዞዎቹን መጀመር ይችላሉ።"
     }
+  },
+  "item_status": {
+    "created": "ተፈጠረ",
+    "priced": "ዋጋ ተሰጠው",
+    "accepted_by_shipper": "ክፍያ በመጠባበቅ ላይ",
+    "rejected_by_shipper": "ውድቅ ተደርጓል",
+    "started": "ኮሚሽን ተከፍሏል",
+    "picked_up": "ተጭኗል",
+    "delivered": "ደርሷል"
+  },
+  "stats": {
+    "total": "ጭነቶች",
+    "awaiting_payment": "ክፍያ በመጠባበቅ ላይ",
+    "awaiting_payment_hint": "የሚከፈል ኮሚሽን",
+    "active": "ንቁ",
+    "active_hint": "የተመደቡ፣ ዝግጁ ወይም በጉዞ ላይ",
+    "completed": "የተጠናቀቁ",
+    "completed_hint": "ሁሉም ጉዞዎች ደርሰዋል"
+  },
+  "assign_modal": {
+    "title": "የጭነት እቃ መድብ #{{id}}",
+    "description": "ለዚህ ጭነት መኪና እና ሾፌር ይምረጡ",
+    "containers_count": "{{count}} ኮንቴይነር",
+    "containers_count_plural": "{{count}} ኮንቴይነሮች",
+    "total_weight": "{{weight}} ኪ.ግ በጠቅላላ",
+    "truck_label": "መኪና",
+    "truck_placeholder": "መኪና ይምረጡ...",
+    "truck_selected": "መኪና ተመርጧል",
+    "no_trucks": "ምንም የሚገኙ መኪናዎች የሉም",
+    "driver_label": "ሾፌር",
+    "driver_placeholder": "ሾፌር ይምረጡ...",
+    "driver_selected": "ሾፌር ተመርጧል",
+    "no_drivers": "ምንም የሚገኙ ሾፌሮች የሉም",
+    "assign_button": "መድብ",
+    "assigning_button": "በመመደብ ላይ..."
+  },
+  "tracking_view": {
+    "title": "ጭነቱን ይከታተሉ",
+    "origin": "መነሻ",
+    "destination": "መድረሻ",
+    "shipment_id": "የጭነት መለያ",
+    "trucks_assigned": "የተመደቡ መኪናዎች",
+    "containers": "ኮንቴይነሮች",
+    "live_tracking_map": "የቀጥታ መከታተያ ካርታ",
+    "assigned_trucks": "የተመደቡ መኪናዎች",
+    "fetching_data": "የመከታተያ መረጃ በመፈለግ ላይ...",
+    "fetch_error": "የመከታተያ መረጃ ማግኘት አልተቻለም",
+    "no_data": "ለጭነት #{{id}} ምንም የመከታተያ መረጃ አልተገኘም",
+    "back_to_details": "ወደ ጭነት ዝርዝር ተመለስ",
+    "status_timeline": "የሁኔታ የጊዜ መስመር",
+    "gps_points": "{{count}} የጂፒኤስ ነጥቦች"
+  },
+  "ship_items_table": {
+    "details_header": "የጭነት ዝርዝሮች",
+    "assignment_header": "ምደባ",
+    "status_header": "ሁኔታ",
+    "actions_header": "ተግባራት",
+    "container_one": "ኮንቴይነር",
+    "container_other": "ኮንቴይነሮች",
+    "no_truck": "ምንም መኪና የለም",
+    "no_driver": "ምንም አሽከርካሪ የለም",
+    "mark_delivered": "እንደደረሰ ምልክት አድርግ",
+    "assign_action": "መኪና/አሽከርካሪ መድብ",
+    "view_containers": "ኮንቴይነሮችን እይ",
+    "assigned": "ተመድቧል",
+    "partial": "በከፊል",
+    "unassigned": "ያልተመደበ"
+  },
+  "containers_modal": {
+    "title": "ኮንቴይነሮች",
+    "no_containers": "ምንም ኮንቴይነሮች አልተገኙም",
+    "no_containers_description": "ለዚህ የጭነት እቃ እስካሁን የተመደበ ኮንቴይነር የለም።",
+    "truck_type": "የመኪና ዓይነት",
+    "weight": "ክብደት",
+    "volume": "መጠነ-ይዘት",
+    "return_trip": "ደርሶ መልስ",
+    "required": "ያስፈልጋል",
+    "one_way": "አንድ አቅጣጫ",
+    "commodities": "ሸቀጦች",
+    "instructions": "መመሪያዎች",
+    "standard": "መደበኛ"
+  },
+  "containers_table": {
+    "container_number": "የኮንቴይነር ቁጥር",
+    "type": "ዓይነት",
+    "weight": "ክብደት",
+    "volume": "መጠነ-ይዘት",
+    "status": "ሁኔታ"
+  },
+  "manual_confirmation": {
+    "title": "የክፍያ ማረጋገጫ በድጋሚ",
+    "description": "ለእጅ ማረጋገጫ የክፍያ ማጣቀሻ ዝርዝሮችን ያቅርቡ።",
+    "payment_id": "የክፍያ መለያ",
+    "ship_id": "የጭነት መለያ",
+    "reference_id": "የማጣቀሻ መለያ",
+    "reference_id_placeholder": "ምሳሌ፡ TXN-123456",
+    "reference_url": "የማጣቀሻ ድረ-ገጽ",
+    "reference_url_placeholder": "https://...",
+    "payment_date": "የክፍያ ቀን",
+    "note": "ማስታወሻ",
+    "note_placeholder": "ስለ ክፍያው ተጨማሪ ዝርዝሮች...",
+    "reference_doc": "የማጣቀሻ ሰነድ",
+    "remove": "አስወግድ",
+    "upload_text": "ለመጫን እዚህ ይንኩ ወይም ፋይሉን ጎትተው ያስገቡ",
+    "upload_hint": "PDF, JPG, PNG (ከ10MB ያልበለጠ)",
+    "submit_button": "አስገባ"
   }
 }

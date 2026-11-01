@@ -1,0 +1,116 @@
+{
+  "title": "Compliance calendar",
+  "subtitle": "Expiry dates for your trucks, drivers, company and GPS devices.",
+  "add_item": "Add item",
+  "explain": "Trucks and drivers with expired items can't be assigned to trips. Items from approved documents and GPS devices update automatically and are read-only. Add insurance, annual inspection (bolo) and other dates yourself.",
+  "tabs": {
+    "calendar": "Calendar",
+    "items": "All items"
+  },
+  "filters": {
+    "entity": "Record type",
+    "all_entities": "All records",
+    "item_type": "Item",
+    "all_types": "All items",
+    "window": "Window",
+    "next_days": "Next {{count}} days",
+    "source": "Source",
+    "all_sources": "All sources"
+  },
+  "calendar": {
+    "as_of": "As of {{date}}",
+    "refresh": "Refresh",
+    "all_clear": "Nothing overdue or expiring",
+    "all_clear_hint": "Nothing expires in the next {{count}} days.",
+    "overdue": "Overdue ({{count}})",
+    "overdue_hint": "Renew these now — affected trucks and drivers can't take new trips.",
+    "no_overdue": "Nothing overdue.",
+    "upcoming": "Expiring in the next {{days}} days ({{count}})",
+    "no_upcoming": "Nothing expires in this window."
+  },
+  "list": {
+    "expires": "Expires {{date}}",
+    "synced_hint": "Updated automatically — change the source document instead.",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "empty": "No compliance items",
+    "empty_hint": "Add insurance, inspection and other expiry dates to get reminders."
+  },
+  "entity_types": {
+    "truck": "Truck",
+    "driver": "Driver",
+    "organization": "Company",
+    "gps_device": "GPS device"
+  },
+  "item_types": {
+    "libre": "Libre (ownership)",
+    "insurance": "Insurance",
+    "annual_inspection": "Annual inspection (bolo)",
+    "driver_license": "Driving licence",
+    "trade_licence": "Trade licence",
+    "gps_subscription": "GPS subscription",
+    "other": "Other"
+  },
+  "sources": {
+    "manual": "Manual",
+    "document": "From document",
+    "gps_device": "From GPS device"
+  },
+  "form": {
+    "add_title": "Add compliance item",
+    "edit_title": "Edit compliance item",
+    "subtitle": "We remind you before it expires.",
+    "entity_type": "Record type",
+    "entity_label": {
+      "truck": "Truck",
+      "driver": "Driver",
+      "gps_device": "GPS device",
+      "organization": "Company"
+    },
+    "choose": "Choose…",
+    "loading": "Loading…",
+    "item_type": "Item",
+    "expires_at": "Expiry date",
+    "title": "Title (optional)",
+    "title_ph": "e.g. Comprehensive insurance",
+    "reference": "Reference number (optional)",
+    "notes": "Notes (optional)",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add",
+    "created": "Compliance item added",
+    "updated": "Compliance item updated",
+    "errors": {
+      "expires_required": "Choose the expiry date",
+      "too_long": "Too long",
+      "entity_required": "Choose which one"
+    }
+  },
+  "delete": {
+    "title": "Delete this item?",
+    "description": "“{{name}}” will be removed from the compliance calendar.",
+    "done": "Item deleted"
+  },
+  "errors": {
+    "synced": "This item comes from a document or GPS device and can't be changed here.",
+    "entity_not_found": "That truck, driver or device was not found.",
+    "generic": "Something went wrong."
+  },
+  "check": {
+    "compliant": "Compliant",
+    "not_compliant": "{{count}} issue(s)",
+    "unknown": "Status unknown",
+    "missing": "missing",
+    "expired_on": "expired on {{date}}"
+  },
+  "card": {
+    "title": "Compliance",
+    "add": "Add",
+    "blocked_truck": "This truck can't be assigned to new trips until these are fixed:",
+    "blocked_driver": "This driver can't be assigned to new trips until these are fixed:",
+    "load_failed": "Couldn't load compliance items.",
+    "empty": "No expiry dates recorded yet.",
+    "open_calendar": "Open compliance calendar"
+  }
+}

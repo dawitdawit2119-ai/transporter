@@ -1,14 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { confirmPasswordReset } from "../api/auth.api";
+import type { PasswordResetConfirmRequest } from "../types/auth.types";
 
 export function useConfirmPasswordReset() {
   return useMutation({
-    mutationFn: ({
-      code,
-      new_password,
-    }: {
-      code: string;
-      new_password: string;
-    }) => confirmPasswordReset(code, new_password),
+    mutationFn: (payload: PasswordResetConfirmRequest) =>
+      confirmPasswordReset(payload),
   });
 }

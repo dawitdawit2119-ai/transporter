@@ -12,7 +12,14 @@
     "profile": "Profile",
     "settings": "Settings",
     "logout": "Logout",
-    "change_password": "Change Password"
+    "change_password": "Change Password",
+    "offers": "Load offers",
+    "backhaul": "Return loads",
+    "scorecards": "Driver scorecards",
+    "compliance": "Compliance",
+    "finance": "Payments & payouts",
+    "claims": "Incidents & claims",
+    "ratings": "Ratings"
   },
   "labels": {
     "dashboard": "Dashboard",

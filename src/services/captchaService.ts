@@ -1,6 +1,12 @@
+import i18n from "@/i18n";
+import { API_URL } from "@/lib/api-client";
+
 export interface CaptchaData {
   captchaId: string;
+  /** base64 data URL (blob URLs can fail in the Capacitor WebView). */
   imageUrl: string;
+  /** When this captcha was fetched (ms epoch). The backend keeps it for ~120 s. */
+  fetchedAt: number;
 }
 
 export interface VerifyCaptchaResponse {
@@ -9,9 +15,10 @@ export interface VerifyCaptchaResponse {
   detail?: string;
 }
 
-import i18n from "@/i18n";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+/** Captchas expire on the backend after 120 s and are single-use. */
+export const CAPTCHA_TTL_MS = 120_000;
+/** Load a new captcha a bit before the backend TTL runs out. */
+export const CAPTCHA_REFRESH_MS = 100_000;
 
 /** Convert blob to base64 data URL so img works in Capacitor WebView (blob URLs can fail there). */
 function blobToDataUrl(blob: Blob): Promise<string> {
@@ -24,109 +31,76 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 }
 
 export const captchaService = {
-  // Get CAPTCHA image - using fetch for better header access.
-  // In Capacitor WebView the request is cross-origin; backend must allow CORS from the app
-  // origin (e.g. https://localhost) and expose: Access-Control-Expose-Headers: X-Captcha-Id
-  async getCaptcha(): Promise<CaptchaData> {
-    try {
-      const captchaUrl = `${API_URL}/auth/captcha`;
-      console.log("Fetching CAPTCHA from:", captchaUrl);
+  /**
+   * GET /auth/captcha: PNG body + `X-Captcha-Id` header (the backend must expose
+   * it via CORS). Each captcha is single-use: send captcha_id + captcha_solution
+   * with the login / sign-up request and load a new one after every failure.
+   */
+  async getCaptcha(signal?: AbortSignal): Promise<CaptchaData> {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10_000);
+    const onAbort = () => controller.abort();
+    signal?.addEventListener("abort", onAbort);
 
-      const response = await fetch(captchaUrl, {
-        method: "GET",
-        // Public pre-login endpoint: do not send cookies. Some APIs apply auth
-        // middleware to all credentialed requests and return 401 for captcha.
-        credentials: "omit",
-        headers: {
-          "Accept-Language": i18n.language || "en",
-        },
-      });
+    try {
+      let response: Response;
+      try {
+        response = await fetch(`${API_URL}/auth/captcha`, {
+          method: "GET",
+          // Public pre-login endpoint: no cookies needed.
+          credentials: "omit",
+          cache: "no-store",
+          headers: { "Accept-Language": i18n.language || "en" },
+          signal: controller.signal,
+        });
+      } catch (fetchError) {
+        if (signal?.aborted) throw fetchError;
+        throw new Error(i18n.t("auth:errors.network_error"));
+      }
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(i18n.t("auth:errors.captcha_load_failed"));
       }
 
-      // Try all header name variations
       const captchaId =
         response.headers.get("X-Captcha-Id") ||
-        response.headers.get("x-captcha-id") ||
-        response.headers.get("X-CAPTCHA-ID") ||
-        response.headers.get("Captcha-Id") ||
-        response.headers.get("captcha-id");
-
-      console.log("Extracted CAPTCHA ID:", captchaId);
-
-      if (!captchaId) {
-        // Log all available headers for debugging
-        console.error("Missing x-captcha-id header.");
-        console.error("Response status:", response.status);
-        console.error("Response statusText:", response.statusText);
-
-        // Log all headers
-        const allHeaders: Record<string, string> = {};
-        response.headers.forEach((value, key) => {
-          allHeaders[key] = value;
-          console.log(`Header: ${key} = ${value}`);
-        });
-        console.error("All response headers:", allHeaders);
-
-        // Check if CORS is blocking the header
-        const exposedHeaders = response.headers.get(
-          "Access-Control-Expose-Headers",
-        );
-        console.warn("CORS Exposed Headers:", exposedHeaders);
-
-        if (
-          !exposedHeaders?.includes("X-Captcha-Id") &&
-          !exposedHeaders?.includes("x-captcha-id")
-        ) {
-          throw new Error(
-            "Unable to load security code. Please refresh the page or contact support if the problem persists.",
-          );
-        }
-
-        throw new Error("Unable to load security code. Please try again.");
-      }
-
+        response.headers.get("x-captcha-id");
       const imageBlob = await response.blob();
-      // Use base64 data URL so the image displays in Capacitor WebView (blob URLs
-      // often fail there due to origin/security).
-      const imageUrl = await blobToDataUrl(imageBlob);
+
+      if (!captchaId || imageBlob.size === 0) {
+        // A missing id usually means CORS doesn't expose X-Captcha-Id.
+        if (process.env.NODE_ENV === "development") {
+          console.error("CAPTCHA: missing X-Captcha-Id header or empty image");
+        }
+        throw new Error(i18n.t("auth:errors.captcha_load_failed"));
+      }
 
       return {
         captchaId,
-        imageUrl,
+        imageUrl: await blobToDataUrl(imageBlob),
+        fetchedAt: Date.now(),
       };
-    } catch (error: unknown) {
-      console.error("CAPTCHA Fetch Error:", error);
-      const errorMsg = (error as Error).message || "Unknown error";
-
-      // Make error messages user-friendly
-      if (
-        errorMsg.toLowerCase().includes("cors") ||
-        errorMsg.toLowerCase().includes("header")
-      ) {
-        throw new Error(
-          "Unable to load security code. Please refresh the page and try again.",
-        );
-      }
-
-      throw new Error("Unable to load security code. Please try again.");
+    } finally {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener("abort", onAbort);
     }
   },
 
-  // Verify CAPTCHA solution
+  /**
+   * POST /auth/verify-captcha. Note: this CONSUMES the captcha; forms that send
+   * captcha_id/captcha_solution with their own request must not call it first.
+   */
   async verifyCaptcha(
     captchaId: string,
     solution: string,
   ): Promise<VerifyCaptchaResponse> {
-    try {
-      const formData = new URLSearchParams();
-      formData.append("captcha_id", captchaId);
-      formData.append("captcha_solution", solution);
+    const formData = new URLSearchParams();
+    formData.append("captcha_id", captchaId);
+    formData.append("captcha_solution", solution);
 
-      const verifyUrl = `${API_URL}/auth/verify-captcha`;
-      const response = await fetch(verifyUrl, {
+    let response: Response;
+    try {
+      response = await fetch(`${API_URL}/auth/verify-captcha`, {
         method: "POST",
         credentials: "omit",
         headers: {
@@ -135,41 +109,21 @@ export const captchaService = {
         },
         body: formData,
       });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(
-          errorData.detail ||
-            errorData.message ||
-            `HTTP ${response.status}: ${response.statusText}`,
-        );
-      }
-
-      const data = await response.json();
-      return data;
-    } catch (error: unknown) {
-      const errorMessage =
-        (error as Error).message || "Network error during CAPTCHA verification";
-      const lowerMsg = errorMessage.toLowerCase();
-
-      // Make error messages user-friendly
-      if (
-        lowerMsg.includes("invalid") ||
-        lowerMsg.includes("incorrect") ||
-        lowerMsg.includes("wrong")
-      ) {
-        throw new Error(
-          "The security code you entered is incorrect. Please try again.",
-        );
-      }
-
-      if (lowerMsg.includes("expired") || lowerMsg.includes("timeout")) {
-        throw new Error(
-          "The security code has expired. Please get a new code and try again.",
-        );
-      }
-
-      throw new Error("Unable to verify security code. Please try again.");
+    } catch {
+      throw new Error(i18n.t("auth:errors.network_error"));
     }
+
+    if (!response.ok) {
+      const body = (await response.json().catch(() => null)) as {
+        code?: string;
+      } | null;
+      throw new Error(
+        body?.code === "CAPTCHA_EXPIRED"
+          ? i18n.t("auth:errors.captcha_expired")
+          : i18n.t("auth:errors.captcha_incorrect"),
+      );
+    }
+
+    return response.json();
   },
 };

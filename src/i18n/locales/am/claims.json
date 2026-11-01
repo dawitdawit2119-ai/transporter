@@ -1,0 +1,182 @@
+{
+  "title": "ክስተቶች እና የካሳ ጥያቄዎች",
+  "subtitle": "በመንገድ ላይ ያጋጠሙ ችግሮችን ያሳውቁ፣ በእርስዎ ላይ የቀረቡ የካሳ ጥያቄዎችን ይከታተሉ።",
+  "tabs": {
+    "incidents": "ክስተቶች",
+    "claims": "በእኔ ላይ የቀረቡ ጥያቄዎች",
+    "alerts": "የመኪና ማስጠንቀቂያዎች"
+  },
+  "filters": {
+    "status": "ሁኔታ",
+    "all_statuses": "ሁሉም ሁኔታዎች",
+    "type": "ዓይነት",
+    "all_types": "ሁሉም ዓይነቶች"
+  },
+  "incident_types": {
+    "breakdown": "የመኪና ብልሽት",
+    "accident": "የትራፊክ አደጋ",
+    "theft": "ስርቆት",
+    "damage": "የጭነት ጉዳት",
+    "delay": "መዘግየት",
+    "customs": "የጉምሩክ ችግር",
+    "other": "ሌላ"
+  },
+  "severities": {
+    "low": "ዝቅተኛ",
+    "medium": "መካከለኛ",
+    "high": "ከፍተኛ",
+    "critical": "በጣም አሳሳቢ"
+  },
+  "incident_statuses": {
+    "open": "ክፍት",
+    "investigating": "በምርመራ ላይ",
+    "resolved": "ተፈትቷል",
+    "closed": "ተዘግቷል"
+  },
+  "claim_statuses": {
+    "draft": "ረቂቅ",
+    "submitted": "ቀርቧል",
+    "under_review": "በግምገማ ላይ",
+    "approved": "ጸድቋል",
+    "rejected": "ውድቅ ተደርጓል",
+    "settled": "ተጠናቋል"
+  },
+  "claim_types": {
+    "cargo_damage": "የጭነት ጉዳት",
+    "cargo_loss": "የጭነት መጥፋት",
+    "delay": "መዘግየት",
+    "other": "ሌላ"
+  },
+  "against": {
+    "transporter": "አጓጓዥ (እርስዎ)",
+    "insurer": "ኢንሹራንስ ሰጪ",
+    "platform": "መድረኩ"
+  },
+  "reported_by": {
+    "transporter": "እርስዎ",
+    "shipper": "ላኪው",
+    "cs": "የድጋፍ ቡድን",
+    "admin": "የድጋፍ ቡድን"
+  },
+  "alert_types": {
+    "route_deviation": "ከመንገድ መውጣት",
+    "unusual_stop": "ያልተለመደ ቆይታ",
+    "night_stop": "የሌሊት ቆይታ",
+    "late": "እየዘገየ ነው",
+    "gps_offline": "ጂፒኤስ ተቋርጧል"
+  },
+  "list": {
+    "ship_item": "ጭነት #{{ship}} · ዕቃ #{{item}}",
+    "incidents_empty": "ምንም ክስተት የለም",
+    "incidents_empty_hint": "ላኪው እና የድጋፍ ቡድኑ ወዲያውኑ እንዲያውቁ ብልሽትን፣ አደጋን፣ ጉዳትን ወይም መዘግየትን ያሳውቁ።"
+  },
+  "report": {
+    "button": "ክስተት ያሳውቁ",
+    "title": "ክስተት ያሳውቁ",
+    "subtitle": "ምን እንደተፈጠረ ይንገሩን። ላኪው እና የድጋፍ ቡድናችን ይነገራቸዋል።",
+    "ship_item": "የጭነት ዕቃ",
+    "choose_item": "የጭነት ዕቃ ይምረጡ…",
+    "loading": "በመጫን ላይ…",
+    "locked_item": "ጭነት #{{ship}} · ዕቃ #{{item}}",
+    "type": "ዓይነት",
+    "severity": "የክብደት ደረጃ",
+    "title_label": "አጭር ርዕስ (አማራጭ)",
+    "title_ph": "ለምሳሌ አዋሽ አካባቢ ጎማ ተንፍሷል",
+    "description": "ምን ተፈጠረ?",
+    "description_ph": "የተፈጠረውን እና እየወሰዱት ያለውን እርምጃ ይግለጹ",
+    "occurred_at": "መቼ ተፈጠረ?",
+    "location": "ቦታ",
+    "location_ph": "ለምሳሌ ከአዳማ ወደ አዋሽ 20 ኪ.ሜ ላይ",
+    "use_location": "የአሁኑን ቦታዬን ተጠቀም",
+    "clear_location": "ቦታውን አስወግድ",
+    "location_unavailable": "በዚህ መሣሪያ ላይ ቦታ ማግኘት አይቻልም።",
+    "location_denied": "ቦታዎን ማግኘት አልተቻለም። የቦታ ፈቃድ ይስጡ እና እንደገና ይሞክሩ።",
+    "photos": "ፎቶዎች እና ሰነዶች (አማራጭ)",
+    "cancel": "ሰርዝ",
+    "submit": "ክስተቱን ላክ",
+    "uploading": "ፋይሎችን በመጫን ላይ…",
+    "reported": "ክስተቱ ተልኳል",
+    "some_uploads_failed": "{{count}} ፋይል(ሎች) መጫን አልተቻለም። ከክስተቱ ገጽ ላይ መጨመር ይችላሉ።",
+    "errors": {
+      "item_required": "የጭነት ዕቃውን ይምረጡ",
+      "too_long": "በጣም ረጅም ነው",
+      "future": "ወደፊት ያለ ጊዜ መሆን አይችልም",
+      "item_not_found": "የጭነት ዕቃው አልተገኘም ወይም የእርስዎ አይደለም።"
+    }
+  },
+  "attachments": {
+    "take_photo": "ፎቶ አንሳ",
+    "choose_files": "ፋይሎችን ምረጥ",
+    "allowed_types": "PDF፣ JPG፣ PNG ወይም TIFF፤ እያንዳንዱ እስከ {{mb}} ሜባ።",
+    "remove": "አስወግድ",
+    "none": "እስካሁን ፎቶ ወይም ሰነድ የለም።",
+    "photo": "ፎቶ",
+    "open": "ክፈት",
+    "delete": "ሰርዝ",
+    "delete_confirm": "ይህ ፋይል ይሰረዝ?",
+    "deleted": "ፋይሉ ተሰርዟል",
+    "uploaded": "{{count}} ፋይል(ሎች) ተጭነዋል",
+    "upload_count": "{{count}} ፋይል(ሎች) ጫን",
+    "too_big": "ፋይሉ ከ{{mb}} ሜባ በላይ ነው",
+    "limit": "ይህ ክስተት የሚፈቀደውን ከፍተኛ የፋይል ብዛት ይዟል።"
+  },
+  "errors": {
+    "upload_failed": "መጫን አልተሳካም",
+    "incident_closed": "ይህ ክስተት ተዘግቷል።"
+  },
+  "alerts": {
+    "explain": "በመኪኖችዎ ላይ የጂፒኤስ ማስጠንቀቂያዎች። ላኪውን እና የድጋፍ ቡድኑን ለማሳወቅ ወደ ክስተት ይቀይሩት።",
+    "open_only": "ክፍት ብቻ",
+    "empty": "ምንም ማስጠንቀቂያ የለም።",
+    "resolved": "ተፈትቷል",
+    "truck_n": "መኪና #{{id}}",
+    "ship_n": "ጭነት #{{id}}",
+    "raise": "ክስተት ፍጠር",
+    "raise_title": "ከዚህ ማስጠንቀቂያ ክስተት ፍጠር",
+    "raise_subtitle": "ለዚህ ማስጠንቀቂያ ክስተት ቀድሞ ካለ ወደ እሱ ይወሰዳሉ።",
+    "from_alert": "እንደ ማስጠንቀቂያው",
+    "raised": "ከማስጠንቀቂያው ክስተት ተፈጥሯል",
+    "already_raised": "ለዚህ ማስጠንቀቂያ ክስተት ቀድሞ አለ"
+  },
+  "claims_tab": {
+    "hold_explain": "ላኪ በእርስዎ ላይ የካሳ ጥያቄ ሲያቀርብ፣ ቡድናችን እስኪወስን ድረስ የዚያ የጭነት ዕቃ ክፍያ ይታገዳል። ጥያቄው ከጸደቀ የጸደቀው መጠን ከዚያ ክፍያ ይቀነሳል፤ ውድቅ ከተደረገ እገዳው ይነሳል።",
+    "payout_held": "ክፍያ ታግዷል",
+    "claimed": "የተጠየቀ {{amount}}",
+    "approved": "የጸደቀ {{amount}}",
+    "empty": "በእርስዎ ላይ የቀረበ የካሳ ጥያቄ የለም",
+    "empty_hint": "ላኪዎች ስለ እርስዎ ማድረሶች የሚያቀርቧቸው የካሳ ጥያቄዎች እዚህ ይታያሉ።"
+  },
+  "detail": {
+    "missing_id": "ምንም ክስተት አልተመረጠም።",
+    "reported_at": "{{date}} ተልኳል",
+    "details": "ዝርዝሮች",
+    "shipment": "ጭነት",
+    "truck": "መኪና",
+    "driver": "ሾፌር",
+    "from_alert": "ከማስጠንቀቂያ",
+    "reported_by": "ያሳወቀው",
+    "resolution_note": "የመፍትሄ ማስታወሻ",
+    "mark_resolved": "እንደተፈታ ምልክት አድርግ",
+    "resolved_done": "ክስተቱ እንደተፈታ ተመዝግቧል",
+    "attachments": "ፎቶዎች እና ሰነዶች ({{count}})",
+    "claims": "ተያያዥ የካሳ ጥያቄዎች",
+    "no_claims": "ለዚህ ክስተት የካሳ ጥያቄ የለም።"
+  },
+  "claim_detail": {
+    "hold_active": "ይህ የካሳ ጥያቄ ክፍት እስከሆነ ድረስ የዚህ የጭነት ዕቃ ክፍያ ታግዷል።",
+    "hold_possible": "ይህ የካሳ ጥያቄ ክፍት እስከሆነ ድረስ ተያያዥ ክፍያው ሊታገድ ይችላል።",
+    "deducted": "{{amount}} በ{{date}} ከክፍያዎ ተቀንሷል።",
+    "will_deduct": "{{amount}} ከክፍያዎ ይቀነሳል።",
+    "amounts": "የካሳ ጥያቄ",
+    "claimed": "የተጠየቀ መጠን",
+    "approved": "የጸደቀ መጠን",
+    "deduction": "ከክፍያ የሚቀነስ",
+    "against": "የቀረበበት",
+    "incident": "ክስተት",
+    "settlement_ref": "የክፍያ ማጣቀሻ",
+    "description": "የላኪው መግለጫ",
+    "decision_note": "የውሳኔ ማስታወሻ",
+    "timeline": "ሂደት",
+    "read_only": "የካሳ ጥያቄዎች የሚወሰኑት በድጋፍ ቡድናችን ነው። ማስረጃ ካለዎት ወደ ክስተቱ ይጫኑ እና የድጋፍ ቡድኑን ያነጋግሩ።"
+  }
+}

@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import type { z } from "zod";
+import { Loader2, Lock } from "lucide-react";
+import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -21,48 +24,41 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Eye, EyeOff, Lock } from "lucide-react";
-import { toast } from "sonner";
-import { request } from "@/lib/api-client";
-import { useRouter } from "next/navigation";
-import { useTranslation } from "react-i18next";
+import { ApiError } from "@/lib/api-client";
+import { createChangePasswordSchema } from "@/lib/zod/auth.schema";
+import { changePassword } from "@/app/modules/auth/server/api/auth.api";
+import {
+  applyFieldErrors,
+  getApiErrorMessage,
+} from "@/app/modules/auth/lib/auth-errors";
+import {
+  PasswordInput,
+  PasswordPolicyHint,
+} from "@/app/modules/auth/ui/components/password-input";
 
-// Validation schema
-const getPasswordResetSchema = (t: any) => z
-  .object({
-    current_password: z
-      .string()
-      .min(8, t("profile:password_hint")),
-    new_password: z.string().min(8, t("profile:password_hint")),
-    confirm_password: z
-      .string()
-      .min(8, t("profile:password_hint")),
-  })
-  .refine((data) => data.new_password === data.confirm_password, {
-    message: t("validation:passwords_dont_match", { defaultValue: "Passwords don't match" }),
-    path: ["confirm_password"],
-  });
+type PasswordResetFormValues = z.infer<ReturnType<typeof createChangePasswordSchema>>;
 
-type PasswordResetFormValues = z.infer<ReturnType<typeof getPasswordResetSchema>>;
+const FIELDS = ["current_password", "new_password", "confirm_password"] as const;
 
 interface PasswordResetDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
+/**
+ * Change the password while signed in (POST /auth/password-reset).
+ * The backend signs out every other session and returns new tokens, which
+ * changePassword() stores, so this device stays signed in.
+ */
 export function PasswordResetDialog({
   open,
   onOpenChange,
 }: PasswordResetDialogProps) {
-  const { t } = useTranslation(["profile", "common", "validation"]);
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const router = useRouter();
+  const { t } = useTranslation(["profile", "common", "auth"]);
+  const schema = useMemo(() => createChangePasswordSchema(t), [t]);
 
   const form = useForm<PasswordResetFormValues>({
-    resolver: zodResolver(getPasswordResetSchema(t)),
+    resolver: zodResolver(schema),
     defaultValues: {
       current_password: "",
       new_password: "",
@@ -72,75 +68,47 @@ export function PasswordResetDialog({
 
   async function onSubmit(data: PasswordResetFormValues) {
     try {
-      const { error, status, fields } = await request<{ message: string }>(
-        "/auth/password-reset",
-        {
-          method: "POST",
-          body: JSON.stringify({
-            current_password: data.current_password,
-            new_password: data.new_password,
-          }),
-        },
-      );
-
-      if (error || status !== 200) {
-        // 1. Handle validation errors (422)
-        if (status === 422 && fields) {
-          Object.entries(fields).forEach(([key, value]) => {
-            // Map backend keys to form field names
-            if (key === "body" || key === "new_password") {
-              form.setError("new_password", {
-                type: "manual",
-                message: value as string,
-              });
-            } else if (key === "current_password") {
-              form.setError("current_password", {
-                type: "manual",
-                message: value as string,
-              });
-            } else {
-              form.setError("new_password", {
-                type: "manual",
-                message: value as string,
-              });
-            }
-          });
-          return;
-        }
-
-        // 2. Handle specific status cases
-        if (status === 403) {
-          form.setError("current_password", {
-            type: "manual",
-            message: t("profile:error_incorrect_password"),
-          });
-          return;
-        }
-
-        if (status === 401) {
-          toast.error(t("profile:error_session_expired"));
-          router.push("/sign-in");
-          return;
-        }
-
-        // 3. Fallback for other errors
-        toast.error(error || t("profile:error_reset_failed"));
-        return;
-      }
-
-      toast.success(t("profile:success_password"));
-
-      // Reset form and close dialog
+      await changePassword({
+        current_password: data.current_password,
+        new_password: data.new_password,
+      });
+      toast.success(t("profile:success_password"), {
+        description: t("auth:change_password.other_sessions_signed_out"),
+      });
       form.reset();
       onOpenChange(false);
     } catch (err) {
-      console.error("Password reset error:", err);
-      toast.error(t("profile:error_try_again"));
+      if (err instanceof ApiError && err.status === 403) {
+        form.setError("current_password", {
+          type: "server",
+          message: t("profile:error_incorrect_password"),
+        });
+        return;
+      }
+      if (err instanceof ApiError && err.status === 422) {
+        // Model-level errors (e.g. "must be different") come without a field name
+        if (!applyFieldErrors(err, form.setError, FIELDS, { body: "new_password" })) {
+          form.setError("new_password", {
+            type: "server",
+            message: err.message.replace(/^Value error,\s*/i, ""),
+          });
+        }
+        return;
+      }
+      // 401 after a failed refresh: api-client already ended the session.
+      toast.error(getApiErrorMessage(err, t, "profile:error_try_again"));
     }
   }
 
+  const handleOpenChange = (next: boolean) => {
+    if (!next) form.reset();
+    onOpenChange(next);
+  };
+
+  const submitting = form.formState.isSubmitting;
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
@@ -153,37 +121,19 @@ export function PasswordResetDialog({
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <FormField
               control={form.control}
               name="current_password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("profile:current_password")} *</FormLabel>
+                  <FormLabel required>{t("profile:current_password")}</FormLabel>
                   <FormControl>
-                    <div className="relative">
-                      <Input
-                        type={showCurrentPassword ? "text" : "password"}
-                        placeholder={t("profile:current_password_placeholder")}
-                        {...field}
-                        className="pr-10"
-                      />
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                        onClick={() =>
-                          setShowCurrentPassword(!showCurrentPassword)
-                        }
-                      >
-                        {showCurrentPassword ? (
-                          <EyeOff className="h-4 w-4 text-muted-foreground" />
-                        ) : (
-                          <Eye className="h-4 w-4 text-muted-foreground" />
-                        )}
-                      </Button>
-                    </div>
+                    <PasswordInput
+                      autoComplete="current-password"
+                      placeholder={t("profile:current_password_placeholder")}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -195,33 +145,15 @@ export function PasswordResetDialog({
               name="new_password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("profile:new_password")} *</FormLabel>
+                  <FormLabel required>{t("profile:new_password")}</FormLabel>
                   <FormControl>
-                    <div className="relative">
-                      <Input
-                        type={showNewPassword ? "text" : "password"}
-                        placeholder={t("profile:new_password_placeholder")}
-                        {...field}
-                        className="pr-10"
-                      />
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                        onClick={() => setShowNewPassword(!showNewPassword)}
-                      >
-                        {showNewPassword ? (
-                          <EyeOff className="h-4 w-4 text-muted-foreground" />
-                        ) : (
-                          <Eye className="h-4 w-4 text-muted-foreground" />
-                        )}
-                      </Button>
-                    </div>
+                    <PasswordInput
+                      autoComplete="new-password"
+                      placeholder={t("profile:new_password_placeholder")}
+                      {...field}
+                    />
                   </FormControl>
-                  <p className="text-sm text-muted-foreground">
-                    {t("profile:password_hint")}
-                  </p>
+                  <PasswordPolicyHint />
                   <FormMessage />
                 </FormItem>
               )}
@@ -232,31 +164,13 @@ export function PasswordResetDialog({
               name="confirm_password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("profile:confirm_password")} *</FormLabel>
+                  <FormLabel required>{t("profile:confirm_password")}</FormLabel>
                   <FormControl>
-                    <div className="relative">
-                      <Input
-                        type={showConfirmPassword ? "text" : "password"}
-                        placeholder={t("profile:confirm_password_placeholder")}
-                        {...field}
-                        className="pr-10"
-                      />
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
-                        onClick={() =>
-                          setShowConfirmPassword(!showConfirmPassword)
-                        }
-                      >
-                        {showConfirmPassword ? (
-                          <EyeOff className="h-4 w-4 text-muted-foreground" />
-                        ) : (
-                          <Eye className="h-4 w-4 text-muted-foreground" />
-                        )}
-                      </Button>
-                    </div>
+                    <PasswordInput
+                      autoComplete="new-password"
+                      placeholder={t("profile:confirm_password_placeholder")}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -267,16 +181,14 @@ export function PasswordResetDialog({
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => {
-                  form.reset();
-                  onOpenChange(false);
-                }}
-                disabled={form.formState.isSubmitting}
+                onClick={() => handleOpenChange(false)}
+                disabled={submitting}
               >
                 {t("common:buttons.cancel")}
               </Button>
-              <Button type="submit" disabled={form.formState.isSubmitting}>
-                {form.formState.isSubmitting ? t("profile:saving") : t("common:buttons.save_changes")}
+              <Button type="submit" disabled={submitting}>
+                {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {submitting ? t("profile:saving") : t("common:buttons.save_changes")}
               </Button>
             </DialogFooter>
           </form>

@@ -11,6 +11,10 @@ import { useDriver } from "@/app/modules/drivers/server/hooks/use-driver";
 import { DriverDocuments } from "@/app/modules/drivers/ui/components/driver-documents";
 import { CompactBreadcrumb } from "@/components/ui/mobile-breadcrumb";
 import { useTranslation } from "react-i18next";
+import { EntityComplianceCard, ComplianceCheckBadge } from "@/app/modules/compliance/ui/components/entity-compliance-card";
+import { DriverAppActions } from "@/app/modules/drivers/ui/components/driver-app-actions";
+import { DriverScorecard } from "@/app/modules/drivers/ui/components/driver-scorecard";
+import { DriverContactPreferences } from "@/app/modules/settings/ui/components/driver-contact-preferences";
 
 // Status Badge Component
 function StatusBadge({ status }: { status: string }) {
@@ -176,11 +180,12 @@ function DriverDetailsContent() {
             currentLabel={`${driver.first_name} ${driver.last_name}`}
           />
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-lg font-bold">
                 {driver.first_name || t("drivers:messages.unknown")} {driver.last_name || ""}
               </h1>
               <StatusBadge status={driver.status || "unknown"} />
+              <ComplianceCheckBadge entityType="driver" entityId={driver.id} />
             </div>
           </div>
         </div>
@@ -228,6 +233,22 @@ function DriverDetailsContent() {
             mono
           />
         </InfoCard>
+
+        {/* Compliance (licence expiry etc.) */}
+        <EntityComplianceCard entityType="driver" entityId={driver.id} />
+
+        {/* Driver app: invite + sign out everywhere */}
+        <DriverAppActions
+          driverId={driver.id}
+          driverName={`${driver.first_name ?? ""} ${driver.last_name ?? ""}`.trim()}
+          driverStatus={driver.status}
+        />
+
+        {/* Notification contact (phone, language, verification, Telegram) */}
+        <DriverContactPreferences driverId={driver.id} />
+
+        {/* Driving scorecard */}
+        <DriverScorecard driverId={driver.id} />
 
         {/* Documents Section */}
         <div className="pt-2">

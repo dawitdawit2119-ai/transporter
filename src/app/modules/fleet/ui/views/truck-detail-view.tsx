@@ -31,6 +31,10 @@ import { documentColumns } from "../columns/document-columns";
 import type { DocumentTableRow } from "../columns/document-columns";
 import type { TruckDocument } from "@/lib/api/trucks";
 import { openInApp } from "@/lib/utils/open-in-app";
+import {
+  ComplianceCheckBadge,
+  EntityComplianceCard,
+} from "@/app/modules/compliance/ui/components/entity-compliance-card";
 
 interface TruckDetailContentProps {
   id: string;
@@ -173,9 +177,12 @@ function TruckDetailContent({ id }: TruckDetailContentProps) {
         />
         <div className="flex flex-row items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-brand-primary">
-              {truck.plate_number || `Truck #${truck.id}`}
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-brand-primary">
+                {truck.plate_number || `Truck #${truck.id}`}
+              </h2>
+              <ComplianceCheckBadge entityType="truck" entityId={truck.id} />
+            </div>
             <p className="text-xs text-muted-foreground">
               {truck.make} {truck.model} {truck.year && `(${truck.year})`}
             </p>
@@ -202,6 +209,9 @@ function TruckDetailContent({ id }: TruckDetailContentProps) {
           </div>
         </div>
       </div>
+
+      {/* Compliance calendar items for this truck (libre, insurance, annual inspection) */}
+      <EntityComplianceCard entityType="truck" entityId={truck.id} />
 
       {/* Main Content - No restrictive nested scroll */}
       <div className="flex-1 min-h-0">

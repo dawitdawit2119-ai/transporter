@@ -34,9 +34,8 @@ export function useUploadDriverDocument() {
       // Otherwise, as long as we have docData, we proceed
       if (resp.status === false || !docData || typeof docData !== 'object') {
         throw new ApiError(
+          (resp.error_message as string) || (resp.message as string) || "Failed to upload document",
           400,
-          "Failed to upload document",
-          (resp.error_message as string) || (resp.message as string) || "Unknown error"
         );
       }
 

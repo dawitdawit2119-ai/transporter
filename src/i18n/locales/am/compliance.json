@@ -1,0 +1,116 @@
+{
+  "title": "የሕጋዊ ተገዢነት የቀን መቁጠሪያ",
+  "subtitle": "የመኪኖችዎ፣ የሾፌሮችዎ፣ የድርጅትዎ እና የጂፒኤስ መሣሪያዎችዎ ማብቂያ ቀናት።",
+  "add_item": "አዲስ ጨምር",
+  "explain": "ጊዜያቸው ያለፈ ሰነድ ያላቸው መኪኖች እና ሾፌሮች ለጉዞ ሊመደቡ አይችሉም። ከጸደቁ ሰነዶች እና ከጂፒኤስ መሣሪያዎች የሚመጡ መረጃዎች በራሳቸው ይዘመናሉ፤ ሊስተካከሉ አይችሉም። ኢንሹራንስ፣ ዓመታዊ ምርመራ (ቦሎ) እና ሌሎች ቀናትን እርስዎ ያስገቡ።",
+  "tabs": {
+    "calendar": "የቀን መቁጠሪያ",
+    "items": "ሁሉም"
+  },
+  "filters": {
+    "entity": "የመዝገብ ዓይነት",
+    "all_entities": "ሁሉም መዝገቦች",
+    "item_type": "ዓይነት",
+    "all_types": "ሁሉም ዓይነቶች",
+    "window": "የጊዜ ክልል",
+    "next_days": "የሚቀጥሉት {{count}} ቀናት",
+    "source": "ምንጭ",
+    "all_sources": "ሁሉም ምንጮች"
+  },
+  "calendar": {
+    "as_of": "እስከ {{date}} ድረስ",
+    "refresh": "አድስ",
+    "all_clear": "ጊዜው ያለፈ ወይም የሚያበቃ የለም",
+    "all_clear_hint": "በሚቀጥሉት {{count}} ቀናት ውስጥ የሚያበቃ የለም።",
+    "overdue": "ጊዜው ያለፈ ({{count}})",
+    "overdue_hint": "እነዚህን አሁን ያድሱ — የሚመለከታቸው መኪኖች እና ሾፌሮች አዲስ ጉዞ መውሰድ አይችሉም።",
+    "no_overdue": "ጊዜው ያለፈ የለም።",
+    "upcoming": "በሚቀጥሉት {{days}} ቀናት የሚያበቁ ({{count}})",
+    "no_upcoming": "በዚህ የጊዜ ክልል የሚያበቃ የለም።"
+  },
+  "list": {
+    "expires": "የሚያበቃው {{date}}",
+    "synced_hint": "በራሱ ይዘመናል — ምንጩን ሰነድ ያስተካክሉ።",
+    "actions": "ተግባራት",
+    "edit": "አስተካክል",
+    "delete": "ሰርዝ",
+    "empty": "ምንም መዝገብ የለም",
+    "empty_hint": "ማስታወሻ እንዲደርስዎ የኢንሹራንስ፣ የምርመራ እና ሌሎች ማብቂያ ቀናትን ያስገቡ።"
+  },
+  "entity_types": {
+    "truck": "መኪና",
+    "driver": "ሾፌር",
+    "organization": "ድርጅት",
+    "gps_device": "የጂፒኤስ መሣሪያ"
+  },
+  "item_types": {
+    "libre": "ሊብሬ (የባለቤትነት ደብተር)",
+    "insurance": "ኢንሹራንስ",
+    "annual_inspection": "ዓመታዊ ምርመራ (ቦሎ)",
+    "driver_license": "መንጃ ፈቃድ",
+    "trade_licence": "የንግድ ፈቃድ",
+    "gps_subscription": "የጂፒኤስ ምዝገባ",
+    "other": "ሌላ"
+  },
+  "sources": {
+    "manual": "በእጅ የገባ",
+    "document": "ከሰነድ",
+    "gps_device": "ከጂፒኤስ መሣሪያ"
+  },
+  "form": {
+    "add_title": "አዲስ መዝገብ ጨምር",
+    "edit_title": "መዝገቡን አስተካክል",
+    "subtitle": "ከማብቃቱ በፊት እናስታውስዎታለን።",
+    "entity_type": "የመዝገብ ዓይነት",
+    "entity_label": {
+      "truck": "መኪና",
+      "driver": "ሾፌር",
+      "gps_device": "የጂፒኤስ መሣሪያ",
+      "organization": "ድርጅት"
+    },
+    "choose": "ይምረጡ…",
+    "loading": "በመጫን ላይ…",
+    "item_type": "ዓይነት",
+    "expires_at": "የሚያበቃበት ቀን",
+    "title": "ርዕስ (አማራጭ)",
+    "title_ph": "ለምሳሌ ሙሉ ሽፋን ኢንሹራንስ",
+    "reference": "የማጣቀሻ ቁጥር (አማራጭ)",
+    "notes": "ማስታወሻ (አማራጭ)",
+    "cancel": "ሰርዝ",
+    "save": "አስቀምጥ",
+    "add": "ጨምር",
+    "created": "መዝገቡ ተጨምሯል",
+    "updated": "መዝገቡ ተዘምኗል",
+    "errors": {
+      "expires_required": "የሚያበቃበትን ቀን ይምረጡ",
+      "too_long": "በጣም ረጅም ነው",
+      "entity_required": "የትኛው እንደሆነ ይምረጡ"
+    }
+  },
+  "delete": {
+    "title": "ይህ መዝገብ ይሰረዝ?",
+    "description": "“{{name}}” ከቀን መቁጠሪያው ይወገዳል።",
+    "done": "መዝገቡ ተሰርዟል"
+  },
+  "errors": {
+    "synced": "ይህ መዝገብ ከሰነድ ወይም ከጂፒኤስ መሣሪያ የመጣ ስለሆነ እዚህ ሊቀየር አይችልም።",
+    "entity_not_found": "መኪናው፣ ሾፌሩ ወይም መሣሪያው አልተገኘም።",
+    "generic": "የሆነ ችግር ተፈጥሯል።"
+  },
+  "check": {
+    "compliant": "ተሟልቷል",
+    "not_compliant": "{{count}} ችግር(ሮች)",
+    "unknown": "ሁኔታው አልታወቀም",
+    "missing": "የለም",
+    "expired_on": "በ{{date}} ጊዜው አልፏል"
+  },
+  "card": {
+    "title": "ሕጋዊ ተገዢነት",
+    "add": "ጨምር",
+    "blocked_truck": "እነዚህ እስኪስተካከሉ ድረስ ይህ መኪና ለአዲስ ጉዞ ሊመደብ አይችልም፦",
+    "blocked_driver": "እነዚህ እስኪስተካከሉ ድረስ ይህ ሾፌር ለአዲስ ጉዞ ሊመደብ አይችልም፦",
+    "load_failed": "መዝገቦቹን መጫን አልተቻለም።",
+    "empty": "እስካሁን የተመዘገበ ማብቂያ ቀን የለም።",
+    "open_calendar": "የቀን መቁጠሪያውን ክፈት"
+  }
+}

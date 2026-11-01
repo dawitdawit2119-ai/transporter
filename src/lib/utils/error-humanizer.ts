@@ -25,13 +25,32 @@ export function extractErrorMessage(result: unknown): string {
         }
     }
 
-    // Handle standard object structures
-    return (
-        (res.error as string) ||
-        (res.message as string) ||
-        (res.detail as string) ||
-        (typeof result === "object" ? JSON.stringify(result) : String(result))
-    );
+    // CustomHTTPException: { error, code, fields? }. A 422 carries a generic
+    // "Validation failed"; prefer the first field message then.
+    if (typeof res.error === "string" && res.error) {
+        if (res.fields && typeof res.fields === "object") {
+            const first = Object.values(res.fields as Record<string, unknown>)[0];
+            if (typeof first === "string" && first) {
+                return first.replace(/^Value error,\s*/i, "");
+            }
+        }
+        return res.error;
+    }
+
+    if (typeof res.detail === "string" && res.detail) return res.detail;
+
+    // { detail: { message, code } }
+    if (res.detail && typeof res.detail === "object") {
+        const d = res.detail as Record<string, unknown>;
+        if (typeof d.message === "string" && d.message) return d.message;
+    }
+
+    if (typeof res.message === "string" && res.message) return res.message;
+    if (typeof res.error_message === "string" && res.error_message) {
+        return res.error_message;
+    }
+
+    return typeof result === "object" ? JSON.stringify(result) : String(result);
 }
 
 /**

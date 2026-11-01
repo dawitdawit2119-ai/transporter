@@ -1,0 +1,331 @@
+{
+  "trip": {
+    "section_title": "ጉዞዎች",
+    "section_subtitle": "አንድ ጉዞ ለአንድ የመኪና ጭነት። ከክፍያ እስከ ማድረሻ ያሉትን ደረጃዎች ይከተሉ።",
+    "item_n": "ጉዞ #{{id}}",
+    "containers_one": "{{count}} ኮንቴይነር",
+    "containers_other": "{{count}} ኮንቴይነሮች",
+    "returning": "የሚመለስ",
+    "price": "ዋጋ",
+    "truck": "መኪና",
+    "driver": "አሽከርካሪ",
+    "not_assigned": "አልተመደበም",
+    "steps": {
+      "accepted_by_shipper": "ተቀባይነት አግኝቷል",
+      "started": "ኮሚሽን ተከፍሏል",
+      "picked_up": "ተጭኗል",
+      "delivered": "ደርሷል"
+    },
+    "actions": {
+      "assign": "መኪና እና አሽከርካሪ መድብ",
+      "change_assignment": "መኪና / አሽከርካሪ ቀይር",
+      "mark_picked_up": "እንደተጫነ ምልክት አድርግ",
+      "mark_delivered": "እንደደረሰ ምልክት አድርግ",
+      "upload": "ስቀል",
+      "replace": "ተካ",
+      "view": "እይ",
+      "view_containers": "ኮንቴይነሮችን እይ",
+      "pay_commission": "ኮሚሽን ክፈል"
+    },
+    "hints": {
+      "pay_first": "ይህን ጉዞ ለመጀመር ኮሚሽኑን ይክፈሉ። መኪናና አሽከርካሪ አሁንም መመደብ ይችላሉ።",
+      "assign_first": "ከመጫን በፊት መኪና እና አሽከርካሪ ይመድቡ።",
+      "ready_pickup": "መኪናና አሽከርካሪ ተመድበዋል። ኮንቴይነሩ ሲጫን እንደተጫነ ምልክት ያድርጉ።",
+      "in_transit": "በመንገድ ላይ ነው። የማድረሻ ሰነዶችን ይስቀሉ፣ ከዚያ እንደደረሰ ምልክት ያድርጉ።",
+      "delivered": "ደርሷል። መኪናውና አሽከርካሪው ለሚቀጥለው ጉዞ ነፃ ናቸው።",
+      "not_active": "በዚህ ሁኔታ ምንም እርምጃ አይገኝም።"
+    },
+    "confirm_picked_up": {
+      "title": "ጉዞ #{{id}} እንደተጫነ ምልክት ይደረግ?",
+      "description": "መኪና {{truck}} ኮንቴይነሩን(ሮቹን) እንደጫነ ያረጋግጡ። ከዚህ በኋላ መኪናውንና አሽከርካሪውን መቀየር አይቻልም።",
+      "confirm": "አዎ፣ ተጭኗል"
+    },
+    "confirm_delivered": {
+      "title": "ጉዞ #{{id}} እንደደረሰ ምልክት ይደረግ?",
+      "description": "ሁሉም የማድረሻ ሰነዶች ገብተዋል። መኪናውና አሽከርካሪው ለሌሎች ጉዞዎች ነፃ ይሆናሉ።",
+      "confirm": "እንደደረሰ ምልክት አድርግ"
+    },
+    "toasts": {
+      "picked_up": "ጉዞ #{{id}} እንደተጫነ ተመዝግቧል",
+      "delivered": "ጉዞ #{{id}} እንደደረሰ ተመዝግቧል",
+      "uploaded": "ሰነዱ ተሰቅሏል",
+      "truck_assigned": "መኪና ተመድቧል",
+      "driver_assigned": "አሽከርካሪ ተመድቧል"
+    },
+    "errors": {
+      "truck_driver_required": "መጀመሪያ መኪና እና አሽከርካሪ ይመድቡ።",
+      "restricted_status": "ይህ እርምጃ በጉዞው የአሁኑ ሁኔታ አይፈቀድም።",
+      "generic": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።"
+    }
+  },
+  "checklist": {
+    "title": "የማድረሻ ሰነዶች",
+    "progress": "ከ{{total}} {{done}} ዝግጁ",
+    "missing_title": "ከማድረስ በፊት የሚጎድሉ",
+    "all_done": "ሁሉም የሚያስፈልጉ ሰነዶች ተሰቅለዋል።",
+    "pod": "የማድረሻ ማረጋገጫ (POD)",
+    "pod_of_document": "የሰነዶች ማድረሻ ማረጋገጫ",
+    "interchange": "የኮንቴይነር ኢንተርቼንጅ — {{container}}",
+    "item_level_hint": "ለሙሉ ጉዞው",
+    "container_level_hint": "የሚመለስ ኮንቴይነር",
+    "uploaded_at": "የተሰቀለው {{date}}",
+    "locked": "ኮሚሽኑ ከተከፈለ በኋላ ሰነድ መስቀል ይቻላል።",
+    "loading": "ሰነዶች በመጫን ላይ...",
+    "load_error": "ሰነዶቹን መጫን አልተቻለም።"
+  },
+  "upload": {
+    "title": "ስቀል፦ {{type}}",
+    "description": "ጉዞ #{{id}}",
+    "choose_file": "ፋይል ለመምረጥ ይንኩ",
+    "formats": "PDF፣ JPG፣ PNG",
+    "submit": "ስቀል",
+    "uploading": "በመስቀል ላይ...",
+    "replace_note": "ይህ ቀደም ብሎ የተሰቀለውን ሰነድ ይተካል።",
+    "remove": "አስወግድ"
+  },
+  "assign": {
+    "compliance_title_truck": "ይህ መኪና ተገዢነትን አያሟላም",
+    "compliance_title_driver": "ይህ አሽከርካሪ ተገዢነትን አያሟላም",
+    "compliance_body": "እነዚህን ያድሱ ወይም ያክሉ፣ ከዚያ እንደገና ይሞክሩ፦",
+    "reason": {
+      "expired": "ጊዜው አልፏል",
+      "missing": "የለም"
+    },
+    "item_type": {
+      "libre": "ሊብሬ",
+      "insurance": "ኢንሹራንስ",
+      "annual_inspection": "ዓመታዊ ምርመራ (ቦሎ)",
+      "driver_license": "መንጃ ፈቃድ",
+      "trade_licence": "የንግድ ፈቃድ",
+      "gps_subscription": "የGPS ምዝገባ",
+      "other": "ሌላ"
+    },
+    "open_calendar": "የተገዢነት ቀን መቁጠሪያ ክፈት",
+    "missing_truck_document": "የመኪናው ሊብሬ መጀመሪያ ተሰቅሎ መጽደቅ አለበት።",
+    "missing_driver_documents": "የአሽከርካሪው መታወቂያ እና መንጃ ፈቃድ መጀመሪያ ተሰቅለው መጽደቅ አለባቸው።",
+    "invalid_truck_type": "ይህ ጉዞ 40ft ኮንቴይነር አለው — የሚመደበው ፍላትቤድ መኪና ብቻ ነው።",
+    "already_assigned": "ይህ መኪና ወይም አሽከርካሪ በሌላ ጉዞ ላይ ነው፣ ወይም ጉዞው ከእንግዲህ መቀየር አይቻልም።",
+    "truck_failed": "መኪና አልተመደበም",
+    "driver_failed": "አሽከርካሪ አልተመደበም",
+    "not_allowed": "መኪና እና አሽከርካሪ መመደብ የሚቻለው ከመጫን በፊት ብቻ ነው።",
+    "keep_open_hint": "ችግሩን ያስተካክሉ ወይም ሌላ መኪና / አሽከርካሪ ይምረጡ።"
+  },
+  "milestones": {
+    "title": "የጉዞ ደረጃዎች",
+    "description": "በGPS፣ በአሽከርካሪዎች እና በቡድናችን የተመዘገቡ የመንገድ ኬላዎች።",
+    "empty": "እስካሁን ምንም ደረጃ የለም። መኪናው ሲጫንና ሲንቀሳቀስ ይታያሉ።",
+    "unavailable": "ደረጃዎቹ አይገኙም",
+    "trip_n": "ጉዞ #{{id}}",
+    "stage": {
+      "picked_up": "ተጭኗል",
+      "gate_out": "ከወደብ ወጥቷል",
+      "border": "ጋላፊ ድንበር",
+      "dry_port": "ደረቅ ወደብ",
+      "customs_cleared": "ከጉምሩክ ተለቋል",
+      "customs_hold": "ጉምሩክ ላይ ተይዟል",
+      "delivered": "ደርሷል"
+    },
+    "type": {
+      "entered": "{{place}} ደርሷል",
+      "exited": "{{place}} ለቋል",
+      "picked_up": "ተጭኗል",
+      "delivered": "ደርሷል",
+      "customs_cleared": "ከጉምሩክ ተለቋል",
+      "customs_hold": "ጉምሩክ ላይ ተይዟል",
+      "gate_out": "ከወደብ ወጥቷል",
+      "manual": "ኬላ"
+    },
+    "place_type": {
+      "port": "ወደብ",
+      "border": "ድንበር",
+      "dry_port": "ደረቅ ወደብ",
+      "warehouse": "መጋዘን",
+      "checkpoint": "ኬላ",
+      "custom": "ቦታ"
+    },
+    "source": {
+      "gps": "GPS",
+      "manual": "በእጅ",
+      "system": "ሲስተም"
+    }
+  },
+  "eta": {
+    "title": "የሚደርስበት ጊዜ",
+    "not_available": "የሚደርስበት ጊዜ ገና አልታወቀም",
+    "delivered": "ደርሷል",
+    "late": "ዘግይቷል",
+    "on_time": "በሰዓቱ",
+    "due": "የመድረሻ ቀን {{date}}",
+    "remaining_km": "{{km}} ኪ.ሜ ይቀራል",
+    "speed": "{{speed}} ኪ.ሜ/ሰ",
+    "confidence": "{{pct}}% እርግጠኝነት"
+  },
+  "alerts": {
+    "title": "የመኪና ማንቂያዎች",
+    "description": "ከመንገድ መውጣት፣ ያልተለመደ ወይም የሌሊት ቆይታ፣ የዘገዩ መኪኖች እና GPS ያልተገናኘ።",
+    "empty": "ምንም ማንቂያ የለም። ሁሉም መኪኖች ደህና ይመስላሉ።",
+    "load_error": "ማንቂያዎችን መጫን አልተቻለም።",
+    "open_only": "ክፍት ብቻ",
+    "all": "ሁሉም",
+    "open_count_one": "{{count}} ክፍት",
+    "open_count_other": "{{count}} ክፍት",
+    "type": {
+      "route_deviation": "ከመንገድ ወጥቷል",
+      "unusual_stop": "ያልተለመደ ቆይታ",
+      "night_stop": "የሌሊት ቆይታ",
+      "late": "እየዘገየ ነው",
+      "gps_offline": "GPS አልተገናኘም"
+    },
+    "severity": {
+      "low": "ዝቅተኛ",
+      "medium": "መካከለኛ",
+      "high": "ከፍተኛ",
+      "critical": "አስቸኳይ"
+    },
+    "ship_trip": "ጭነት #{{ship}} · ጉዞ #{{item}}",
+    "truck_n": "መኪና #{{id}}",
+    "started": "ከ{{date}} ጀምሮ",
+    "resolved": "የተፈታው {{date}}",
+    "acknowledged": "የታየው {{date}}",
+    "acknowledge": "እንደታየ አረጋግጥ",
+    "acknowledge_title": "ማንቂያውን እንደታየ ያረጋግጡ",
+    "acknowledge_description": "ይህን እንዳዩ ለቡድኑ ያሳውቁ። ጠቃሚ ከሆነ ማስታወሻ ያክሉ (ለምሳሌ \"አሽከርካሪው ደወለ፣ ጎማ ተነፍቷል\")።",
+    "note_placeholder": "ማስታወሻ (አማራጭ)",
+    "acknowledged_toast": "ማንቂያው እንደታየ ተመዝግቧል",
+    "view_ship": "ጭነቱን እይ",
+    "previous": "ቀዳሚ",
+    "next": "ቀጣይ",
+    "page_of": "ገጽ {{page}} ከ{{pages}}"
+  },
+  "customs": {
+    "title": "ጉምሩክ",
+    "description": "ከጉምሩክ አስተላላፊው የተገኘ የማስለቀቅ ሁኔታ (ለንባብ ብቻ)።",
+    "empty": "ለዚህ ጭነት እስካሁን የጉምሩክ ዲክላራሲዮን የለም።",
+    "unavailable": "ለዚህ ጭነት የጉምሩክ መረጃ አይገኝም።",
+    "declaration": "ዲክላራሲዮን {{number}}",
+    "declaration_pending": "ዲክላራሲዮን (ቁጥሩ በመጠባበቅ ላይ)",
+    "office": "ቢሮ",
+    "duty": "ቀረጥ",
+    "released_at": "የተለቀቀው {{date}}",
+    "updated_at": "የተሻሻለው {{date}}",
+    "documents": "ሰነዶች",
+    "history": "ታሪክ",
+    "status": {
+      "not_started": "አልተጀመረም",
+      "documents_submitted": "ሰነዶች ገብተዋል",
+      "under_assessment": "በግምገማ ላይ",
+      "duty_assessed": "ቀረጥ ተተምኗል",
+      "duty_paid": "ቀረጥ ተከፍሏል",
+      "inspection": "በፍተሻ ላይ",
+      "released": "ተለቋል",
+      "held": "ተይዟል"
+    },
+    "office_name": {
+      "modjo": "ሞጆ ደረቅ ወደብ",
+      "kality": "ቃሊቲ",
+      "dire_dawa": "ድሬዳዋ",
+      "semera": "ሰመራ",
+      "galafi": "ጋላፊ",
+      "bole": "ቦሌ",
+      "other": "ሌላ"
+    }
+  },
+  "vault": {
+    "title": "የእኔ ሰነዶች",
+    "description": "በዚህ ጭነት ላይ ያሉ የጉዞዎችዎ የማድረሻ ሰነዶች።",
+    "empty": "እስካሁን ምንም ሰነድ የለም።",
+    "unavailable": "ለዚህ ጭነት የሰነድ ዝርዝሩ አይገኝም።",
+    "download_zip": "ZIP አውርድ",
+    "downloading": "ZIP በማዘጋጀት ላይ...",
+    "downloaded": "ሰነዶቹ ወርደዋል",
+    "files_one": "{{count}} ፋይል",
+    "files_other": "{{count}} ፋይሎች",
+    "category": {
+      "shipment": "ጭነት",
+      "customs": "ጉምሩክ",
+      "delivery": "ማድረሻ"
+    }
+  },
+  "tracking": {
+    "page_title": "ቀጥታ ክትትል",
+    "page_subtitle": "ለንቁ ጉዞዎችዎ የመኪና አቀማመጥ እና ማንቂያዎች።",
+    "map_title": "ካርታ",
+    "demo_data": "የማሳያ አቀማመጦች"
+  },
+  "offers": {
+    "title": "የጭነት ቅናሾች",
+    "subtitle": "ለእርስዎ የቀረቡ ጭነቶች። መጀመሪያ የተቀበለ አጓጓዥ ያሸንፋል።",
+    "backhaul_link": "የመመለሻ ጭነቶች",
+    "status": {
+      "offered": "ክፍት",
+      "accepted": "ተቀብለዋል",
+      "declined": "ውድቅ ተደርጓል",
+      "expired": "ጊዜው አልፏል",
+      "cancelled": "ተሰርዟል"
+    },
+    "filter_all": "ሁሉም",
+    "empty": "እዚህ ምንም ቅናሽ የለም።",
+    "empty_open": "አሁን ክፍት ቅናሽ የለም። ጭነት ከዋጋ ጥቅሶችዎ ጋር ሲመሳሰል እናሳውቅዎታለን።",
+    "load_error": "ቅናሾችን መጫን አልተቻለም።",
+    "retry": "እንደገና ሞክር",
+    "offer_n": "ቅናሽ #{{id}}",
+    "ship_n": "ጭነት #{{id}}",
+    "pickup": "መጫኛ",
+    "delivery": "ማድረሻ",
+    "price": "የቀረበ ዋጋ",
+    "returning_fee": "+ {{amount}} የመመለሻ ክፍያ",
+    "total": "ጠቅላላ",
+    "price_source": {
+      "quote": "ከዋጋ ጥቅስዎ",
+      "contract": "የውል ዋጋ"
+    },
+    "containers_one": "{{count}} ኮንቴይነር",
+    "containers_other": "{{count}} ኮንቴይነሮች",
+    "returning": "የሚመለስ",
+    "expires_in": "በ{{time}} ውስጥ ያበቃል",
+    "expired_ago": "ጊዜው አልፏል",
+    "responded": "ምላሽ የተሰጠው {{date}}",
+    "accept": "ተቀበል",
+    "accepting": "በመቀበል ላይ...",
+    "decline": "ውድቅ አድርግ",
+    "declining": "ውድቅ በማድረግ ላይ...",
+    "accept_confirm_title": "ቅናሽ #{{id}} ይቀበሉ?",
+    "accept_confirm_description": "{{containers}} ከ{{origin}} ወደ {{destination}} በ{{price}} ለማጓጓዝ ቃል ይገባሉ። ላኪው ዋጋውን ሲቀበል ጭነቱ የእርስዎ ይሆናል፤ ከዚያ ኮሚሽኑን ከፍለው መኪናና አሽከርካሪ ይመድባሉ።",
+    "accepted_toast": "ቅናሹ ተቀባይነት አግኝቷል። ላኪው ዋጋውን ሲቀበል ጭነቱ የእርስዎ ይሆናል።",
+    "view_shipment": "ጭነቱን እይ",
+    "decline_title": "ቅናሽ #{{id}} ውድቅ ይደረግ?",
+    "decline_description": "ጭነቱ ወደ ቀጣዩ አጓጓዥ ይሄዳል። ምክንያት መስጠት የተሻሉ ቅናሾችን እንድንልክልዎ ይረዳናል።",
+    "decline_reason": "ምክንያት (አማራጭ)",
+    "decline_reason_placeholder": "ለምሳሌ በዚያ ቀን ነፃ መኪና የለም",
+    "declined_toast": "ቅናሹ ውድቅ ተደርጓል",
+    "errors": {
+      "OFFER_EXPIRED": "የዚህ ቅናሽ ጊዜ አልፏል።",
+      "OFFER_NOT_OPEN": "ይህ ቅናሽ ከእንግዲህ አይገኝም።",
+      "CONTAINERS_ALREADY_ASSIGNED": "ሌላ አጓጓዥ እነዚህን ኮንቴይነሮች ቀድሞ ተቀብሏል።",
+      "SHIP_NOT_OPEN": "ይህ ጭነት ከእንግዲህ ለቅናሽ ክፍት አይደለም።",
+      "OFFER_NOT_FOUND": "ቅናሹ አልተገኘም።",
+      "generic": "እርምጃውን ማጠናቀቅ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "refreshed": "ዝርዝሩ ታድሷል።"
+  },
+  "backhaul": {
+    "title": "የመመለሻ ጭነቶች",
+    "subtitle": "መኪኖችዎ ማድረሻ በሚጨርሱበት አካባቢ የሚጀምሩ ክፍት ጭነቶች፣ ባዶ እንዳይመለሱ።",
+    "back_to_offers": "ወደ ቅናሾች ተመለስ",
+    "positions_title": "መኪኖችዎ የሚገኙበት",
+    "position": "{{count}} መኪና(ዎች) በ{{location}}",
+    "free_from": "ከ{{date}} ጀምሮ ነፃ",
+    "no_positions": "አሁን ማድረሻ የሚጨርስ መኪና የለዎትም።",
+    "empty": "አሁን የሚመሳሰል ጭነት የለም። በኋላ እንደገና ይመልከቱ።",
+    "load_error": "የመመለሻ ጭነቶችን መጫን አልተቻለም።",
+    "score": "ተዛማጅነት {{score}}",
+    "why": "ይህ ጭነት ለምን",
+    "containers": "{{count}} ኮንቴይነሮች ({{twenty}}×20ft፣ {{forty}}×40ft)",
+    "weight": "{{weight}} ኪ.ግ",
+    "returning": "የሚመለሱ ኮንቴይነሮችን ያካትታል",
+    "truck_position": "መኪኖችዎ፦ {{count}} በ{{location}}",
+    "status": "የጭነት ሁኔታ",
+    "open_offer": "ለዚህ ጭነት ክፍት ቅናሽ አለዎት",
+    "view_offer": "ቅናሹን እይ"
+  }
+}

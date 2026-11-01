@@ -36,5 +36,162 @@
       "truck_assigned": "Truck Assigned",
       "driver_assigned": "Driver Assigned"
     }
+  },
+  "ui": {
+    "unavailable": "Not available right now",
+    "load_failed": "Couldn't load this data",
+    "retry": "Try again",
+    "refresh": "Refresh",
+    "prev": "Previous",
+    "next": "Next",
+    "page_of": "Page {{page}} of {{pages}}"
+  },
+  "period": {
+    "label": "Period",
+    "last_days": "Last {{count}} days",
+    "custom": "Custom",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply"
+  },
+  "units": {
+    "today": "today",
+    "in_days_one": "in {{count}} day",
+    "in_days_other": "in {{count}} days",
+    "days_ago_one": "{{count}} day ago",
+    "days_ago_other": "{{count}} days ago"
+  },
+  "home": {
+    "title": "Dashboard",
+    "subtitle": "Your trips, trucks, money and fleet quality at a glance.",
+    "period": "{{from}} – {{to}}",
+    "partial": "Some sections could not be loaded ({{count}}). They are marked as not available.",
+    "view": "View",
+    "driver_n": "Driver #{{id}}",
+    "kpi": {
+      "active_trips": "Active trips",
+      "active_trips_hint": "{{in_transit}} in transit · {{awaiting}} awaiting pickup",
+      "without_truck": "{{count}} without a truck assigned",
+      "awaiting_commission": "{{count}} awaiting commission payment",
+      "trucks": "Trucks",
+      "trucks_free": "{{free}} free / {{total}}",
+      "free": "Free {{count}}",
+      "assigned": "Assigned {{count}}",
+      "inactive": "Inactive {{count}}",
+      "open_offers": "Open offers",
+      "offers_value": "Worth {{value}} · next expires {{time}}",
+      "offers_rate": "Acceptance rate {{rate}}",
+      "on_time": "On-time delivery",
+      "on_time_hint": "{{on_time}} of {{total}} delivered on time"
+    },
+    "earnings": {
+      "title": "Earnings",
+      "pending": "Pending",
+      "approved": "Approved",
+      "on_hold": "On hold",
+      "overdue": "Overdue",
+      "paid": "Paid in period"
+    },
+    "payout": {
+      "title": "Next payout",
+      "due": "{{count}} approved payables · due by {{date}}",
+      "none_due": "Nothing approved for payout yet",
+      "awaiting": "{{amount}} waiting for approval",
+      "sla": "Payout target: within {{hours}} hours"
+    },
+    "fuel": {
+      "title": "Fuel advances",
+      "outstanding": "Outstanding",
+      "requested": "Requested",
+      "disbursed": "Disbursed in period"
+    },
+    "alerts": {
+      "title": "Open truck alerts",
+      "none": "No open alerts. All good.",
+      "count_trucks": "{{count}} alerts · {{trucks}} trucks"
+    },
+    "compliance": {
+      "title": "Compliance",
+      "expired": "Expired",
+      "expiring": "Expiring in {{days}} days"
+    },
+    "drivers": {
+      "title": "Driver scores",
+      "none": "No trips scored yet.",
+      "range": "Lowest {{min}} · highest {{max}}",
+      "trips": "{{count}} trips · {{drivers}} drivers",
+      "km": "{{km}} km driven",
+      "lowest": "Needs attention",
+      "trips_short": "{{count}} trips"
+    },
+    "ratings": {
+      "title": "Ratings from shippers",
+      "none": "No ratings yet.",
+      "count": "{{count}} ratings",
+      "in_period": "{{count}} in this period, average {{avg}}"
+    }
+  },
+  "ratings": {
+    "title": "Ratings",
+    "subtitle": "Rate shippers after delivery and see how shippers rate you.",
+    "stars_label": "Rating",
+    "star_n": "{{count}} stars",
+    "star_label": {
+      "1": "Very poor",
+      "2": "Poor",
+      "3": "Okay",
+      "4": "Good",
+      "5": "Excellent"
+    },
+    "pick_stars": "Choose 1 to 5 stars.",
+    "thanks": "Thank you! Your rating was saved.",
+    "already": "You already rated this delivery.",
+    "not_delivered": "You can rate only after the item is delivered.",
+    "rated": "Rated",
+    "rate_shipper": "Rate shipper",
+    "the_shipper": "the shipper",
+    "dialog_title": "Rate {{name}}",
+    "dialog_subtitle": "How was working with this shipper on this delivery?",
+    "dialog_subtitle_tn": "Shipment {{tn}} — how was working with this shipper?",
+    "tags_label": "What stood out? (optional)",
+    "comment_label": "Comment (optional)",
+    "comment_ph": "Share details that help other transporters",
+    "cancel": "Cancel",
+    "submit": "Submit rating",
+    "tags": {
+      "on_time": "On time",
+      "late": "Late",
+      "damage": "Damage",
+      "no_damage": "No damage",
+      "communication": "Good communication",
+      "poor_communication": "Poor communication",
+      "professional_driver": "Professional driver",
+      "documents_complete": "Documents complete",
+      "good_condition_truck": "Truck in good condition",
+      "cargo_ready": "Cargo ready on time",
+      "loading_delay": "Loading delay",
+      "clear_instructions": "Clear instructions",
+      "fast_payment": "Fast payment",
+      "documents_ready": "Documents ready"
+    },
+    "verified": "Verified",
+    "not_verified": "Not verified",
+    "my_org": "My company",
+    "summary_hint": "What shippers see about you (averages only).",
+    "count": "{{count}} ratings",
+    "get_verified": "Get the verified badge by keeping your KYC documents approved and valid.",
+    "missing_docs": "Missing: {{docs}}",
+    "verified_until": "Verified until {{date}}",
+    "pending_empty": "Nothing to rate",
+    "pending_empty_hint": "Delivered shipments you haven't rated yet will appear here.",
+    "item_n": "Item #{{id}}",
+    "ship_item": "Shipment #{{ship}} · item #{{item}}",
+    "given_empty": "You haven't rated any shipper yet.",
+    "received_empty": "No ratings received yet.",
+    "tabs": {
+      "pending": "To rate",
+      "received": "Received",
+      "given": "Given"
+    }
   }
 }

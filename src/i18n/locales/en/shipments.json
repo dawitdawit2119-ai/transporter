@@ -15,7 +15,9 @@
     "quantity": "Quantity",
     "status": "Status",
     "date": "Creation Date",
-    "actions": "Actions"
+    "actions": "Actions",
+    "pickup_date": "Pickup",
+    "delivery_date": "Delivery"
   },
   "status": {
     "created": "Created",
@@ -179,6 +181,115 @@
       "assigned": "Assigned",
       "partial": "Partial",
       "unassigned": "Unassigned"
+    },
+    "next_step": {
+      "pay_commission": "Pay the commission to secure this shipment. Once paid it becomes Allocated and you can start the trips."
     }
+  },
+  "item_status": {
+    "created": "Created",
+    "priced": "Priced",
+    "accepted_by_shipper": "Awaiting payment",
+    "rejected_by_shipper": "Rejected",
+    "started": "Commission paid",
+    "picked_up": "Picked up",
+    "delivered": "Delivered"
+  },
+  "stats": {
+    "total": "Shipments",
+    "awaiting_payment": "Awaiting payment",
+    "awaiting_payment_hint": "Commission to pay",
+    "active": "Active",
+    "active_hint": "Allocated, ready or in transit",
+    "completed": "Completed",
+    "completed_hint": "All trips delivered"
+  },
+  "assign_modal": {
+    "title": "Assign Ship Item #{{id}}",
+    "description": "Select a truck and driver for this shipment",
+    "containers_count": "{{count}} Container",
+    "containers_count_plural": "{{count}} Containers",
+    "total_weight": "{{weight}} kg total",
+    "truck_label": "Truck",
+    "truck_placeholder": "Select a truck...",
+    "truck_selected": "Truck selected",
+    "no_trucks": "No trucks available",
+    "driver_label": "Driver",
+    "driver_placeholder": "Select a driver...",
+    "driver_selected": "Driver selected",
+    "no_drivers": "No drivers available",
+    "assign_button": "Assign",
+    "assigning_button": "Assigning..."
+  },
+  "tracking_view": {
+    "title": "Track Shipment",
+    "origin": "Origin",
+    "destination": "Destination",
+    "shipment_id": "Shipment ID",
+    "trucks_assigned": "Trucks Assigned",
+    "containers": "Containers",
+    "live_tracking_map": "Live Tracking Map",
+    "assigned_trucks": "Assigned Trucks",
+    "fetching_data": "Fetching tracking data...",
+    "fetch_error": "Failed to fetch tracking data",
+    "no_data": "No tracking data found for Ship #{{id}}",
+    "back_to_details": "Back to Ship Details",
+    "status_timeline": "Status Timeline",
+    "gps_points": "{{count}} GPS points"
+  },
+  "ship_items_table": {
+    "details_header": "Shipment Details",
+    "assignment_header": "Assignment",
+    "status_header": "Status",
+    "actions_header": "Actions",
+    "container_one": "Container",
+    "container_other": "Containers",
+    "no_truck": "No truck",
+    "no_driver": "No driver",
+    "mark_delivered": "Mark Delivered",
+    "assign_action": "Assign Truck/Driver",
+    "view_containers": "View Containers",
+    "assigned": "Assigned",
+    "partial": "Partial",
+    "unassigned": "Unassigned"
+  },
+  "containers_modal": {
+    "title": "Containers",
+    "no_containers": "No containers found",
+    "no_containers_description": "This shipment item currently has no containers assigned.",
+    "truck_type": "Truck Type",
+    "weight": "Weight",
+    "volume": "Volume",
+    "return_trip": "Return Trip",
+    "required": "Required",
+    "one_way": "One Way",
+    "commodities": "Commodities",
+    "instructions": "Instructions",
+    "standard": "Standard"
+  },
+  "containers_table": {
+    "container_number": "Container Number",
+    "type": "Type",
+    "weight": "Weight",
+    "volume": "Volume",
+    "status": "Status"
+  },
+  "manual_confirmation": {
+    "title": "Manual Payment Confirmation",
+    "description": "Provide payment reference details for manual verification.",
+    "payment_id": "Payment ID",
+    "ship_id": "Ship ID",
+    "reference_id": "Reference ID",
+    "reference_id_placeholder": "e.g. TXN-123456",
+    "reference_url": "Reference URL",
+    "reference_url_placeholder": "https://...",
+    "payment_date": "Payment Date",
+    "note": "Note",
+    "note_placeholder": "Additional details about the payment...",
+    "reference_doc": "Reference Document",
+    "remove": "Remove",
+    "upload_text": "Click to upload or drag and drop",
+    "upload_hint": "PDF, JPG, PNG (Max 10MB)",
+    "submit_button": "Submit"
   }
 }

@@ -1,221 +1,217 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import {
-  Loader2,
-  CheckCircle,
-  Eye,
-  EyeOff,
-  KeyRound,
-} from "lucide-react";
+import { Loader2, CheckCircle, Mail, KeyRound } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { createResetPasswordSchema } from "@/lib/zod/auth.schema";
+import { ApiError } from "@/lib/api-client";
+import { applyFieldErrors, getApiErrorMessage } from "../../lib/auth-errors";
 import { useConfirmPasswordReset } from "../../server/hooks/use-confirm-password-reset";
+import { PasswordInput, PasswordPolicyHint } from "./password-input";
 
-/* ---------------- Schema ---------------- */
-const passwordSchema = z
-  .object({
-    code: z.string().min(1, "Reset code is required"),
-    new_password: z
-      .string()
-      .min(8, "Password must be at least 8 characters"),
-    confirm_password: z.string().min(1, "Please confirm your password"),
-  })
-  .refine((data) => data.new_password === data.confirm_password, {
-    message: "Passwords do not match",
-    path: ["confirm_password"],
-  });
+type FormData = z.infer<ReturnType<typeof createResetPasswordSchema>>;
 
-type FormData = z.infer<typeof passwordSchema>;
+const LABEL = "text-xs font-semibold uppercase tracking-wider text-gray-500";
+const FIELDS = ["email", "code", "new_password", "confirm_password"] as const;
 
-export function ResetPasswordForm() {
+export function ResetPasswordForm({ initialEmail = "" }: { initialEmail?: string }) {
   const router = useRouter();
   const mutation = useConfirmPasswordReset();
-
-  const [step, setStep] = useState<"otp" | "password">("otp");
-  const [showNew, setShowNew] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
+  const { t } = useTranslation("auth");
+  const schema = useMemo(() => createResetPasswordSchema(t), [t]);
 
   const form = useForm<FormData>({
-    resolver: zodResolver(passwordSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
+      email: initialEmail,
       code: "",
       new_password: "",
       confirm_password: "",
     },
-    mode: "onSubmit",
   });
 
-  const {
-    register,
-    handleSubmit,
-    trigger,
-    formState: { errors },
-  } = form;
-
   const onSubmit = async (data: FormData) => {
-    await mutation.mutateAsync({
-      code: data.code,
-      new_password: data.new_password,
-    });
+    try {
+      await mutation.mutateAsync({
+        email: data.email,
+        code: data.code,
+        new_password: data.new_password,
+      });
+    } catch (err) {
+      applyFieldErrors(err, form.setError, FIELDS);
+    }
   };
 
-  /* ---------------- Redirect on success ---------------- */
   useEffect(() => {
     if (mutation.isSuccess) {
-      const timer = setTimeout(() => {
-        router.push("/sign-in");
-      }, 2000);
+      const timer = setTimeout(() => router.push("/sign-in"), 2000);
       return () => clearTimeout(timer);
     }
   }, [mutation.isSuccess, router]);
 
-  /* ---------------- Success UI ---------------- */
   if (mutation.isSuccess) {
     return (
       <Alert className="bg-green-50 border-green-200">
         <CheckCircle className="h-4 w-4 text-green-600" />
         <AlertDescription className="text-sm text-green-700">
-          Password reset successful. Redirecting to sign in…
+          {t("reset_password.success")}
         </AlertDescription>
       </Alert>
     );
   }
 
-  const apiError = mutation.error
-    ? (mutation.error as Error).message
-    : null;
+  const err = mutation.error;
+  const apiError = !err
+    ? null
+    : err instanceof ApiError && err.status === 400
+      ? t("errors.reset_code_invalid")
+      : getApiErrorMessage(err, t, "auth:errors.password_reset_failed");
+
+  const email = form.watch("email") ?? "";
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      {/* ================= OTP STEP ================= */}
-      {step === "otp" && (
-        <>
-          <div className="space-y-1">
-            <label className="text-sm font-medium">
-              Reset Code <span className="text-red-500">*</span>
-            </label>
-            <Input
-              placeholder="Enter the code sent to your email"
-              {...register("code")}
-              className={errors.code ? "border-red-500" : ""}
-            />
-            <p className="text-xs text-muted-foreground">
-              Check your inbox and spam folder.
-            </p>
-            {errors.code && (
-              <p className="text-sm text-red-500">
-                {errors.code.message}
-              </p>
-            )}
-          </div>
-
-          <Button
-            type="button"
-            className="w-full"
-            onClick={async () => {
-              const valid = await trigger("code");
-              if (valid) setStep("password");
-            }}
-          >
-            <KeyRound className="mr-2 h-4 w-4" />
-            Verify Code
-          </Button>
-        </>
-      )}
-
-      {/* ================= PASSWORD STEP ================= */}
-      {step === "password" && (
-        <>
-          {/* New Password */}
-          <div className="space-y-1">
-            <label className="text-sm font-medium">
-              New Password <span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-              <Input
-                type={showNew ? "text" : "password"}
-                placeholder="Enter new password"
-                {...register("new_password")}
-                className={`pr-10 ${
-                  errors.new_password ? "border-red-500" : ""
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowNew(!showNew)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-                tabIndex={-1}
-              >
-                {showNew ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
-            {errors.new_password && (
-              <p className="text-sm text-red-500">
-                {errors.new_password.message}
-              </p>
-            )}
-          </div>
-
-          {/* Confirm Password */}
-          <div className="space-y-1">
-            <label className="text-sm font-medium">
-              Confirm Password <span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-              <Input
-                type={showConfirm ? "text" : "password"}
-                placeholder="Confirm password"
-                {...register("confirm_password")}
-                className={`pr-10 ${
-                  errors.confirm_password ? "border-red-500" : ""
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirm(!showConfirm)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
-                tabIndex={-1}
-              >
-                {showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
-            {errors.confirm_password && (
-              <p className="text-sm text-red-500">
-                {errors.confirm_password.message}
-              </p>
-            )}
-          </div>
-
-          {/* Backend error */}
-          {apiError && (
-            <Alert variant="destructive">
-              <AlertDescription>{apiError}</AlertDescription>
-            </Alert>
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.email_label")}
+              </FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  <Input
+                    type="email"
+                    autoComplete="email"
+                    placeholder={t("forgot_password.email_placeholder")}
+                    className="pl-9"
+                    {...field}
+                  />
+                </div>
+              </FormControl>
+              <FormMessage className="text-xs" />
+            </FormItem>
           )}
+        />
 
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={mutation.isPending}
+        <FormField
+          control={form.control}
+          name="code"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.otp_label")}
+              </FormLabel>
+              <FormControl>
+                <div className="relative">
+                  <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
+                  <Input
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    placeholder={t("reset_password.otp_placeholder")}
+                    className="pl-9 tracking-[0.3em] font-mono"
+                    {...field}
+                    onChange={(e) =>
+                      field.onChange(e.target.value.replace(/\D/g, "").slice(0, 6))
+                    }
+                  />
+                </div>
+              </FormControl>
+              <p className="text-xs text-muted-foreground">
+                {t("reset_password.otp_hint")}
+              </p>
+              <FormMessage className="text-xs" />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="new_password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.new_password_label")}
+              </FormLabel>
+              <FormControl>
+                <PasswordInput
+                  placeholder={t("reset_password.new_password_placeholder")}
+                  {...field}
+                />
+              </FormControl>
+              <PasswordPolicyHint />
+              <FormMessage className="text-xs" />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="confirm_password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className={LABEL} required>
+                {t("reset_password.confirm_password_label")}
+              </FormLabel>
+              <FormControl>
+                <PasswordInput
+                  placeholder={t("reset_password.confirm_password_placeholder")}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage className="text-xs" />
+            </FormItem>
+          )}
+        />
+
+        {apiError && (
+          <Alert variant="destructive">
+            <AlertDescription>{apiError}</AlertDescription>
+          </Alert>
+        )}
+
+        <Button type="submit" className="w-full h-11" disabled={mutation.isPending}>
+          {mutation.isPending ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              {t("reset_password.updating")}
+            </>
+          ) : (
+            t("reset_password.submit")
+          )}
+        </Button>
+
+        <p className="text-center text-xs text-muted-foreground">
+          {t("reset_password.no_code")}{" "}
+          <Link
+            href={`/forgot-password?email=${encodeURIComponent(email.trim())}`}
+            className="text-primary hover:underline font-medium"
           >
-            {mutation.isPending ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Updating…
-              </>
-            ) : (
-              "Reset Password"
-            )}
-          </Button>
-        </>
-      )}
-    </form>
+            {t("reset_password.request_new_code")}
+          </Link>
+        </p>
+      </form>
+    </Form>
   );
 }

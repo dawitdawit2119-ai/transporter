@@ -22,6 +22,18 @@ import profileAm from "./am/profile.json";
 import gpsAm from "./am/gps.json";
 import priceQuotesAm from "./am/price_quotes.json";
 import podAm from "./am/pod.json";
+import onboardingEn from "./en/onboarding.json";
+import financeEn from "./en/finance.json";
+import tripsEn from "./en/trips.json";
+import complianceEn from "./en/compliance.json";
+import claimsEn from "./en/claims.json";
+import settingsEn from "./en/settings.json";
+import onboardingAm from "./am/onboarding.json";
+import financeAm from "./am/finance.json";
+import tripsAm from "./am/trips.json";
+import complianceAm from "./am/compliance.json";
+import claimsAm from "./am/claims.json";
+import settingsAm from "./am/settings.json";
 
 export const resources = {
   en: {
@@ -37,6 +49,12 @@ export const resources = {
     gps: gpsEn,
     price_quotes: priceQuotesEn,
     pod: podEn,
+    onboarding: onboardingEn,
+    finance: financeEn,
+    trips: tripsEn,
+    compliance: complianceEn,
+    claims: claimsEn,
+    settings: settingsEn,
   },
   am: {
     common: commonAm,
@@ -51,5 +69,11 @@ export const resources = {
     gps: gpsAm,
     price_quotes: priceQuotesAm,
     pod: podAm,
+    onboarding: onboardingAm,
+    finance: financeAm,
+    trips: tripsAm,
+    compliance: complianceAm,
+    claims: claimsAm,
+    settings: settingsAm,
   },
 } as const;

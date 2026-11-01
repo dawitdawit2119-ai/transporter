@@ -15,19 +15,19 @@ import {
     AlertCircle,
     CheckCircle2,
     Clock,
-    FileText,
-    DollarSign,
     ThumbsUp,
     Box,
     ClipboardCheck,
     Send,
-    MapPin,
     CircleCheckBig,
     Maximize2,
     Map as MapIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { ShipStatusBadge } from "@/app/modules/shipments/ui/components/ship-status-badge";
+import { ShipmentMilestonesCard } from "@/app/modules/shipments/ui/components/shipment-milestones-card";
+import { TruckAlertsPanel } from "@/app/modules/shipments/ui/components/truck-alerts-panel";
 const LiveTrackingMap = dynamic(() => import("../../../modules/live-tracking/ui/components/live-tracking-map").then(mod => mod.LiveTrackingMap), {
     ssr: false,
     loading: () => (
@@ -38,48 +38,17 @@ const LiveTrackingMap = dynamic(() => import("../../../modules/live-tracking/ui/
 });
 // Status steps with icons matching the CS portal
 const STATUS_STEPS = [
-    { key: "created", label: "Created", icon: FileText },
-    { key: "price_requested", label: "Price Requested", icon: DollarSign },
-    { key: "priced", label: "Priced", icon: DollarSign },
     { key: "accepted_by_shipper", label: "Accepted", icon: ThumbsUp },
     { key: "allocated", label: "Allocated", icon: Box },
     { key: "ready_for_pickup", label: "Ready for Pickup", icon: ClipboardCheck },
     { key: "in_transit", label: "In Transit", icon: Send },
-    { key: "delivered", label: "Delivered", icon: MapPin },
+    // the backend never sets "delivered" on a ship: all trips delivered -> completed
     { key: "completed", label: "Completed", icon: CircleCheckBig },
 ];
 
 function getStatusIndex(status: string): number {
     return STATUS_STEPS.findIndex(
         (s) => s.key === status?.toLowerCase().replace(/ /g, "_"),
-    );
-}
-
-function StatusBadge({ status }: { status: string }) {
-    const normalized = status?.toLowerCase().replace(/ /g, "_");
-    const colorMap: Record<string, string> = {
-        created: "bg-slate-100 text-slate-700 border-slate-200",
-        price_requested: "bg-orange-100 text-orange-700 border-orange-200",
-        priced: "bg-purple-100 text-purple-700 border-purple-200",
-        accepted_by_shipper: "bg-emerald-100 text-emerald-700 border-emerald-200",
-        allocated: "bg-indigo-100 text-indigo-700 border-indigo-200",
-        ready_for_pickup: "bg-lime-100 text-lime-700 border-lime-200",
-        started: "bg-blue-100 text-blue-700 border-blue-200",
-        in_transit: "bg-amber-100 text-amber-700 border-amber-200",
-        delivered: "bg-cyan-100 text-cyan-700 border-cyan-200",
-        completed: "bg-emerald-100 text-emerald-700 border-emerald-200",
-    };
-    const cls =
-        colorMap[normalized] || "bg-slate-100 text-slate-700 border-slate-200";
-    return (
-        <span
-            className={cn(
-                "inline-flex items-center px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider border",
-                cls,
-            )}
-        >
-            {status?.replace(/_/g, " ") || "Unknown"}
-        </span>
     );
 }
 
@@ -147,7 +116,7 @@ function StatusTimeline({ currentStatus }: { currentStatus: string }) {
                                                 : "text-gray-400 font-medium",
                                     )}
                                 >
-                                    {step.label}
+                                    {t(`shipments:status.${step.key}`, { defaultValue: step.label })}
                                 </span>
                             </div>
                         );
@@ -202,7 +171,7 @@ function StatusTimeline({ currentStatus }: { currentStatus: string }) {
                                                     : "text-gray-400",
                                         )}
                                     >
-                                        {step.label}
+                                        {t(`shipments:status.${step.key}`, { defaultValue: step.label })}
                                     </p>
                                     <p className="text-xs text-muted-foreground">
                                         {isCompleted ? (isCurrent ? t("common:status.in_progress", "In Progress") : t("common:status.completed", "Completed")) : t("common:status.pending", "Pending")}
@@ -350,6 +319,8 @@ export function ShipTrackingView({ shipId, onBack }: ShipTrackingViewProps) {
                         </p>
                     </CardContent>
                 </Card>
+                <ShipmentMilestonesCard shipId={shipId} shipStatus={ship?.status} />
+                <TruckAlertsPanel shipId={shipId} />
             </div>
         );
     }
@@ -369,7 +340,7 @@ export function ShipTrackingView({ shipId, onBack }: ShipTrackingViewProps) {
                         <h2 className="text-xl font-bold">{t("shipments:tracking_view.title")}</h2>
                     </div>
                 </div>
-                <StatusBadge status={shipStatus} />
+                <ShipStatusBadge status={shipStatus} />
             </div>
 
             {/* Route + Stats Grid */}
@@ -486,6 +457,12 @@ export function ShipTrackingView({ shipId, onBack }: ShipTrackingViewProps) {
                     </div>
                 </CardContent>
             </Card>
+
+            {/* Milestones + ETA, and alerts for this shipment */}
+            <div className="grid gap-4 lg:grid-cols-2 items-start">
+                <ShipmentMilestonesCard shipId={shipId} shipStatus={shipStatus} />
+                <TruckAlertsPanel shipId={shipId} />
+            </div>
 
             {/* Status Timeline */}
             <StatusTimeline currentStatus={shipStatus} />

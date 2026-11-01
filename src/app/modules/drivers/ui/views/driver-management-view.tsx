@@ -13,7 +13,13 @@ import {
   Phone,
   Mail,
   User,
+  Smartphone,
+  Gauge,
 } from "lucide-react";
+import Link from "next/link";
+import { toast } from "sonner";
+import { isApiError } from "@/app/modules/home/server/api-fetch";
+import { useInviteDriver } from "../../server/driver-quality";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -159,11 +165,13 @@ function DriverCard({
   onView,
   onEdit,
   onDelete,
+  onInvite,
 }: {
   driver: Driver;
   onView: () => void;
   onEdit: () => void;
   onDelete: () => void;
+  onInvite?: () => void;
 }) {
   const { t } = useTranslation(["drivers", "common"]);
   return (
@@ -221,6 +229,18 @@ function DriverCard({
                 <Edit className="mr-2 h-4 w-4" />
                 {t("common:buttons.edit")}
               </DropdownMenuItem>
+              {onInvite && driver.status === "active" && (
+                <DropdownMenuItem
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onInvite();
+                  }}
+                  className="rounded-lg"
+                >
+                  <Smartphone className="mr-2 h-4 w-4" />
+                  {t("drivers:app.invite_short")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem
                 onClick={(e) => {
                   e.stopPropagation();
@@ -301,6 +321,22 @@ export function DriverManagementView() {
     setDeleteOpen(true);
   }, []);
 
+  const invite = useInviteDriver();
+  const inviteMutate = invite.mutate;
+  const handleInvite = useCallback(
+    (driver: Driver) =>
+      inviteMutate(driver.id, {
+        onSuccess: (r) => toast.success(t("drivers:app.invite_sent", { phone: r.phone_masked ?? "" })),
+        onError: (e) => {
+          if (isApiError(e) && e.status === 429) toast.error(t("drivers:app.invite_limit"));
+          else if (isApiError(e) && e.code === "INVALID_DRIVER_PHONE") toast.error(t("drivers:app.invalid_phone"));
+          else if (isApiError(e) && e.code === "DRIVER_NOT_ACTIVE") toast.error(t("drivers:app.not_active"));
+          else toast.error(e.message);
+        },
+      }),
+    [inviteMutate, t],
+  );
+
   const columns = useMemo(
     () =>
       driverColumns({
@@ -308,8 +344,9 @@ export function DriverManagementView() {
         onView: handleView,
         onEdit: handleEdit,
         onDelete: handleDelete,
+        onInvite: handleInvite,
       }),
-    [t, handleView, handleEdit, handleDelete],
+    [t, handleView, handleEdit, handleDelete, handleInvite],
   );
 
   return (
@@ -324,16 +361,24 @@ export function DriverManagementView() {
             {t("drivers:subtitle")}
           </p>
         </div>
-        <Button
-          className="rounded-xl h-9 px-3 shrink-0"
-          onClick={() => {
-            setSelectedDriver(null);
-            setOpen(true);
-          }}
-        >
-          <Plus className="mr-1 h-4 w-4" />
-          {t("common:buttons.add")}
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button asChild variant="outline" className="rounded-xl h-9 px-3">
+            <Link href="/drivers/scorecards">
+              <Gauge className="mr-1 h-4 w-4" />
+              {t("drivers:scores.page_title")}
+            </Link>
+          </Button>
+          <Button
+            className="rounded-xl h-9 px-3"
+            onClick={() => {
+              setSelectedDriver(null);
+              setOpen(true);
+            }}
+          >
+            <Plus className="mr-1 h-4 w-4" />
+            {t("common:buttons.add")}
+          </Button>
+        </div>
       </div>
 
       {/* Stats - scrollable on mobile, equal gap (same as ships/fleet) */}
@@ -404,6 +449,7 @@ export function DriverManagementView() {
                 onView={() => handleView(driver)}
                 onEdit={() => handleEdit(driver)}
                 onDelete={() => handleDelete(driver)}
+                onInvite={() => handleInvite(driver)}
               />
             )}
           />

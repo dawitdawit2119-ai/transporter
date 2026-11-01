@@ -1,4 +1,4 @@
-import { request, tokenStorage } from "../api-client";
+import { authFetch, request, tokenStorage } from "../api-client";
 import i18n from "@/i18n";
 
 /**
@@ -150,7 +150,7 @@ export const truckApi = {
 
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-    const response = await fetch(`${API_URL}/truck/${id}/documents`, {
+    const response = await authFetch(`${API_URL}/truck/${id}/documents`, {
       method: "POST",
       headers: getAuthHeaders(),
       credentials: "include",
@@ -177,7 +177,7 @@ export const truckApi = {
   getDocuments: async (id: string) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-    const response = await fetch(`${API_URL}/truck/${id}/documents`, {
+    const response = await authFetch(`${API_URL}/truck/${id}/documents`, {
       method: "GET",
       headers: getAuthHeaders(),
       credentials: "include",
@@ -204,7 +204,7 @@ export const truckApi = {
   getDocument: async (id: string, documentId: string) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-    const response = await fetch(
+    const response = await authFetch(
       `${API_URL}/truck/${id}/documents/${documentId}`,
       {
         method: "GET",
@@ -245,7 +245,7 @@ export const truckApi = {
       formData.append("file", updateData.file);
     }
 
-    const response = await fetch(
+    const response = await authFetch(
       `${API_URL}/truck/${id}/documents/${documentId}`,
       {
         method: "PATCH",
@@ -275,7 +275,7 @@ export const truckApi = {
   deleteDocument: async (id: string, documentId: string) => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-    const response = await fetch(
+    const response = await authFetch(
       `${API_URL}/truck/${id}/documents/${documentId}`,
       {
         method: "DELETE",

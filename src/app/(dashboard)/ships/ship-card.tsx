@@ -4,62 +4,11 @@ import { format } from "date-fns";
 import { ChevronRight, MapPin, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Ship } from "@/types/ship";
-
-const STATUS_CONFIG: Record<
-  string,
-  { label: string; className: string; accent: string }
-> = {
-  created: {
-    label: "Created",
-    className: "bg-muted text-muted-foreground",
-    accent: "bg-muted-foreground/30",
-  },
-  price_requested: {
-    label: "Price Requested",
-    className: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-    accent: "bg-amber-500/40",
-  },
-  priced: {
-    label: "Priced",
-    className: "bg-violet-500/10 text-violet-700 dark:text-violet-400",
-    accent: "bg-violet-500/40",
-  },
-  accepted_by_shipper: {
-    label: "Accepted",
-    className: "bg-primary/10 text-primary",
-    accent: "bg-primary/40",
-  },
-  rejected_by_shipper: {
-    label: "Rejected",
-    className: "bg-red-500/10 text-red-700 dark:text-red-400",
-    accent: "bg-red-500/40",
-  },
-  allocated: {
-    label: "Allocated",
-    className: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-400",
-    accent: "bg-indigo-500/40",
-  },
-  ready_for_pickup: {
-    label: "Ready for Pickup",
-    className: "bg-lime-500/10 text-lime-700 dark:text-lime-400",
-    accent: "bg-lime-500/40",
-  },
-  in_transit: {
-    label: "In Transit",
-    className: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-    accent: "bg-amber-500/40",
-  },
-  delivered: {
-    label: "Delivered",
-    className: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400",
-    accent: "bg-cyan-500/40",
-  },
-  completed: {
-    label: "Completed",
-    className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-    accent: "bg-emerald-500/40",
-  },
-};
+import { ShipStatusBadge } from "@/app/modules/shipments/ui/components/ship-status-badge";
+import {
+  TONE_CLASSES,
+  shipStatusTone,
+} from "@/app/modules/shipments/server/types/ship-status";
 
 function formatLocation(s: string) {
   return (s || "-").replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
@@ -81,12 +30,7 @@ export function ShipCard({
   ship: Ship;
   onClick?: () => void;
 }) {
-  const statusKey = ship.status?.toLowerCase();
-  const status = STATUS_CONFIG[statusKey] ?? {
-    label: (ship.status || "—").replace(/_/g, " "),
-    className: "bg-muted text-muted-foreground",
-    accent: "bg-muted-foreground/20",
-  };
+  const accent = TONE_CLASSES[shipStatusTone(ship.status)].accent;
 
   const origin = formatLocation(ship.origin);
   const destination = formatLocation(ship.destination);
@@ -107,7 +51,7 @@ export function ShipCard({
       <div
         className={cn(
           "absolute left-0 top-0 bottom-0 w-1 shrink-0",
-          status.accent,
+          accent,
         )}
         aria-hidden
       />
@@ -118,14 +62,7 @@ export function ShipCard({
           <span className="font-mono text-xs font-bold text-primary">
             #{ship.id}
           </span>
-          <span
-            className={cn(
-              "inline-flex px-2.5 py-1 rounded-lg text-[11px] font-semibold uppercase tracking-wide",
-              status.className,
-            )}
-          >
-            {status.label}
-          </span>
+          <ShipStatusBadge status={ship.status} size="sm" />
         </div>
 
         {/* Route - hero */}

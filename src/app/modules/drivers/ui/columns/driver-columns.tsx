@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Eye, Pencil, Trash2 } from "lucide-react";
+import { MoreHorizontal, Eye, Pencil, Trash2, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Driver } from "../../server/types";
 
@@ -17,6 +17,7 @@ type Actions = {
   onView: (driver: Driver) => void;
   onEdit: (driver: Driver) => void;
   onDelete: (driver: Driver) => void;
+  onInvite?: (driver: Driver) => void;
 };
 
 export const driverColumns = ({
@@ -24,6 +25,7 @@ export const driverColumns = ({
   onView,
   onEdit,
   onDelete,
+  onInvite,
 }: Actions): ColumnDef<Driver>[] => [
   {
     accessorKey: "driver_license_number",
@@ -127,6 +129,18 @@ export const driverColumns = ({
                 <Pencil className="mr-2 h-4 w-4" />
                 {t("common:buttons.edit")}
               </DropdownMenuItem>
+
+              {onInvite && driver.status === "active" && (
+                <DropdownMenuItem
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onInvite(driver);
+                  }}
+                >
+                  <Smartphone className="mr-2 h-4 w-4" />
+                  {t("drivers:app.invite_short")}
+                </DropdownMenuItem>
+              )}
 
               <DropdownMenuItem
                 className="text-destructive focus:text-destructive"

@@ -26,7 +26,15 @@ import {
   Loader2,
   Check,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ShipItemStatusBadge } from "@/app/modules/shipments/ui/components/ship-status-badge";
+import { AssignmentErrorAlert } from "@/app/modules/shipments/ui/components/assignment-error-alert";
+import { canAssignResources } from "@/app/modules/shipments/server/types/ship-status";
+
+export interface AssignResult {
+  truckError?: unknown;
+  driverError?: unknown;
+}
 
 interface AssignModalProps {
   open: boolean;
@@ -34,11 +42,12 @@ interface AssignModalProps {
   shipItem: ShipItem | null;
   trucks: Truck[];
   drivers: Driver[];
+  /** Resolves with the errors of the truck / driver assignment (if any). */
   onAssign: (
     shipItemId: number,
     truckId: number | null,
     driverId: number | null,
-  ) => void;
+  ) => Promise<AssignResult>;
   isAssigning: boolean;
   allShipItems: ShipItem[];
 }
@@ -53,9 +62,10 @@ export function AssignModal({
   isAssigning,
   allShipItems,
 }: AssignModalProps) {
-  const { t } = useTranslation(["shipments", "common"]);
+  const { t } = useTranslation(["shipments", "common", "trips"]);
   const [selectedTruckId, setSelectedTruckId] = useState<number | null>(null);
   const [selectedDriverId, setSelectedDriverId] = useState<number | null>(null);
+  const [result, setResult] = useState<AssignResult>({});
 
   // Reset selections when modal opens with new ship item
   useEffect(() => {
@@ -74,6 +84,7 @@ export function AssignModal({
         shipItem.assigned_driver_id ||
         null,
       );
+      setResult({});
     }
   }, [shipItem, open]);
 
@@ -151,8 +162,16 @@ export function AssignModal({
     availableDrivers.unshift(assignedDriver);
   }
 
-  const handleAssign = () => {
-    onAssign(shipItem.id, selectedTruckId, selectedDriverId);
+  const assignAllowed = canAssignResources(shipItem.status);
+
+  const handleAssign = async () => {
+    setResult({});
+    const res = await onAssign(shipItem.id, selectedTruckId, selectedDriverId);
+    if (res.truckError || res.driverError) {
+      // Keep the dialog open so the transporter sees what's wrong (e.g. expired insurance)
+      setResult(res);
+      return;
+    }
     onOpenChange(false);
   };
 
@@ -179,7 +198,7 @@ export function AssignModal({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="p-4 space-y-4 min-w-0 overflow-hidden">
+        <div className="p-4 space-y-4 min-w-0 overflow-y-auto max-h-[70vh]">
           {/* Ship Item Summary */}
           <div className="flex items-center justify-between p-3 rounded-xl bg-muted/50 min-w-0 gap-3">
             <div className="flex items-center gap-3 min-w-0">
@@ -202,19 +221,30 @@ export function AssignModal({
                 </p>
               </div>
             </div>
-            <div
-              className={cn(
-                "px-2 py-1 rounded-full text-[10px] font-semibold shrink-0 whitespace-nowrap",
-                shipItem.status === "DELIVERED"
-                  ? "bg-emerald-500/10 text-emerald-600"
-                  : shipItem.status === "IN_TRANSIT"
-                    ? "bg-amber-500/10 text-amber-600"
-                    : "bg-blue-500/10 text-blue-600",
-              )}
-            >
-              {shipItem.status || "PENDING"}
-            </div>
+            <ShipItemStatusBadge status={shipItem.status} size="sm" className="shrink-0" />
           </div>
+
+          {!assignAllowed && (
+            <Alert>
+              <AlertDescription className="text-xs">
+                {t("trips:assign.not_allowed")}
+              </AlertDescription>
+            </Alert>
+          )}
+
+          {!!(result.truckError || result.driverError) && (
+            <div className="space-y-2">
+              {!!result.truckError && (
+                <AssignmentErrorAlert error={result.truckError} kind="truck" />
+              )}
+              {!!result.driverError && (
+                <AssignmentErrorAlert error={result.driverError} kind="driver" />
+              )}
+              <p className="text-[11px] text-muted-foreground">
+                {t("trips:assign.keep_open_hint")}
+              </p>
+            </div>
+          )}
 
           {/* Truck Selection */}
           <div className="space-y-2">
@@ -339,7 +369,11 @@ export function AssignModal({
           </Button>
           <Button
             onClick={handleAssign}
-            disabled={isAssigning || (!selectedTruckId && !selectedDriverId)}
+            disabled={
+              isAssigning ||
+              !assignAllowed ||
+              (!selectedTruckId && !selectedDriverId)
+            }
             className="w-full sm:flex-1 rounded-xl bg-primary h-11"
           >
             {isAssigning ? (

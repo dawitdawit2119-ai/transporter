@@ -20,34 +20,29 @@ export const useCaptcha = (): UseCaptchaReturn => {
   const abortControllerRef = useRef<AbortController | null>(null);
 
   const fetchCaptcha = useCallback(async () => {
-    // Cancel any ongoing request
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
-
-    abortControllerRef.current = new AbortController();
+    // Cancel any ongoing request; only the newest response is used.
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
     setIsLoading(true);
     setError("");
 
     try {
-      const data = await captchaService.getCaptcha();
+      const data = await captchaService.getCaptcha(controller.signal);
+      if (controller.signal.aborted) return;
       setCaptchaData(data);
       setIsVerified(false);
     } catch (err: unknown) {
-      if ((err as Error).name !== "AbortError") {
-        setError((err as Error).message);
-      }
+      if (controller.signal.aborted) return;
+      setError((err as Error)?.message || "");
     } finally {
-      setIsLoading(false);
+      if (abortControllerRef.current === controller) setIsLoading(false);
     }
   }, []);
 
   const verifyCaptcha = useCallback(
     async (solution: string) => {
-      if (!captchaData?.captchaId) {
-        setError("No CAPTCHA available");
-        return false;
-      }
+      if (!captchaData?.captchaId) return false;
 
       setIsLoading(true);
       setError("");
@@ -58,7 +53,7 @@ export const useCaptcha = (): UseCaptchaReturn => {
         return true;
       } catch (err: unknown) {
         setError((err as Error).message);
-        // Auto-refresh CAPTCHA on failure
+        // A captcha is single-use: get a new one after a failure.
         setTimeout(fetchCaptcha, 1500);
         return false;
       } finally {

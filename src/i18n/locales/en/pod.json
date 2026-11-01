@@ -128,5 +128,50 @@
     "bulk_approve_error": "Failed to approve documents. Please try again.",
     "bulk_reject_success": "Successfully rejected {{count}} documents",
     "bulk_reject_error": "Failed to reject documents. Please try again."
+  },
+  "telegram": {
+    "title": "Driver photos (Telegram)",
+    "subtitle": "Proof-of-delivery photos your drivers sent to the Telegram bot. Confirm to save them as trip documents.",
+    "filter": {
+      "pending": "To review",
+      "confirmed": "Confirmed",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "status": {
+      "pending": "To review",
+      "confirmed": "Confirmed",
+      "rejected": "Rejected"
+    },
+    "empty_pending": "Nothing to review. New photos from drivers will show up here.",
+    "empty": "No uploads.",
+    "load_error": "Could not load Telegram uploads.",
+    "retry": "Retry",
+    "trip_ship": "Trip #{{item}} · Shipment #{{ship}}",
+    "review_title": "Review photo for trip #{{id}}",
+    "sent_at": "Sent {{date}}",
+    "driver_n": "Driver #{{id}}",
+    "preview_error": "Could not load the file.",
+    "download": "Download",
+    "save_as": "Save as",
+    "container": "Container",
+    "all_returning": "Select a returning container",
+    "container_hint": "The interchange document counts for the container you pick.",
+    "note_placeholder": "Note (optional)",
+    "reject_note_placeholder": "Why is it rejected? (optional, e.g. blurry photo)",
+    "confirm": "Confirm",
+    "reject": "Reject",
+    "confirm_submit": "Confirm and save",
+    "reject_submit": "Reject photo",
+    "confirmed_toast": "Photo confirmed and saved to the trip",
+    "rejected_toast": "Photo rejected",
+    "review_error": "Could not save the review.",
+    "close": "Close",
+    "view_shipment": "View shipment",
+    "doc_type": {
+      "pod": "Proof of delivery (POD)",
+      "pod_of_document": "Proof of delivery of documents",
+      "interchange": "Container interchange"
+    }
   }
 }

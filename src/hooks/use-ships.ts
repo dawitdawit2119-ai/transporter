@@ -7,7 +7,8 @@ import {
 } from "@/lib/api/ships";
 import { CreateOrderRequest } from "@/types/ship";
 import { toast } from "sonner";
-import { humanizeError } from "@/lib/utils/error-humanizer";
+import i18n from "@/i18n";
+import { unwrap } from "@/app/modules/shipments/server/lib/action-error";
 
 export const shipKeys = {
   all: ["ships"] as const,
@@ -74,34 +75,18 @@ export function useAssignTruck(shipId: string | number) {
       shipItemId: number | string;
       data: AssignTruckRequest;
     }) => {
-      const response = await shipApi.assignTruck(shipItemId, data);
-
-      // Handle API-level error (from ApiResponse wrapper)
-      if (response.error) {
-        throw new Error(response.error);
-      }
-
-      // Handle structured error responses in data
-      if (response.data) {
-        const data = response.data as unknown as Record<string, unknown>;
-        if (data.status === false) {
-          throw new Error(
-            (data.error as string) ||
-            (data.message as string) ||
-            "Failed to assign truck",
-          );
-        }
-      }
-
-      return response.data;
+      // Errors keep the backend code (TRUCK_NOT_COMPLIANT, MISSING_TRUCK_DOCUMENT, ...);
+      // the assign modal shows them inline, so no error toast here.
+      return unwrap(
+        await shipApi.assignTruck(shipItemId, data),
+        "Failed to assign truck",
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: shipKeys.detail(shipId) });
+      queryClient.invalidateQueries({ queryKey: shipKeys.lists() });
       queryClient.invalidateQueries({ queryKey: shipKeys.items.all() });
-      toast.success("Truck assigned successfully");
-    },
-    onError: (error: Error) => {
-      toast.error(humanizeError(error.message) || "Failed to assign truck");
+      toast.success(i18n.t("trips:trip.toasts.truck_assigned"));
     },
   });
 }
@@ -117,67 +102,38 @@ export function useAssignDriver(shipId: string | number) {
       shipItemId: number | string;
       data: AssignDriverRequest;
     }) => {
-      const response = await shipApi.assignDriver(shipItemId, data);
-
-      // Handle API-level error (from ApiResponse wrapper)
-      if (response.error) {
-        throw new Error(response.error);
-      }
-
-      // Handle structured error responses in data
-      if (response.data) {
-        const data = response.data as unknown as Record<string, unknown>;
-        if (data.status === false) {
-          throw new Error(
-            (data.error as string) ||
-            (data.message as string) ||
-            "Failed to assign driver",
-          );
-        }
-      }
-
-      return response.data;
+      // Errors keep the backend code (DRIVER_NOT_COMPLIANT, MISSING_DRIVER_DOCUMENTS, ...)
+      return unwrap(
+        await shipApi.assignDriver(shipItemId, data),
+        "Failed to assign driver",
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: shipKeys.detail(shipId) });
+      queryClient.invalidateQueries({ queryKey: shipKeys.lists() });
       queryClient.invalidateQueries({ queryKey: shipKeys.items.all() });
-      toast.success("Driver assigned successfully");
-    },
-    onError: (error: Error) => {
-      toast.error(humanizeError(error.message) || "Failed to assign driver");
+      toast.success(i18n.t("trips:trip.toasts.driver_assigned"));
     },
   });
 }
 
 /**
  * Hook to mark a ship item as delivered (transporter only).
+ * Errors (missing documents, wrong status) are thrown as TripActionError; the caller shows them.
  */
 export function useMarkAsDelivered(shipId: string | number) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (shipItemId: number | string) => {
-      const response = await shipApi.markAsDelivered(shipItemId);
-      if (response.error) throw new Error(response.error);
-      if (response.data) {
-        const data = response.data as unknown as Record<string, unknown>;
-        if (data.status === false) {
-          throw new Error(
-            (data.error as string) ||
-            (data.message as string) ||
-            "Failed to mark as delivered",
-          );
-        }
-      }
-      return response.data;
-    },
+    mutationFn: async (shipItemId: number | string) =>
+      unwrap(
+        await shipApi.markAsDelivered(shipItemId),
+        "Failed to mark as delivered",
+      ),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: shipKeys.detail(shipId) });
+      queryClient.invalidateQueries({ queryKey: shipKeys.lists() });
       queryClient.invalidateQueries({ queryKey: shipKeys.items.all() });
-      toast.success("Ship item marked as delivered");
-    },
-    onError: (error: Error) => {
-      toast.error(humanizeError(error.message) || "Failed to mark as delivered");
     },
   });
 }
@@ -285,6 +241,7 @@ export function useManualPaymentConfirmation(shipId: string | number) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: shipKeys.payments(shipId) });
       queryClient.invalidateQueries({ queryKey: shipKeys.detail(shipId) });
+      queryClient.invalidateQueries({ queryKey: shipKeys.lists() });
       toast.success("Manual confirmation request submitted successfully");
     },
     onError: (error: Error) => {

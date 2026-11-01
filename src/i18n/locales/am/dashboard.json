@@ -36,5 +36,162 @@
       "truck_assigned": "መኪና የተመደበ",
       "driver_assigned": "አሽከርካሪ የተመደበ"
     }
+  },
+  "ui": {
+    "unavailable": "አሁን አይገኝም",
+    "load_failed": "መረጃውን መጫን አልተቻለም",
+    "retry": "እንደገና ይሞክሩ",
+    "refresh": "አድስ",
+    "prev": "ቀዳሚ",
+    "next": "ቀጣይ",
+    "page_of": "ገጽ {{page}} ከ {{pages}}"
+  },
+  "period": {
+    "label": "ጊዜ",
+    "last_days": "ያለፉት {{count}} ቀናት",
+    "custom": "ብጁ",
+    "from": "ከ",
+    "to": "እስከ",
+    "apply": "ተግብር"
+  },
+  "units": {
+    "today": "ዛሬ",
+    "in_days_one": "በ{{count}} ቀን ውስጥ",
+    "in_days_other": "በ{{count}} ቀናት ውስጥ",
+    "days_ago_one": "ከ{{count}} ቀን በፊት",
+    "days_ago_other": "ከ{{count}} ቀናት በፊት"
+  },
+  "home": {
+    "title": "ዳሽቦርድ",
+    "subtitle": "ጉዞዎችዎ፣ መኪኖችዎ፣ ገንዘብዎ እና የአገልግሎት ጥራትዎ በአንድ እይታ።",
+    "period": "{{from}} – {{to}}",
+    "partial": "አንዳንድ ክፍሎች መጫን አልቻሉም ({{count}})። \"አይገኝም\" ተብለው ተመልክተዋል።",
+    "view": "ይመልከቱ",
+    "driver_n": "ሾፌር #{{id}}",
+    "kpi": {
+      "active_trips": "ንቁ ጉዞዎች",
+      "active_trips_hint": "{{in_transit}} በጉዞ ላይ · {{awaiting}} ለመጫን በመጠባበቅ ላይ",
+      "without_truck": "{{count}} መኪና ያልተመደበላቸው",
+      "awaiting_commission": "{{count}} የኮሚሽን ክፍያ በመጠባበቅ ላይ",
+      "trucks": "የጭነት መኪኖች",
+      "trucks_free": "{{free}} ነፃ / {{total}}",
+      "free": "ነፃ {{count}}",
+      "assigned": "የተመደቡ {{count}}",
+      "inactive": "ንቁ ያልሆኑ {{count}}",
+      "open_offers": "ክፍት ቅናሾች",
+      "offers_value": "ዋጋ {{value}} · ቀጣዩ የሚያበቃው {{time}}",
+      "offers_rate": "የመቀበል መጠን {{rate}}",
+      "on_time": "በሰዓቱ ማድረስ",
+      "on_time_hint": "ከ{{total}} ውስጥ {{on_time}} በሰዓቱ ደርሰዋል"
+    },
+    "earnings": {
+      "title": "ገቢ",
+      "pending": "በመጠባበቅ ላይ",
+      "approved": "የጸደቀ",
+      "on_hold": "የታገደ",
+      "overdue": "ጊዜው ያለፈ",
+      "paid": "በዚህ ጊዜ የተከፈለ"
+    },
+    "payout": {
+      "title": "ቀጣይ ክፍያ",
+      "due": "{{count}} የጸደቁ ክፍያዎች · እስከ {{date}}",
+      "none_due": "ለክፍያ የጸደቀ ገና የለም",
+      "awaiting": "{{amount}} ማጽደቅን በመጠባበቅ ላይ",
+      "sla": "የክፍያ ግብ፦ በ{{hours}} ሰዓት ውስጥ"
+    },
+    "fuel": {
+      "title": "የነዳጅ ቅድሚያ ክፍያዎች",
+      "outstanding": "ያልተመለሰ",
+      "requested": "የተጠየቀ",
+      "disbursed": "በዚህ ጊዜ የተሰጠ"
+    },
+    "alerts": {
+      "title": "ክፍት የመኪና ማስጠንቀቂያዎች",
+      "none": "ክፍት ማስጠንቀቂያ የለም። ሁሉም ደህና ነው።",
+      "count_trucks": "{{count}} ማስጠንቀቂያዎች · {{trucks}} መኪኖች"
+    },
+    "compliance": {
+      "title": "ሕጋዊ ተገዢነት",
+      "expired": "ጊዜው ያለፈ",
+      "expiring": "በ{{days}} ቀናት ውስጥ የሚያበቃ"
+    },
+    "drivers": {
+      "title": "የሾፌሮች ውጤት",
+      "none": "እስካሁን ውጤት የተሰጠው ጉዞ የለም።",
+      "range": "ዝቅተኛ {{min}} · ከፍተኛ {{max}}",
+      "trips": "{{count}} ጉዞዎች · {{drivers}} ሾፌሮች",
+      "km": "{{km}} ኪ.ሜ ተነድቷል",
+      "lowest": "ትኩረት የሚያስፈልጋቸው",
+      "trips_short": "{{count}} ጉዞዎች"
+    },
+    "ratings": {
+      "title": "ከላኪዎች የተሰጡ ግምገማዎች",
+      "none": "እስካሁን ግምገማ የለም።",
+      "count": "{{count}} ግምገማዎች",
+      "in_period": "በዚህ ጊዜ {{count}}፣ አማካይ {{avg}}"
+    }
+  },
+  "ratings": {
+    "title": "ግምገማዎች",
+    "subtitle": "ከማድረስ በኋላ ላኪዎችን ይገምግሙ፣ ላኪዎች እርስዎን እንዴት እንደገመገሙ ይመልከቱ።",
+    "stars_label": "ግምገማ",
+    "star_n": "{{count}} ኮከቦች",
+    "star_label": {
+      "1": "በጣም ደካማ",
+      "2": "ደካማ",
+      "3": "መካከለኛ",
+      "4": "ጥሩ",
+      "5": "እጅግ በጣም ጥሩ"
+    },
+    "pick_stars": "ከ1 እስከ 5 ኮከብ ይምረጡ።",
+    "thanks": "እናመሰግናለን! ግምገማዎ ተቀምጧል።",
+    "already": "ይህን ማድረስ አስቀድመው ገምግመዋል።",
+    "not_delivered": "መገምገም የሚቻለው ዕቃው ከደረሰ በኋላ ብቻ ነው።",
+    "rated": "ተገምግሟል",
+    "rate_shipper": "ላኪውን ይገምግሙ",
+    "the_shipper": "ላኪውን",
+    "dialog_title": "{{name}}ን ይገምግሙ",
+    "dialog_subtitle": "በዚህ ማድረስ ከዚህ ላኪ ጋር መሥራት እንዴት ነበር?",
+    "dialog_subtitle_tn": "ጭነት {{tn}} — ከዚህ ላኪ ጋር መሥራት እንዴት ነበር?",
+    "tags_label": "ጎልቶ የታየው ምንድን ነው? (አማራጭ)",
+    "comment_label": "አስተያየት (አማራጭ)",
+    "comment_ph": "ሌሎች አጓጓዦችን የሚረዳ ዝርዝር ያጋሩ",
+    "cancel": "ሰርዝ",
+    "submit": "ግምገማ ላክ",
+    "tags": {
+      "on_time": "በሰዓቱ",
+      "late": "ዘግይቷል",
+      "damage": "ጉዳት",
+      "no_damage": "ጉዳት የለም",
+      "communication": "ጥሩ ግንኙነት",
+      "poor_communication": "ደካማ ግንኙነት",
+      "professional_driver": "ብቁ ሾፌር",
+      "documents_complete": "ሰነዶች የተሟሉ",
+      "good_condition_truck": "መኪናው በጥሩ ሁኔታ ላይ",
+      "cargo_ready": "ጭነቱ በሰዓቱ ዝግጁ",
+      "loading_delay": "የመጫን መዘግየት",
+      "clear_instructions": "ግልጽ መመሪያዎች",
+      "fast_payment": "ፈጣን ክፍያ",
+      "documents_ready": "ሰነዶች ዝግጁ"
+    },
+    "verified": "የተረጋገጠ",
+    "not_verified": "ያልተረጋገጠ",
+    "my_org": "የእኔ ድርጅት",
+    "summary_hint": "ላኪዎች ስለ እርስዎ የሚያዩት (አማካዮች ብቻ)።",
+    "count": "{{count}} ግምገማዎች",
+    "get_verified": "የKYC ሰነዶችዎ የጸደቁ እና ጊዜያቸው ያላለፈ እንዲሆኑ በማድረግ የ\"የተረጋገጠ\" ምልክት ያግኙ።",
+    "missing_docs": "የጎደሉ፦ {{docs}}",
+    "verified_until": "እስከ {{date}} የተረጋገጠ",
+    "pending_empty": "የሚገመገም የለም",
+    "pending_empty_hint": "ገና ያልገመገሟቸው የደረሱ ጭነቶች እዚህ ይታያሉ።",
+    "item_n": "ዕቃ #{{id}}",
+    "ship_item": "ጭነት #{{ship}} · ዕቃ #{{item}}",
+    "given_empty": "እስካሁን ምንም ላኪ አልገመገሙም።",
+    "received_empty": "እስካሁን የደረሰ ግምገማ የለም።",
+    "tabs": {
+      "pending": "የሚገመገሙ",
+      "received": "የደረሱኝ",
+      "given": "የሰጠኋቸው"
+    }
   }
 }

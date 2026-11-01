@@ -2,7 +2,7 @@
 
 import { useState, Suspense, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { Anchor, MapPin, Package, TrendingUp } from "lucide-react";
+import { Anchor, Package, TrendingUp, Wallet } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DataTable } from "@/components/ui/data-table";
 import { getColumns } from "./columns";
@@ -76,23 +76,19 @@ function StatsCard({
 // Stats Cards Section
 function ShipsStatsCards({ ships }: { ships: Ship[] }) {
   const { t } = useTranslation(["shipments", "common"]);
+  const count = (statuses: string[]) =>
+    ships.filter((s) => statuses.includes(normalizeStatus(s.status))).length;
   const totalShips = ships.length;
-  const inTransit = ships.filter(
-    (s) => s.status?.toUpperCase() === "IN_TRANSIT",
-  ).length;
-  const delivered = ships.filter(
-    (s) => s.status?.toUpperCase() === "DELIVERED",
-  ).length;
-  const completed = ships.filter(
-    (s) => s.status?.toUpperCase() === "COMPLETED",
-  ).length;
+  const awaitingPayment = count(["accepted_by_shipper"]);
+  const active = count(["allocated", "ready_for_pickup", "in_transit"]);
+  const completed = count(["completed", "delivered"]);
 
   return (
     <div className="overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:overflow-visible">
       <div className="flex sm:grid sm:grid-cols-4 gap-3 sm:gap-4 min-w-0 sm:min-w-full pr-4 sm:pr-0">
         <div className="shrink-0 w-[72%] min-w-[160px] sm:w-auto sm:min-w-0">
           <StatsCard
-            title={t("shipments:columns.shipment_id")}
+            title={t("shipments:stats.total")}
             value={totalShips}
             subtitle={t("shipments:labels.all_shipments")}
             icon={Anchor}
@@ -102,9 +98,19 @@ function ShipsStatsCards({ ships }: { ships: Ship[] }) {
         </div>
         <div className="shrink-0 w-[72%] min-w-[160px] sm:w-auto sm:min-w-0">
           <StatsCard
-            title={t("shipments:status.in_transit")}
-            value={inTransit}
-            subtitle={t("shipments:status.in_transit")}
+            title={t("shipments:stats.awaiting_payment")}
+            value={awaitingPayment}
+            subtitle={t("shipments:stats.awaiting_payment_hint")}
+            icon={Wallet}
+            gradient="bg-gradient-to-br from-blue-500 to-blue-500/50"
+            iconBg="bg-blue-500/10 text-blue-600"
+          />
+        </div>
+        <div className="shrink-0 w-[72%] min-w-[160px] sm:w-auto sm:min-w-0">
+          <StatsCard
+            title={t("shipments:stats.active")}
+            value={active}
+            subtitle={t("shipments:stats.active_hint")}
             icon={TrendingUp}
             gradient="bg-gradient-to-br from-amber-500 to-amber-500/50"
             iconBg="bg-amber-500/10 text-amber-600"
@@ -112,20 +118,10 @@ function ShipsStatsCards({ ships }: { ships: Ship[] }) {
         </div>
         <div className="shrink-0 w-[72%] min-w-[160px] sm:w-auto sm:min-w-0">
           <StatsCard
-            title={t("shipments:status.delivered")}
-            value={delivered}
-            subtitle={t("shipments:status.delivered")}
-            icon={Package}
-            gradient="bg-gradient-to-br from-blue-500 to-blue-500/50"
-            iconBg="bg-blue-500/10 text-blue-600"
-          />
-        </div>
-        <div className="shrink-0 w-[72%] min-w-[160px] sm:w-auto sm:min-w-0">
-          <StatsCard
-            title={t("shipments:status.delivered")}
+            title={t("shipments:stats.completed")}
             value={completed}
-            subtitle={t("shipments:status.delivered")}
-            icon={MapPin}
+            subtitle={t("shipments:stats.completed_hint")}
+            icon={Package}
             gradient="bg-gradient-to-br from-emerald-500 to-emerald-500/50"
             iconBg="bg-emerald-500/10 text-emerald-600"
           />
@@ -217,7 +213,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ShipStatusEnum } from "@/types/ship";
+import {
+  TRANSPORTER_SHIP_FILTER_STATUSES,
+  normalizeStatus,
+} from "@/app/modules/shipments/server/types/ship-status";
 
 // ... existing code ...
 
@@ -239,7 +238,7 @@ function ShipsContent() {
 
   const filteredShips = ships.filter((ship) => {
     if (statusFilter === "ALL") return true;
-    return ship.status?.toLowerCase() === statusFilter.toLowerCase();
+    return normalizeStatus(ship.status) === statusFilter;
   });
 
   const filterControls = (
@@ -250,24 +249,11 @@ function ShipsContent() {
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="ALL">{t("shipments:labels.all_shipments")}</SelectItem>
-          <SelectItem value={ShipStatusEnum.CREATED}>{t("shipments:status.pending")}</SelectItem>
-          <SelectItem value={ShipStatusEnum.PRICE_REQUESTED}>
-            {t("shipments:status.pending")}
-          </SelectItem>
-          <SelectItem value={ShipStatusEnum.PRICED}>{t("shipments:status.pending")}</SelectItem>
-          <SelectItem value={ShipStatusEnum.ACCEPTED_BY_SHIPPER}>
-            {t("shipments:status.assigned")}
-          </SelectItem>
-          <SelectItem value={ShipStatusEnum.REJECTED_BY_SHIPPER}>
-            {t("shipments:status.cancelled")}
-          </SelectItem>
-          <SelectItem value={ShipStatusEnum.ALLOCATED}>{t("shipments:status.assigned")}</SelectItem>
-          <SelectItem value={ShipStatusEnum.READY_FOR_PICKUP}>
-            {t("shipments:status.assigned")}
-          </SelectItem>
-          <SelectItem value={ShipStatusEnum.IN_TRANSIT}>{t("shipments:status.in_transit")}</SelectItem>
-          <SelectItem value={ShipStatusEnum.DELIVERED}>{t("shipments:status.delivered")}</SelectItem>
-          <SelectItem value={ShipStatusEnum.COMPLETED}>{t("shipments:status.delivered")}</SelectItem>
+          {TRANSPORTER_SHIP_FILTER_STATUSES.map((status) => (
+            <SelectItem key={status} value={status}>
+              {t(`shipments:status.${status}`)}
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
     </div>

@@ -1,0 +1,331 @@
+{
+  "trip": {
+    "section_title": "Trips",
+    "section_subtitle": "One trip per truck load. Follow the steps from payment to delivery.",
+    "item_n": "Trip #{{id}}",
+    "containers_one": "{{count}} container",
+    "containers_other": "{{count}} containers",
+    "returning": "Returning",
+    "price": "Price",
+    "truck": "Truck",
+    "driver": "Driver",
+    "not_assigned": "Not assigned",
+    "steps": {
+      "accepted_by_shipper": "Accepted",
+      "started": "Commission paid",
+      "picked_up": "Picked up",
+      "delivered": "Delivered"
+    },
+    "actions": {
+      "assign": "Assign truck & driver",
+      "change_assignment": "Change truck / driver",
+      "mark_picked_up": "Mark as picked up",
+      "mark_delivered": "Mark as delivered",
+      "upload": "Upload",
+      "replace": "Replace",
+      "view": "View",
+      "view_containers": "View containers",
+      "pay_commission": "Pay commission"
+    },
+    "hints": {
+      "pay_first": "Pay the commission to start this trip. You can already assign the truck and driver.",
+      "assign_first": "Assign a truck and a driver before pickup.",
+      "ready_pickup": "Truck and driver are assigned. Mark as picked up once the container is loaded.",
+      "in_transit": "On the road. Upload the delivery documents, then mark as delivered.",
+      "delivered": "Delivered. The truck and driver are free for the next trip.",
+      "not_active": "No actions are available in this status."
+    },
+    "confirm_picked_up": {
+      "title": "Mark trip #{{id}} as picked up?",
+      "description": "Confirm that truck {{truck}} has loaded the container(s). The truck and driver can't be changed after this.",
+      "confirm": "Yes, picked up"
+    },
+    "confirm_delivered": {
+      "title": "Mark trip #{{id}} as delivered?",
+      "description": "All delivery documents are in. The truck and driver will be released for other trips.",
+      "confirm": "Mark as delivered"
+    },
+    "toasts": {
+      "picked_up": "Trip #{{id}} marked as picked up",
+      "delivered": "Trip #{{id}} marked as delivered",
+      "uploaded": "Document uploaded",
+      "truck_assigned": "Truck assigned",
+      "driver_assigned": "Driver assigned"
+    },
+    "errors": {
+      "truck_driver_required": "Assign a truck and a driver first.",
+      "restricted_status": "This action isn't allowed in the trip's current status.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "checklist": {
+    "title": "Delivery documents",
+    "progress": "{{done}} of {{total}} ready",
+    "missing_title": "Still missing before delivery",
+    "all_done": "All required documents are uploaded.",
+    "pod": "Proof of delivery (POD)",
+    "pod_of_document": "Proof of delivery of documents",
+    "interchange": "Container interchange — {{container}}",
+    "item_level_hint": "For the whole trip",
+    "container_level_hint": "Returning container",
+    "uploaded_at": "Uploaded {{date}}",
+    "locked": "Document uploads open once the commission is paid.",
+    "loading": "Loading documents...",
+    "load_error": "Could not load the documents."
+  },
+  "upload": {
+    "title": "Upload: {{type}}",
+    "description": "Trip #{{id}}",
+    "choose_file": "Tap to choose a file",
+    "formats": "PDF, JPG, PNG",
+    "submit": "Upload",
+    "uploading": "Uploading...",
+    "replace_note": "This replaces the document already uploaded.",
+    "remove": "Remove"
+  },
+  "assign": {
+    "compliance_title_truck": "This truck is not compliant",
+    "compliance_title_driver": "This driver is not compliant",
+    "compliance_body": "Renew or add these items, then try again:",
+    "reason": {
+      "expired": "expired",
+      "missing": "missing"
+    },
+    "item_type": {
+      "libre": "Libre",
+      "insurance": "Insurance",
+      "annual_inspection": "Annual inspection (bolo)",
+      "driver_license": "Driver licence",
+      "trade_licence": "Trade licence",
+      "gps_subscription": "GPS subscription",
+      "other": "Other"
+    },
+    "open_calendar": "Open compliance calendar",
+    "missing_truck_document": "The truck's libre must be uploaded and approved first.",
+    "missing_driver_documents": "The driver's ID and licence must be uploaded and approved first.",
+    "invalid_truck_type": "This trip has a 40ft container — only flatbed trucks can be assigned.",
+    "already_assigned": "This truck or driver is already on another trip, or the trip can't be changed any more.",
+    "truck_failed": "Truck not assigned",
+    "driver_failed": "Driver not assigned",
+    "not_allowed": "Truck and driver can only be assigned before pickup.",
+    "keep_open_hint": "Fix the problem or pick another truck / driver."
+  },
+  "milestones": {
+    "title": "Trip milestones",
+    "description": "Corridor checkpoints recorded by GPS, drivers and our team.",
+    "empty": "No milestones yet. They appear once a truck is picked up and moving.",
+    "unavailable": "Milestones are not available",
+    "trip_n": "Trip #{{id}}",
+    "stage": {
+      "picked_up": "Picked up",
+      "gate_out": "Port gate-out",
+      "border": "Galafi border",
+      "dry_port": "Dry port",
+      "customs_cleared": "Customs cleared",
+      "customs_hold": "Customs hold",
+      "delivered": "Delivered"
+    },
+    "type": {
+      "entered": "Arrived at {{place}}",
+      "exited": "Left {{place}}",
+      "picked_up": "Picked up",
+      "delivered": "Delivered",
+      "customs_cleared": "Customs cleared",
+      "customs_hold": "Held at customs",
+      "gate_out": "Port gate-out",
+      "manual": "Checkpoint"
+    },
+    "place_type": {
+      "port": "port",
+      "border": "border",
+      "dry_port": "dry port",
+      "warehouse": "warehouse",
+      "checkpoint": "checkpoint",
+      "custom": "area"
+    },
+    "source": {
+      "gps": "GPS",
+      "manual": "Manual",
+      "system": "System"
+    }
+  },
+  "eta": {
+    "title": "ETA",
+    "not_available": "ETA not available yet",
+    "delivered": "Delivered",
+    "late": "Late",
+    "on_time": "On time",
+    "due": "Due {{date}}",
+    "remaining_km": "{{km}} km left",
+    "speed": "{{speed}} km/h",
+    "confidence": "{{pct}}% confidence"
+  },
+  "alerts": {
+    "title": "Truck alerts",
+    "description": "Route deviations, unusual or night stops, late trucks and GPS offline.",
+    "empty": "No alerts. All trucks look fine.",
+    "load_error": "Could not load alerts.",
+    "open_only": "Open only",
+    "all": "All",
+    "open_count_one": "{{count}} open",
+    "open_count_other": "{{count}} open",
+    "type": {
+      "route_deviation": "Route deviation",
+      "unusual_stop": "Unusual stop",
+      "night_stop": "Night stop",
+      "late": "Running late",
+      "gps_offline": "GPS offline"
+    },
+    "severity": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "ship_trip": "Shipment #{{ship}} · Trip #{{item}}",
+    "truck_n": "Truck #{{id}}",
+    "started": "Since {{date}}",
+    "resolved": "Resolved {{date}}",
+    "acknowledged": "Acknowledged {{date}}",
+    "acknowledge": "Acknowledge",
+    "acknowledge_title": "Acknowledge alert",
+    "acknowledge_description": "Let the team know you've seen this. Add a note if helpful (e.g. \"Driver called, flat tyre\").",
+    "note_placeholder": "Note (optional)",
+    "acknowledged_toast": "Alert acknowledged",
+    "view_ship": "View shipment",
+    "previous": "Previous",
+    "next": "Next",
+    "page_of": "Page {{page}} of {{pages}}"
+  },
+  "customs": {
+    "title": "Customs",
+    "description": "Clearance status from the clearing agent (read only).",
+    "empty": "No customs declarations for this shipment yet.",
+    "unavailable": "Customs information isn't available for this shipment.",
+    "declaration": "Declaration {{number}}",
+    "declaration_pending": "Declaration (number pending)",
+    "office": "Office",
+    "duty": "Duty",
+    "released_at": "Released {{date}}",
+    "updated_at": "Updated {{date}}",
+    "documents": "Documents",
+    "history": "History",
+    "status": {
+      "not_started": "Not started",
+      "documents_submitted": "Documents submitted",
+      "under_assessment": "Under assessment",
+      "duty_assessed": "Duty assessed",
+      "duty_paid": "Duty paid",
+      "inspection": "Inspection",
+      "released": "Released",
+      "held": "Held"
+    },
+    "office_name": {
+      "modjo": "Modjo dry port",
+      "kality": "Kality",
+      "dire_dawa": "Dire Dawa",
+      "semera": "Semera",
+      "galafi": "Galafi",
+      "bole": "Bole",
+      "other": "Other"
+    }
+  },
+  "vault": {
+    "title": "My documents",
+    "description": "Delivery documents of your trips on this shipment.",
+    "empty": "No documents yet.",
+    "unavailable": "The document list isn't available for this shipment.",
+    "download_zip": "Download ZIP",
+    "downloading": "Preparing ZIP...",
+    "downloaded": "Documents downloaded",
+    "files_one": "{{count}} file",
+    "files_other": "{{count}} files",
+    "category": {
+      "shipment": "Shipment",
+      "customs": "Customs",
+      "delivery": "Delivery"
+    }
+  },
+  "tracking": {
+    "page_title": "Live tracking",
+    "page_subtitle": "Truck positions and alerts for your active trips.",
+    "map_title": "Map",
+    "demo_data": "Demo positions"
+  },
+  "offers": {
+    "title": "Load offers",
+    "subtitle": "Loads offered to you. The first transporter to accept wins.",
+    "backhaul_link": "Return loads",
+    "status": {
+      "offered": "Open",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "filter_all": "All",
+    "empty": "No offers here.",
+    "empty_open": "No open offers right now. We'll notify you when a load matches your quotes.",
+    "load_error": "Could not load offers.",
+    "retry": "Retry",
+    "offer_n": "Offer #{{id}}",
+    "ship_n": "Shipment #{{id}}",
+    "pickup": "Pickup",
+    "delivery": "Delivery",
+    "price": "Offered price",
+    "returning_fee": "+ {{amount}} return fee",
+    "total": "Total",
+    "price_source": {
+      "quote": "From your price quote",
+      "contract": "Contract rate"
+    },
+    "containers_one": "{{count}} container",
+    "containers_other": "{{count}} containers",
+    "returning": "Returning",
+    "expires_in": "Expires in {{time}}",
+    "expired_ago": "Expired",
+    "responded": "Responded {{date}}",
+    "accept": "Accept",
+    "accepting": "Accepting...",
+    "decline": "Decline",
+    "declining": "Declining...",
+    "accept_confirm_title": "Accept offer #{{id}}?",
+    "accept_confirm_description": "You commit to move {{containers}} from {{origin}} to {{destination}} for {{price}}. The load is yours once the shipper accepts the price; then you pay the commission and assign a truck and driver.",
+    "accepted_toast": "Offer accepted. The load is yours once the shipper accepts the price.",
+    "view_shipment": "View shipment",
+    "decline_title": "Decline offer #{{id}}?",
+    "decline_description": "The load goes to the next transporter. A reason helps us send you better offers.",
+    "decline_reason": "Reason (optional)",
+    "decline_reason_placeholder": "e.g. No truck free on that date",
+    "declined_toast": "Offer declined",
+    "errors": {
+      "OFFER_EXPIRED": "This offer has expired.",
+      "OFFER_NOT_OPEN": "This offer is no longer available.",
+      "CONTAINERS_ALREADY_ASSIGNED": "Another transporter accepted these containers first.",
+      "SHIP_NOT_OPEN": "This shipment is no longer open for offers.",
+      "OFFER_NOT_FOUND": "Offer not found.",
+      "generic": "Could not complete the action. Please try again."
+    },
+    "refreshed": "The list was refreshed."
+  },
+  "backhaul": {
+    "title": "Return loads",
+    "subtitle": "Open loads starting near where your trucks finish a delivery, so they don't drive back empty.",
+    "back_to_offers": "Back to offers",
+    "positions_title": "Where your trucks will be",
+    "position": "{{count}} truck(s) in {{location}}",
+    "free_from": "free from {{date}}",
+    "no_positions": "None of your trucks are finishing a delivery right now.",
+    "empty": "No matching loads right now. Check again later.",
+    "load_error": "Could not load return loads.",
+    "score": "Match {{score}}",
+    "why": "Why this load",
+    "containers": "{{count}} containers ({{twenty}}×20ft, {{forty}}×40ft)",
+    "weight": "{{weight}} kg",
+    "returning": "Includes returning containers",
+    "truck_position": "Your trucks: {{count}} in {{location}}",
+    "status": "Shipment status",
+    "open_offer": "You have an open offer for this load",
+    "view_offer": "View offer"
+  }
+}

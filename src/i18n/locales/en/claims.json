@@ -1,0 +1,182 @@
+{
+  "title": "Incidents & claims",
+  "subtitle": "Report problems on the road and follow claims filed against you.",
+  "tabs": {
+    "incidents": "Incidents",
+    "claims": "Claims against me",
+    "alerts": "Truck alerts"
+  },
+  "filters": {
+    "status": "Status",
+    "all_statuses": "All statuses",
+    "type": "Type",
+    "all_types": "All types"
+  },
+  "incident_types": {
+    "breakdown": "Breakdown",
+    "accident": "Accident",
+    "theft": "Theft",
+    "damage": "Cargo damage",
+    "delay": "Delay",
+    "customs": "Customs issue",
+    "other": "Other"
+  },
+  "severities": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "critical": "Critical"
+  },
+  "incident_statuses": {
+    "open": "Open",
+    "investigating": "Investigating",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "claim_statuses": {
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "under_review": "Under review",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "settled": "Settled"
+  },
+  "claim_types": {
+    "cargo_damage": "Cargo damage",
+    "cargo_loss": "Cargo loss",
+    "delay": "Delay",
+    "other": "Other"
+  },
+  "against": {
+    "transporter": "Transporter (you)",
+    "insurer": "Insurer",
+    "platform": "Platform"
+  },
+  "reported_by": {
+    "transporter": "You",
+    "shipper": "Shipper",
+    "cs": "Support team",
+    "admin": "Support team"
+  },
+  "alert_types": {
+    "route_deviation": "Route deviation",
+    "unusual_stop": "Unusual stop",
+    "night_stop": "Night stop",
+    "late": "Running late",
+    "gps_offline": "GPS offline"
+  },
+  "list": {
+    "ship_item": "Shipment #{{ship}} · item #{{item}}",
+    "incidents_empty": "No incidents",
+    "incidents_empty_hint": "Report breakdowns, accidents, damage or delays so the shipper and support know right away."
+  },
+  "report": {
+    "button": "Report incident",
+    "title": "Report an incident",
+    "subtitle": "Tell us what happened. The shipper and our support team are notified.",
+    "ship_item": "Shipment item",
+    "choose_item": "Choose a shipment item…",
+    "loading": "Loading…",
+    "locked_item": "Shipment #{{ship}} · item #{{item}}",
+    "type": "Type",
+    "severity": "Severity",
+    "title_label": "Short title (optional)",
+    "title_ph": "e.g. Flat tyre near Awash",
+    "description": "What happened?",
+    "description_ph": "Describe what happened and what you are doing about it",
+    "occurred_at": "When did it happen?",
+    "location": "Location",
+    "location_ph": "e.g. 20 km after Adama towards Awash",
+    "use_location": "Use my location",
+    "clear_location": "Remove location",
+    "location_unavailable": "Location is not available on this device.",
+    "location_denied": "Couldn't get your location. Allow location access and try again.",
+    "photos": "Photos and documents (optional)",
+    "cancel": "Cancel",
+    "submit": "Report incident",
+    "uploading": "Uploading files…",
+    "reported": "Incident reported",
+    "some_uploads_failed": "{{count}} file(s) failed to upload. You can add them on the incident page.",
+    "errors": {
+      "item_required": "Choose the shipment item",
+      "too_long": "Too long",
+      "future": "This can't be in the future",
+      "item_not_found": "That shipment item was not found or is not yours."
+    }
+  },
+  "attachments": {
+    "take_photo": "Take photo",
+    "choose_files": "Choose files",
+    "allowed_types": "PDF, JPG, PNG or TIFF, up to {{mb}} MB each.",
+    "remove": "Remove",
+    "none": "No photos or documents yet.",
+    "photo": "Photo",
+    "open": "Open",
+    "delete": "Delete",
+    "delete_confirm": "Delete this file?",
+    "deleted": "File deleted",
+    "uploaded": "{{count}} file(s) uploaded",
+    "upload_count": "Upload {{count}} file(s)",
+    "too_big": "File is larger than {{mb}} MB",
+    "limit": "This incident already has the maximum number of files."
+  },
+  "errors": {
+    "upload_failed": "Upload failed",
+    "incident_closed": "This incident is closed."
+  },
+  "alerts": {
+    "explain": "GPS alerts on your trucks. Turn one into an incident to inform the shipper and support.",
+    "open_only": "Open only",
+    "empty": "No alerts.",
+    "resolved": "Resolved",
+    "truck_n": "Truck #{{id}}",
+    "ship_n": "Shipment #{{id}}",
+    "raise": "Raise incident",
+    "raise_title": "Raise an incident from this alert",
+    "raise_subtitle": "If this alert already has an incident, you will be taken to it.",
+    "from_alert": "Same as alert",
+    "raised": "Incident created from the alert",
+    "already_raised": "This alert already has an incident"
+  },
+  "claims_tab": {
+    "hold_explain": "When a shipper files a claim against you, the payout for that shipment item is put on hold until our team decides. If the claim is approved, the approved amount is deducted from that payout; if it is rejected, the hold is released.",
+    "payout_held": "Payout on hold",
+    "claimed": "Claimed {{amount}}",
+    "approved": "Approved {{amount}}",
+    "empty": "No claims against you",
+    "empty_hint": "Claims that shippers file about your deliveries appear here."
+  },
+  "detail": {
+    "missing_id": "No incident selected.",
+    "reported_at": "Reported {{date}}",
+    "details": "Details",
+    "shipment": "Shipment",
+    "truck": "Truck",
+    "driver": "Driver",
+    "from_alert": "From alert",
+    "reported_by": "Reported by",
+    "resolution_note": "Resolution note",
+    "mark_resolved": "Mark as resolved",
+    "resolved_done": "Incident marked as resolved",
+    "attachments": "Photos & documents ({{count}})",
+    "claims": "Related claims",
+    "no_claims": "No claims for this incident."
+  },
+  "claim_detail": {
+    "hold_active": "The payout for this shipment item is on hold while this claim is open.",
+    "hold_possible": "While this claim is open, the related payout may be held.",
+    "deducted": "{{amount}} was deducted from your payout on {{date}}.",
+    "will_deduct": "{{amount}} will be deducted from your payout.",
+    "amounts": "Claim",
+    "claimed": "Claimed amount",
+    "approved": "Approved amount",
+    "deduction": "Deduction from payout",
+    "against": "Filed against",
+    "incident": "Incident",
+    "settlement_ref": "Settlement reference",
+    "description": "Shipper's description",
+    "decision_note": "Decision note",
+    "timeline": "Progress",
+    "read_only": "Claims are decided by our support team. If you have evidence, upload it to the incident and contact support."
+  }
+}

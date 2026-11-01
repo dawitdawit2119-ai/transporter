@@ -129,5 +129,50 @@
     "bulk_approve_error": "ሰነዶችን ማፍቀድ አልተሳካም። እንደገና ይሞክሩ።",
     "bulk_reject_success": "{{count}} ሰነዶች በተሳካ ሁኔታ ተክለዋል",
     "bulk_reject_error": "ሰነዶችን መክለፍ አልተሳካም። እንደገና ይሞክሩ።"
+  },
+  "telegram": {
+    "title": "የአሽከርካሪ ፎቶዎች (ቴሌግራም)",
+    "subtitle": "አሽከርካሪዎችዎ ወደ ቴሌግራም ቦት የላኳቸው የማድረሻ ማረጋገጫ ፎቶዎች። እንደ ጉዞ ሰነድ ለማስቀመጥ ያረጋግጡ።",
+    "filter": {
+      "pending": "የሚገመገሙ",
+      "confirmed": "የተረጋገጡ",
+      "rejected": "ውድቅ የተደረጉ",
+      "all": "ሁሉም"
+    },
+    "status": {
+      "pending": "የሚገመገም",
+      "confirmed": "ተረጋግጧል",
+      "rejected": "ውድቅ ተደርጓል"
+    },
+    "empty_pending": "የሚገመገም ነገር የለም። ከአሽከርካሪዎች የሚመጡ አዳዲስ ፎቶዎች እዚህ ይታያሉ።",
+    "empty": "ምንም የተላከ ፋይል የለም።",
+    "load_error": "የቴሌግራም ፋይሎችን መጫን አልተቻለም።",
+    "retry": "እንደገና ሞክር",
+    "trip_ship": "ጉዞ #{{item}} · ጭነት #{{ship}}",
+    "review_title": "የጉዞ #{{id}} ፎቶ ይገምግሙ",
+    "sent_at": "የተላከው {{date}}",
+    "driver_n": "አሽከርካሪ #{{id}}",
+    "preview_error": "ፋይሉን መጫን አልተቻለም።",
+    "download": "አውርድ",
+    "save_as": "አስቀምጥ እንደ",
+    "container": "ኮንቴይነር",
+    "all_returning": "የሚመለስ ኮንቴይነር ይምረጡ",
+    "container_hint": "የኢንተርቼንጅ ሰነዱ ለመረጡት ኮንቴይነር ይቆጠራል።",
+    "note_placeholder": "ማስታወሻ (አማራጭ)",
+    "reject_note_placeholder": "ለምን ውድቅ ተደረገ? (አማራጭ፣ ለምሳሌ የደበዘዘ ፎቶ)",
+    "confirm": "አረጋግጥ",
+    "reject": "ውድቅ አድርግ",
+    "confirm_submit": "አረጋግጥ እና አስቀምጥ",
+    "reject_submit": "ፎቶውን ውድቅ አድርግ",
+    "confirmed_toast": "ፎቶው ተረጋግጦ በጉዞው ላይ ተቀምጧል",
+    "rejected_toast": "ፎቶው ውድቅ ተደርጓል",
+    "review_error": "ግምገማውን ማስቀመጥ አልተቻለም።",
+    "close": "ዝጋ",
+    "view_shipment": "ጭነቱን እይ",
+    "doc_type": {
+      "pod": "የማድረሻ ማረጋገጫ (POD)",
+      "pod_of_document": "የሰነዶች ማድረሻ ማረጋገጫ",
+      "interchange": "የኮንቴይነር ኢንተርቼንጅ"
+    }
   }
 }

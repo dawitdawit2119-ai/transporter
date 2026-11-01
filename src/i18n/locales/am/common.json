@@ -12,7 +12,14 @@
     "profile": "መገለጫ",
     "settings": "ቅንብሮች",
     "logout": "ውጣ",
-    "change_password": "የይለፍ ቃል ቀይር"
+    "change_password": "የይለፍ ቃል ቀይር",
+    "offers": "የጭነት ቅናሾች",
+    "backhaul": "የመመለሻ ጭነቶች",
+    "scorecards": "የሾፌሮች የአፈጻጸም ውጤት",
+    "compliance": "የሰነድ ተገዢነት",
+    "finance": "ክፍያዎች",
+    "claims": "አደጋዎች እና የካሳ ጥያቄዎች",
+    "ratings": "ደረጃ አሰጣጥ"
   },
   "labels": {
     "dashboard": "ዳሽቦርድ",

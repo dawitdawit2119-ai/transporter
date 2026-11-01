@@ -1,4 +1,4 @@
-import { request, tokenStorage } from "../api-client";
+import { authFetch, request, tokenStorage } from "../api-client";
 import { apiRequest } from "../api";
 import i18n from "@/i18n";
 import {
@@ -275,7 +275,7 @@ export const shipApi = {
       !!getAuthHeaders().Authorization,
     );
 
-    const response = await fetch(url, {
+    const response = await authFetch(url, {
       method: "GET",
       credentials: "include",
       headers: {
@@ -483,7 +483,7 @@ export const shipApi = {
     const url = `${API_URL}/payment/receipt/${paymentId}`;
     console.log("📄 [Receipt API] Fetching receipt from:", url);
 
-    const response = await fetch(url, {
+    const response = await authFetch(url, {
       method: "GET",
       credentials: "include",
       headers: {

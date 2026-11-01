@@ -22,7 +22,21 @@ import {
   Anchor,
   ShieldCheck,
   DollarSign,
+  ClipboardCheck,
+  UserPlus,
+  MonitorSmartphone,
+  Loader2,
+  Inbox,
+  Repeat,
+  Wallet,
+  CalendarClock,
+  Gauge,
+  ShieldAlert,
+  Star,
+  Settings,
 } from "lucide-react";
+import { useOrganizationOnboarding } from "@/app/modules/onboarding/server/hooks/use-onboarding";
+import { OnboardingBanner } from "@/app/modules/onboarding/ui/components/onboarding-banner";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useRouter } from "next/navigation";
@@ -49,19 +63,36 @@ import { PasswordResetDialog } from "@/components/profile/password-reset-dialog"
 
 const navigation = [
   { name: "navigation.dashboard", href: "/", icon: LayoutDashboard },
+  { name: "navigation.offers", href: "/offers", icon: Inbox },
+  { name: "navigation.backhaul", href: "/offers/backhaul", icon: Repeat },
   { name: "navigation.shipments", href: "/ships", icon: Anchor },
   { name: "navigation.fleet", href: "/fleet", icon: Truck },
   { name: "navigation.drivers", href: "/drivers", icon: Users },
+  { name: "navigation.scorecards", href: "/drivers/scorecards", icon: Gauge },
+  { name: "navigation.compliance", href: "/compliance", icon: CalendarClock },
   { name: "navigation.gps", href: "/gps-devices", icon: Satellite },
   { name: "navigation.quotes", href: "/price-quotes", icon: Tag },
+  { name: "navigation.finance", href: "/finance", icon: Wallet },
   { name: "navigation.pod", href: "/transporter/pod-documents", icon: FileText },
-  { name: "navigation.pop", href: "/dashboard/pop-documents", icon: DollarSign },
+  { name: "navigation.pop", href: "/pop-documents", icon: DollarSign },
+  { name: "navigation.claims", href: "/claims", icon: ShieldAlert },
+  { name: "navigation.ratings", href: "/ratings", icon: Star },
   {
     name: "navigation.org_docs",
     href: "/organization/documents",
     icon: ShieldCheck,
   },
+  { name: "navigation.settings", href: "/settings", icon: Settings },
 ];
+
+/** Active when the path matches this item, unless a more specific nav item matches too. */
+function isNavItemActive(pathname: string, href: string): boolean {
+  const matches = (h: string) => pathname === h || pathname.startsWith(`${h}/`);
+  if (!matches(href)) return false;
+  return !navigation.some(
+    (other) => other.href.length > href.length && other.href.startsWith(href) && matches(other.href),
+  );
+}
 
 export function Sidebar({
   className,
@@ -95,7 +126,7 @@ export function Sidebar({
         {navigation.map((item) => {
           // Check if pathname matches the href or starts with it (for nested routes)
           const isActive =
-            pathname === item.href || pathname.startsWith(`${item.href}/`);
+            isNavItemActive(pathname, item.href);
           return (
             <Link
               key={item.name}
@@ -129,20 +160,34 @@ export function Sidebar({
 export default function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const { t } = useTranslation(["common"]);
+  const { t } = useTranslation(["common", "onboarding"]);
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+  const [logoutAll, setLogoutAll] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
+  const {
+    status: onboardingStatus,
+    approved: organizationApproved,
+    isOwner: isOrgOwner,
+  } = useOrganizationOnboarding();
 
-  const handleLogoutClick = () => {
+  const handleLogoutClick = (all = false) => {
+    setLogoutAll(all);
     setShowLogoutDialog(true);
   };
 
   const confirmLogout = async () => {
-    await logout();
-    router.push("/sign-in");
-    setShowLogoutDialog(false);
+    setLoggingOut(true);
+    try {
+      // Revokes this session (or every session with "sign out everywhere")
+      await logout(logoutAll);
+    } finally {
+      setLoggingOut(false);
+      setShowLogoutDialog(false);
+      router.replace("/sign-in");
+    }
   };
 
   return (
@@ -216,9 +261,34 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                     <Lock className="mr-2 h-4 w-4" />
                     <span>{t("common:navigation.change_password")}</span>
                   </DropdownMenuItem>
+                  {!organizationApproved && (
+                    <DropdownMenuItem
+                      onClick={() => router.push("/onboarding")}
+                      className="cursor-pointer"
+                    >
+                      <ClipboardCheck className="mr-2 h-4 w-4" />
+                      <span>{t("onboarding:menu.onboarding_status")}</span>
+                    </DropdownMenuItem>
+                  )}
+                  {organizationApproved && isOrgOwner && (
+                    <DropdownMenuItem
+                      onClick={() => router.push("/onboarding/team")}
+                      className="cursor-pointer"
+                    >
+                      <UserPlus className="mr-2 h-4 w-4" />
+                      <span>{t("onboarding:menu.team")}</span>
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
-                    onClick={handleLogoutClick}
+                    onClick={() => handleLogoutClick(true)}
+                    className="cursor-pointer"
+                  >
+                    <MonitorSmartphone className="mr-2 h-4 w-4" />
+                    <span>{t("onboarding:menu.sign_out_all")}</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => handleLogoutClick(false)}
                     className="text-destructive focus:text-destructive cursor-pointer"
                   >
                     <LogOut className="mr-2 h-4 w-4" />
@@ -230,12 +300,20 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
+        {!organizationApproved && <OnboardingBanner status={onboardingStatus} />}
+
         <Dialog open={showLogoutDialog} onOpenChange={setShowLogoutDialog}>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle className="text-xl">{t("common:auth_dialogs.logout_title")}</DialogTitle>
+              <DialogTitle className="text-xl">
+                {logoutAll
+                  ? t("onboarding:menu.sign_out_all_title")
+                  : t("common:auth_dialogs.logout_title")}
+              </DialogTitle>
               <DialogDescription className="py-4">
-                {t("common:auth_dialogs.logout_description")}
+                {logoutAll
+                  ? t("onboarding:menu.sign_out_all_message")
+                  : t("common:auth_dialogs.logout_description")}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="flex-col sm:flex-row gap-2">
@@ -249,9 +327,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <Button
                 variant="destructive"
                 onClick={confirmLogout}
+                disabled={loggingOut}
                 className="w-full sm:w-auto bg-destructive hover:bg-destructive/90"
               >
-                {t("common:navigation.logout")}
+                {loggingOut && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {logoutAll
+                  ? t("onboarding:menu.sign_out_all")
+                  : t("common:navigation.logout")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -274,7 +356,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             {navigation.slice(0, 4).map((item) => {
               // Show only first 4 items on mobile
               const isActive =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+                isNavItemActive(pathname, item.href);
               return (
                 <Link
                   key={item.name}
